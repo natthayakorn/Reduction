@@ -76,5 +76,5 @@
     lastScreen = scr;
   }
 
-  window.DCBoot = function (C) { comp = new C({}); render(); };
+  window.DCBoot = function (C) { comp = new C({}); window.__dc = comp; render(); };
 })();
