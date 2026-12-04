@@ -8,26 +8,44 @@
 <meta name="description" content="ต้นแบบหน้าจอเมนูการลดการปล่อยของ CarbonCal · ข้อมูลตัวอย่าง ไม่เชื่อมระบบจริง">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+.sideslot{flex:0 0 90px;width:90px;position:sticky;top:0;height:100vh;z-index:60;align-self:flex-start}
+.side{position:absolute;top:0;left:0;height:100vh;width:90px;background:#041F3F;border-radius:0 20px 20px 0;display:flex;flex-direction:column;overflow:hidden;transition:width .2s ease;font-family:Inter,'Noto Sans Thai',sans-serif}
+.side:hover,.side:focus-within{width:262px;box-shadow:12px 0 32px rgba(4,31,63,0.3)}
+.side .logo{flex:0 0 148px;background:linear-gradient(#14B254,#0074B5);border-radius:0 20px 0 0;display:flex;align-items:center;justify-content:center}
+.side .logo .full{display:none}
+.side:hover .logo .full,.side:focus-within .logo .full{display:block}
+.side:hover .logo .mk,.side:focus-within .logo .mk{display:none}
+.side .menu{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:28px 0 12px;scrollbar-width:none}
+.side .gbtn{width:100%;display:flex;align-items:center;gap:14px;padding:12px 33px;border:0;background:transparent;color:#FFFFFF;font-size:17px;font-weight:600;text-align:left;white-space:nowrap;font-family:inherit}
+.side .gbtn:hover{background:rgba(255,255,255,0.06)}
+.side .kids{display:none;flex-direction:column;gap:6px;padding:2px 32px 14px}
+.side .kbtn{border:0;color:#FFFFFF;font-size:15px;text-align:left;padding:7px 12px 7px 42px;border-radius:8px;white-space:nowrap;font-family:inherit}
+.side .kbtn:hover{background:rgba(255,255,255,0.08)}
+.side:hover .kids,.side:focus-within .kids{display:flex}
+.side:not(:hover):not(:focus-within) .lbl{display:none}
+.side .newb{font-size:11px;font-weight:600;background:#B5FFD6;color:#041F3F;padding:1px 8px;border-radius:999px}
+.side .foot{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 23px 16px}
+.side .sep{display:block;width:44px;border-top:1px solid rgba(255,255,255,0.7)}
+.side .av{width:44px;height:44px;border-radius:999px;background:#A3A3A3;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:18px}
+.side .ver{font-size:11px;color:#B9C2CF;margin-left:-6px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px 18px;height:61px;box-sizing:border-box;padding:0 40px 0 24px;background:#FFFFFF;border-bottom:1px solid #EDEDED;font-family:Inter,'Noto Sans Thai',sans-serif}
+.tbi{display:flex;align-items:center;height:40px;padding:0 6px;border:0;background:transparent;border-radius:8px;font-family:inherit}
+.tbi:hover{background:#F5F5F5}
+.protobar{position:fixed;left:106px;bottom:16px;z-index:55;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 10px 8px 12px;background:rgba(4,31,63,0.94);border-radius:14px;box-shadow:0 10px 30px -10px rgba(4,31,63,0.6);max-width:calc(100% - 340px)}
+.protobar .mock{background:#FFF4E5;color:#8A4B08}
+.lgband{background:#F2F2F2;padding:10px 40px;margin:-32px -40px 0}
+.lgtabs{display:flex;background:#FFFFFF;border-radius:50px;overflow:hidden}
+.lgtabs button{flex:1 1 0;height:44px;border:0;font-size:16px;font-weight:500;font-family:Inter,'Noto Sans Thai',sans-serif;white-space:nowrap;padding:0 12px}
+@media (max-width:700px){.topbar{padding:0 12px}.topbar .orgn{display:none}.protobar{left:100px;right:10px;bottom:10px;max-width:none}.topbar .tbi.opt{display:none}.lgband{margin:-20px -16px 0;padding:10px 16px}}
 body{margin:0;background:#F3F5F8}
 a{color:#2F7A6B}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
 input,select,textarea{font-family:inherit;font-size:14px;color:#14213D}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2F7A6B;outline-offset:2px}
-.navbtn:hover{background:rgba(255,255,255,0.08)}
-.sideslot{flex:0 0 96px;width:96px;position:sticky;top:0;height:100vh;z-index:60;align-self:flex-start;}
 
-.side{position:absolute;top:0;left:0;height:100vh;width:96px;overflow-x:hidden;overflow-y:auto;background:#0D1F3C;color:#D6DEEA;display:flex;flex-direction:column;border-radius:0 20px 20px 0;transition:width .18s ease}
-.side:hover,.side:focus-within{width:288px;box-shadow:12px 0 32px rgba(13,31,60,0.28)}
-.side .logo{padding:28px 10px;transition:padding .18s}
-.side:hover .logo,.side:focus-within .logo{padding:32px 24px}
-.side:not(:hover):not(:focus-within) .lbl:not(.ttl),.side:not(:hover):not(:focus-within) .sub,.side:not(:hover):not(:focus-within) .logotxt{display:none !important}
-.side:not(:hover):not(:focus-within) .sec{justify-content:center;flex-direction:column;gap:4px !important;padding:10px 2px !important;margin-left:-6px;margin-right:-6px;white-space:normal}
-.side:not(:hover):not(:focus-within) .ttl{flex:0 0 auto !important;font-size:11px;font-weight:500;line-height:1.25;text-align:center;color:#D6DEEA}
-.side .sec,.side .sub{white-space:nowrap}
-.topbar{position:sticky;top:0;z-index:40}
 .card{background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0;border:1px solid #E7ECF2;box-shadow:0 1px 2px rgba(13,31,60,0.03),0 10px 28px -18px rgba(13,31,60,0.18)}
 .card.hov{transition:box-shadow .15s,transform .15s,border-color .15s}.card.hov:hover{border-color:#CFE3DC;box-shadow:0 2px 4px rgba(13,31,60,0.04),0 18px 36px -20px rgba(13,31,60,0.28)}
 .kpi{background:#FFFFFF;border:1px solid #E7ECF2;border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;min-width:0;box-shadow:0 10px 28px -20px rgba(13,31,60,0.18)}
@@ -80,6 +98,34 @@ fieldset .inp{width:100%;box-sizing:border-box}
 .seg{display:flex;background:#FFFFFF;border-radius:999px;overflow:hidden;border:1px solid #E3E8EF}
 .seg button{flex:1;height:48px;border:0;border-radius:999px;font-size:15px;font-weight:600}
 /* หน้าเดิมของ CarbonCal (เมนูด้านข้าง แถบด้านบน ข้อมูลกิจกรรม) ใช้ดีไซน์เดิมของระบบ */
+.lgpage{margin:-32px -40px -72px;background:#FFFFFF;min-height:calc(100vh - 61px);display:flex;flex-direction:column;font-family:Inter,'Noto Sans Thai',sans-serif;color:#041F3F}
+.lgpage .lgband{margin:0}
+.lgbody{display:flex;flex-direction:column;gap:16px;padding:28px 40px 40px}
+.lgf{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid #C4C4C4;border-radius:4px;background:#FFFFFF;min-width:0;box-sizing:border-box}
+.lgf .lgl{position:absolute;top:-8px;left:9px;padding:0 4px;background:#FFFFFF;font-size:11px;color:#5B5B5B}
+.lgf select{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:#041F3F;min-width:0;height:100%}
+.chip{font-size:12px;background:#EDEDED;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.lgbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:4px;background:#041F3F;color:#FFFFFF;font-size:16px;font-weight:500;font-family:inherit;white-space:nowrap}
+.lgbtn:disabled{opacity:1;cursor:default}
+.lgsum{display:flex;flex-wrap:wrap;align-items:center;gap:10px 40px;padding:12px 16px;background:#F7F7F7;border-radius:4px;font-size:14px;color:#818181}
+.lgsum strong{color:#041F3F;font-weight:600}
+.lgsearch{display:flex;align-items:center;gap:8px;width:220px;height:40px;padding:0 12px;border:1px solid #C4C4C4;border-radius:8px;box-sizing:border-box}
+.lgsearch input{border:0;outline:0;font:inherit;font-size:14px;flex:1;min-width:0}
+.lgtw{overflow-x:auto;border-radius:4px 4px 0 0}
+.lgtb{width:100%;border-collapse:collapse;font-size:14px}
+.lgtb th{background:#041F3F;color:#FFFFFF;font-weight:500;text-align:left;padding:14px 12px;white-space:nowrap}
+.lgtb td{padding:10px 12px;border-bottom:1px solid #E0E0E0;color:#041F3F;vertical-align:middle}
+.lgtb tr:hover td{background:#F5F5F5}
+.lgtb .ell{max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgtb .cb{display:inline-block;width:16px;height:16px;border:1.5px solid #C4C4C4;border-radius:3px;background:#FFFFFF;vertical-align:middle}
+.lgtb th .cb{border-color:#FFFFFF}
+.lgtb .qbox{display:inline-block;min-width:64px;padding:7px 10px;border:1px solid #C4C4C4;border-radius:4px;text-align:right}
+.lgtb th.newcol{background:#0B5E57}
+.lgtb td.newcol{background:#F1FAF7}
+.lgpager{display:flex;align-items:center;justify-content:flex-end;gap:20px;font-size:13px;color:#041F3F}
+.lgpager button{border:0;background:transparent;font-size:20px;color:#041F3F;width:28px;height:28px}
+.lgpager button:disabled{color:#C4C4C4}
+@media (max-width:700px){.lgpage{margin:-20px -16px -56px}.lgbody{padding:20px 16px 32px}}
 .legacy .card{border-radius:16px;border:0;box-shadow:0 1px 2px rgba(13,31,60,0.04)}
 .legacy .btn{border-radius:8px;box-shadow:none}
 .legacy .btn2{border:1px solid #CBD3DE;border-radius:8px}
@@ -101,64 +147,51 @@ fieldset .inp{width:100%;box-sizing:border-box}
 <body>
 <template id="dc-template">
 
-<div style="position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start; min-height: 1180px; font-family: 'Noto Sans Thai', Tahoma, sans-serif; color: #14213D; background: #F3F5F8">
+<div style="position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start; min-height: 1180px; font-family: Inter, 'Noto Sans Thai', Tahoma, sans-serif; color: #14213D; background: #F3F5F8">
 
   <!-- ============ SIDEBAR ============ -->
-  <div class="sideslot"><nav aria-label="เมนูหลัก" class="side legacy">
-    <div class="logo" style="background: linear-gradient(135deg, #4CAF63 0%, #2E7BB8 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 0 20px 0 0">
-      <svg width="56" height="46" viewBox="0 0 64 52" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M44 10 H22 a14 14 0 0 0 0 28 h10 a10 10 0 0 0 10-10"></path><rect x="50" y="6" width="5" height="5" fill="#FFFFFF" stroke="none"></rect><rect x="57" y="12" width="4" height="4" fill="#FFFFFF" stroke="none"></rect></svg>
-      <div class="logotxt" style="font-size: 26px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">CARBON<span style="font-weight: 400">CAL</span></div>
-    </div>
-    <div style="padding: 24px 12px; display: flex; flex-direction: column; gap: 4px">
-      <button class="navbtn sec" onClick="{{ legacy }}" title="ภาพรวม" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 8px; background: transparent; color: #FFFFFF; font-size: 17px; font-weight: 600; text-align: left">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="2"></rect><rect x="14" y="3" width="7" height="8" rx="2"></rect><rect x="14" y="15" width="7" height="6" rx="2"></rect></svg>
-        <span class="lbl ttl" style="flex: 1">ภาพรวม</span><span class="lbl" aria-hidden="true">›</span>
-      </button>
-      <div class="sec" title="การปล่อย GHGs" style="display: flex; align-items: center; gap: 12px; padding: 12px; color: #FFFFFF; font-size: 17px; font-weight: 600">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M12 8v8M8 12h8"></path></svg>
-        <span class="lbl ttl" style="flex: 1">การปล่อย GHGs</span>
-      </div>
-      <button class="navbtn sub" onClick="{{ goEm }}" aria-current="{{ emCurA }}" style="margin-left: 34px; padding: 10px 14px; border: 0; border-radius: 8px; text-align: left; font-size: 15px; background: {{ emNavBg }}; color: {{ emNavFg }}">เพิ่มข้อมูล (ข้อมูลกิจกรรม)</button>
-      <button class="navbtn sec" onClick="{{ legacy }}" title="ประสิทธิภาพเชิงนิเวศ" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 8px; background: transparent; color: #FFFFFF; font-size: 17px; font-weight: 600; text-align: left">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M7 16v-3M12 16V9M17 16v-6"></path></svg>
-        <span class="lbl ttl" style="flex: 1">ประสิทธิภาพเชิงนิเวศ</span><span class="lbl" aria-hidden="true">›</span>
-      </button>
-      <button class="navbtn sec" onClick="{{ legacy }}" title="เป้าหมาย (เมนูเป้าหมาย)" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 8px; background: transparent; color: #FFFFFF; font-size: 17px; font-weight: 600; text-align: left">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
-        <span class="lbl ttl" style="flex: 1">เป้าหมาย</span><span class="lbl" aria-hidden="true">›</span>
-      </button>
-
-      <div class="sec" title="การลดการปล่อย" style="margin-top: 8px; padding: 12px; border-radius: 10px; background: {{ secRedBg }}; display: flex; align-items: center; gap: 12px; color: #7FD3B4; font-size: 17px; font-weight: 600">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8"></path><path d="M15 16h6v-6"></path></svg>
-        <span class="lbl ttl" style="flex: 1">การลดการปล่อย</span>
-        <span class="lbl" style="font-size: 12px; font-weight: 600; background: #7FD3B4; color: #0D1F3C; padding: 2px 8px; border-radius: 999px">ใหม่</span>
-      </div>
-      <template data-k="for" list="{{ nav }}" as="n" hint-placeholder-count="5">
-        <button class="navbtn sub" onClick="{{ n.go }}" aria-current="{{ n.current }}" style="margin-left: 34px; padding: 10px 14px; border: 0; border-radius: 8px; text-align: left; font-size: 15px; background: {{ n.bg }}; color: {{ n.fg }}; font-weight: {{ n.fw }}; display: flex; align-items: center; gap: 8px"><span style="flex: 1">{{ n.label }}</span><template data-k="if" value="{{ n.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; background: #7FD3B4; color: #0D1F3C; padding: 1px 7px; border-radius: 999px">{{ n.badge }}</span></template></button>
+  <div class="sideslot"><nav aria-label="เมนูหลัก" class="side">
+    <div class="logo" role="img" aria-label="CarbonCal"><svg class="mk" width="48" height="34" viewBox="46 -2 72 50" fill="#FFFFFF" aria-hidden="true"><path d="M112.065 13.6035H114.255C114.868 13.6035 115.367 13.1048 115.367 12.4913V10.792C115.367 10.1784 114.868 9.67969 114.255 9.67969H112.065C111.452 9.67969 110.953 10.1784 110.953 10.792V12.4913C110.953 13.1048 111.452 13.6035 112.065 13.6035Z"></path><path d="M106.517 16.3928V14.7994C106.517 14.2301 106.054 13.7666 105.484 13.7666H103.957C103.388 13.7666 102.924 13.3032 102.924 12.7338V8.23172C102.924 7.66234 102.461 7.1989 101.892 7.1989H96.2684C95.2532 7.1989 95.368 6.45297 95.368 6.26759V1.41683C95.368 0.635586 94.7324 0 93.9511 0H74.8703C60.3224 0 48.5332 11.7892 48.5332 26.3371V44.9501C48.5332 45.7313 49.1688 46.3669 49.95 46.3669H69.0353C82.462 46.3669 93.5318 36.3211 95.1561 23.3357C95.2002 22.1705 94.3484 22.0646 94.11 22.0646H94.0791H94.0482H88.5089C88.3236 22.0646 88.147 21.9851 88.0278 21.8394C87.8954 21.6717 87.7498 21.4025 87.7144 21.0052V17.3992C87.7144 17.1873 87.6306 17.0019 87.5026 16.8519C87.3481 16.6709 87.123 16.5517 86.867 16.5517H82.1972C81.7293 16.5517 81.3498 16.9313 81.3498 17.3992V20.8287C81.3498 21.2966 80.9702 21.6761 80.5023 21.6761H79.646C79.1782 21.6761 78.7986 22.0557 78.7986 22.5236V23.6977C78.7986 24.1655 79.1782 24.5451 79.646 24.5451H81.182C81.6499 24.5451 82.0295 24.1655 82.0295 23.6977V23.0577C82.0295 22.5898 82.4091 22.2102 82.8769 22.2102H85.9092C85.9533 22.2146 87.5291 22.1352 87.4055 22.9782C85.9887 31.8632 78.3175 38.6604 69.0353 38.6604H57.4667C56.7914 38.6604 56.2441 38.1131 56.2441 37.4378V26.3371C56.2441 16.0486 64.5818 7.7109 74.8703 7.7109H87.6571L93.982 7.76828C94.3616 7.76828 94.8118 7.87421 94.8118 8.90703V13.3782C94.8118 13.8681 95.0325 14.411 95.8447 14.411H101.366C101.936 14.411 102.399 14.8745 102.399 15.4439V16.3928C102.399 16.9622 102.863 17.4257 103.432 17.4257H105.484C106.054 17.4257 106.517 16.9622 106.517 16.3928Z"></path><path d="M106.336 7.26466H109.144C109.691 7.26466 110.137 6.82328 110.137 6.27156V3.99846C110.137 3.45115 109.691 3.00977 109.144 3.00977H106.336C105.789 3.00977 105.348 3.45556 105.348 3.99846V6.27156C105.348 6.81887 105.793 7.26466 106.336 7.26466Z"></path></svg><svg class="full" width="150" height="72" viewBox="0 0 144 69" fill="#FFFFFF" aria-hidden="true"><path d="M112.065 13.6035H114.255C114.868 13.6035 115.367 13.1048 115.367 12.4913V10.792C115.367 10.1784 114.868 9.67969 114.255 9.67969H112.065C111.452 9.67969 110.953 10.1784 110.953 10.792V12.4913C110.953 13.1048 111.452 13.6035 112.065 13.6035Z"></path><path d="M106.517 16.3928V14.7994C106.517 14.2301 106.054 13.7666 105.484 13.7666H103.957C103.388 13.7666 102.924 13.3032 102.924 12.7338V8.23172C102.924 7.66234 102.461 7.1989 101.892 7.1989H96.2684C95.2532 7.1989 95.368 6.45297 95.368 6.26759V1.41683C95.368 0.635586 94.7324 0 93.9511 0H74.8703C60.3224 0 48.5332 11.7892 48.5332 26.3371V44.9501C48.5332 45.7313 49.1688 46.3669 49.95 46.3669H69.0353C82.462 46.3669 93.5318 36.3211 95.1561 23.3357C95.2002 22.1705 94.3484 22.0646 94.11 22.0646H94.0791H94.0482H88.5089C88.3236 22.0646 88.147 21.9851 88.0278 21.8394C87.8954 21.6717 87.7498 21.4025 87.7144 21.0052V17.3992C87.7144 17.1873 87.6306 17.0019 87.5026 16.8519C87.3481 16.6709 87.123 16.5517 86.867 16.5517H82.1972C81.7293 16.5517 81.3498 16.9313 81.3498 17.3992V20.8287C81.3498 21.2966 80.9702 21.6761 80.5023 21.6761H79.646C79.1782 21.6761 78.7986 22.0557 78.7986 22.5236V23.6977C78.7986 24.1655 79.1782 24.5451 79.646 24.5451H81.182C81.6499 24.5451 82.0295 24.1655 82.0295 23.6977V23.0577C82.0295 22.5898 82.4091 22.2102 82.8769 22.2102H85.9092C85.9533 22.2146 87.5291 22.1352 87.4055 22.9782C85.9887 31.8632 78.3175 38.6604 69.0353 38.6604H57.4667C56.7914 38.6604 56.2441 38.1131 56.2441 37.4378V26.3371C56.2441 16.0486 64.5818 7.7109 74.8703 7.7109H87.6571L93.982 7.76828C94.3616 7.76828 94.8118 7.87421 94.8118 8.90703V13.3782C94.8118 13.8681 95.0325 14.411 95.8447 14.411H101.366C101.936 14.411 102.399 14.8745 102.399 15.4439V16.3928C102.399 16.9622 102.863 17.4257 103.432 17.4257H105.484C106.054 17.4257 106.517 16.9622 106.517 16.3928Z"></path><path d="M106.336 7.26466H109.144C109.691 7.26466 110.137 6.82328 110.137 6.27156V3.99846C110.137 3.45115 109.691 3.00977 109.144 3.00977H106.336C105.789 3.00977 105.348 3.45556 105.348 3.99846V6.27156C105.348 6.81887 105.793 7.26466 106.336 7.26466Z"></path><path d="M8.05568 55.2741C8.95168 55.2741 9.72851 55.4948 10.3817 55.9362C11.035 56.3776 11.5205 56.9867 11.8339 57.7547H16.1109C15.7004 55.8479 14.8 54.3384 13.4052 53.2173C12.0104 52.1006 10.2493 51.54 8.1263 51.54C6.50202 51.54 5.07637 51.8976 3.84934 52.617C2.6223 53.3365 1.66892 54.3384 1.00244 55.6272C0.331542 56.9205 -0.00390625 58.3902 -0.00390625 60.0454C-0.00390625 61.7006 0.331542 63.1704 1.00244 64.4636C1.66892 65.7569 2.6223 66.7588 3.84934 67.4782C5.07637 68.1933 6.50202 68.5508 8.1263 68.5508C10.2537 68.5508 12.0149 67.9902 13.4052 66.8603C14.8 65.7348 15.7004 64.2253 16.1109 62.3362H11.8339C11.5205 63.0909 11.035 63.6912 10.3817 64.1326C9.72851 64.574 8.95168 64.7947 8.05568 64.7947C6.87278 64.7947 5.9194 64.3665 5.19554 63.5058C4.47168 62.6451 4.10975 61.4931 4.10975 60.0454C4.10975 58.5977 4.47168 57.4369 5.19554 56.5718C5.9194 55.7067 6.87278 55.2741 8.05568 55.2741Z"></path><path d="M23.2958 51.8223L17.1738 68.4093H21.4287L22.466 65.3594H28.7291L29.7708 68.4093H34.0698L27.9523 51.8223H23.2958ZM23.5076 62.2874L25.6086 56.1434L27.6875 62.2874H23.5076Z"></path><path d="M47.6251 60.0893C48.296 59.2375 48.627 58.2091 48.627 56.9953C48.627 55.9713 48.3975 55.062 47.9429 54.2675C47.4883 53.4731 46.7997 52.8463 45.8861 52.3873C44.9724 51.9326 43.8557 51.7031 42.5316 51.7031H35.6328V68.4093H39.6714V62.102H40.5939L44.2088 68.4093H48.6756L44.7076 61.8416C45.9832 61.5282 46.9542 60.9456 47.6251 60.0937M43.9528 58.8049C43.5732 59.158 42.9862 59.3346 42.1829 59.3346H39.6803V55.1062H42.1829C42.9729 55.1062 43.5556 55.296 43.944 55.6755C44.328 56.0507 44.5222 56.5715 44.5222 57.2336C44.5222 57.8957 44.3324 58.4518 43.9528 58.8049Z"></path><path d="M60.6761 59.8073C61.5412 59.6043 62.243 59.1673 62.777 58.4964C63.3111 57.8299 63.5803 56.9869 63.5803 55.9806C63.5803 54.6079 63.1169 53.553 62.1856 52.8159C61.2543 52.0744 59.9434 51.708 58.2397 51.708H50.6523V68.4142H58.425C60.2038 68.4142 61.5721 68.0126 62.5254 67.2093C63.4788 66.4059 63.9555 65.2892 63.9555 63.8548C63.9555 62.8793 63.6598 62.0186 63.0683 61.2815C62.4769 60.54 61.678 60.0545 60.6717 59.8161M54.6954 54.9477H57.2951C58.7296 54.9477 59.4446 55.548 59.4446 56.7441C59.4446 57.9403 58.7428 58.5406 57.3437 58.5406H54.6954V54.9477ZM57.5776 65.1304H54.6954V61.3742H57.5555C58.2794 61.3742 58.8399 61.5419 59.2328 61.8818C59.6256 62.2217 59.8242 62.6895 59.8242 63.2898C59.8242 64.5212 59.0739 65.1348 57.5776 65.1348"></path><path d="M78.3187 52.5414C77.0343 51.8087 75.6042 51.4424 74.0285 51.4424C72.4528 51.4424 71.0492 51.8087 69.7648 52.5414C68.4804 53.2741 67.4652 54.2893 66.7149 55.5913C65.9645 56.889 65.5938 58.3588 65.5938 59.9963C65.5938 61.6338 65.9689 63.108 66.7149 64.4145C67.4608 65.721 68.4804 66.7406 69.7648 67.4733C71.0492 68.206 72.4704 68.5723 74.0285 68.5723C75.5866 68.5723 77.0078 68.206 78.2922 67.4733C79.5766 66.7406 80.5918 65.721 81.3422 64.4145C82.0925 63.108 82.4633 61.6338 82.4633 59.9963C82.4633 58.3588 82.0925 56.889 81.351 55.5913C80.6095 54.2937 79.5987 53.2741 78.3143 52.5414M77.1667 63.492C76.3766 64.3571 75.3306 64.7941 74.0241 64.7941C72.7176 64.7941 71.6495 64.3616 70.8682 63.492C70.087 62.6269 69.6986 61.4617 69.6986 59.9963C69.6986 58.5309 70.087 57.3436 70.8682 56.4873C71.6495 55.6311 72.7 55.1985 74.0241 55.1985C75.3482 55.1985 76.3987 55.6311 77.18 56.4962C77.9612 57.3613 78.3496 58.5265 78.3496 59.9919C78.3496 61.4573 77.9568 62.6225 77.1667 63.4876"></path><path d="M95.533 62.0535L88.7755 51.7031H84.7324V68.4093H88.7755V58.1561L95.533 68.4093H99.5716V51.7031H95.533V62.0535Z"></path><path d="M107.048 54.1616C107.949 53.6187 108.964 53.345 110.063 53.345C111.524 53.345 112.76 53.6893 113.74 54.369C114.72 55.0488 115.43 55.9757 115.854 57.1232L115.907 57.2689H118.109L118.017 56.982C117.469 55.243 116.512 53.857 115.174 52.8683C113.832 51.8752 112.12 51.3721 110.081 51.3721C108.518 51.3721 107.106 51.7428 105.879 52.4799C104.652 53.217 103.685 54.2587 103.005 55.5828C102.33 56.8981 101.99 58.4209 101.99 60.1026C101.99 61.7842 102.335 63.2805 103.005 64.587C103.681 65.9023 104.647 66.9439 105.874 67.6899C107.101 68.4314 108.518 68.811 110.076 68.811C112.115 68.811 113.828 68.3078 115.17 67.3147C116.507 66.3216 117.465 64.9357 118.012 63.201L118.105 62.9141H115.903L115.85 63.0598C115.426 64.2074 114.715 65.1343 113.731 65.814C112.751 66.4937 111.515 66.838 110.054 66.838C108.951 66.838 107.936 66.5643 107.04 66.0215C106.139 65.4786 105.424 64.6929 104.912 63.6866C104.396 62.6758 104.131 61.4752 104.131 60.1114C104.131 58.7475 104.391 57.5426 104.912 56.5274C105.424 55.5166 106.139 54.7266 107.04 54.1837"></path><path d="M125.577 51.9062L119.266 68.6257H121.512L123.026 64.5606H130.305L131.792 68.6257H134.061L127.749 51.9062H125.577ZM129.642 62.7995H123.657L126.672 54.6781L129.642 62.7995Z"></path><path d="M137.953 66.8648V51.5312H135.834V68.6303H144V66.8648H137.953Z"></path></svg></div>
+    <div class="menu">
+      <template data-k="for" list="{{ menu }}" as="g" hint-placeholder-count="8">
+        <div class="grp">
+          <button class="gbtn" onClick="{{ g.go }}" title="{{ g.label }}" aria-label="{{ g.label }}">
+            <svg width="24" height="24" viewBox="0 0 24 25" fill="none" stroke="{{ g.icCol }}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="{{ g.d }}"></path><path d="{{ g.d2 }}" stroke="#B5FFD6"></path></svg>
+            <span class="lbl" style="flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: {{ g.lblCol }}">{{ g.label }}</span>
+            <template data-k="if" value="{{ g.isNew }}" hint-placeholder-val="{{ false }}"><span class="lbl newb">ใหม่</span></template>
+            <svg class="lbl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="kids">
+            <template data-k="for" list="{{ g.kids }}" as="k" hint-placeholder-count="3"><button class="kbtn" onClick="{{ k.go }}" aria-current="{{ k.cur }}" style="background: {{ k.bg }}; font-weight: {{ k.fw }}">{{ k.label }}<template data-k="if" value="{{ k.hasBadge }}" hint-placeholder-val="{{ false }}"><span class="newb" style="margin-left: 8px">{{ k.badge }}</span></template></button></template>
+          </div>
+        </div>
       </template>
-
-      <div class="sec" title="รายงาน" style="margin-top: 8px; display: flex; align-items: center; gap: 12px; padding: 12px; color: #FFFFFF; font-size: 17px; font-weight: 600">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 3h6v3H9zM9 11h6M9 15h4"></path></svg>
-        <span class="lbl ttl" style="flex: 1">รายงาน</span>
-      </div>
-      <button class="navbtn sub" onClick="{{ goRep }}" aria-current="{{ repCurA }}" style="margin-left: 34px; padding: 10px 14px; border: 0; border-radius: 8px; text-align: left; font-size: 15px; background: {{ repNavBg }}; color: {{ repNavFg }}">รายงานการลดการปล่อย</button>
     </div>
+    <div class="foot"><span class="sep"></span><span class="av">SA</span><span class="ver">V.2.26.1</span></div>
   </nav></div>
 
   <!-- ============ MAIN ============ -->
   <main style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
-    <header class="topbar legacy" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF">
-      <div style="flex: 1 1 260px; font-size: 17px; color: #5B6577">{{ crumb }} <span aria-hidden="true">/</span> <strong style="color: #14213D">{{ title }}</strong></div>
-      <span class="mock">ข้อมูลตัวอย่าง · ไม่เชื่อมระบบจริง</span>
-      <label class="fld" style="flex-direction: row; align-items: center; gap: 8px; min-width: 0; max-width: 100%">ดูในบทบาท
-        <select class="inp" value="{{ role }}" onChange="{{ onRole }}" aria-label="สลับบทบาทผู้ใช้ (จำลอง)" style="height: 36px; min-width: 0; max-width: 240px; font-size: 14px"><option value="hq">วิภา ส. · ผู้บันทึก (ทุกองค์กร)</option><option value="rev">ธนา ก. · ผู้ตรวจสอบ</option><option value="br">สุภาพร ร. · ผู้บันทึก (สาขาโล-คาร์บ)</option></select>
-      </label>
-      <button class="btn2" onClick="{{ toggleDemo }}" aria-expanded="{{ demoOpen }}" style="height: 36px">ลำดับการสาธิต</button>
-      <div style="display: flex; align-items: center; gap: 10px">
-        <span style="width: 36px; height: 36px; border-radius: 999px; background: #EEF2F6; display: flex; align-items: center; justify-content: center; color: #5B6577; font-weight: 600; font-size: 13px">LB</span>
-        <span style="font-size: 15px">Locarb Banking</span>
+    <header class="topbar">
+      <div style="flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 12px; font-size: 16px; color: #818181">
+        <svg width="24" height="24" viewBox="0 0 24 25" fill="none" stroke="#041F3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><path d="{{ crumbD }}"></path><path d="{{ crumbD2 }}"></path></svg>
+        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ crumbG }}<span aria-hidden="true" style="margin: 0 10px">/</span><template data-k="if" value="{{ hasCrumbMid }}" hint-placeholder-val="{{ false }}">{{ crumbMid }}<span aria-hidden="true" style="margin: 0 10px">/</span></template><strong style="color: #041F3F; font-weight: 500">{{ pageTitle }}</strong></span>
       </div>
+      <button class="tbi opt" aria-label="คู่มือการใช้งาน" title="คู่มือการใช้งาน"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8 4.5 3.5 4.5V18.5C8 18.5 10.5 19 12 20.5C13.5 19 16 18.5 20.5 18.5V4.5C16 4.5 13.5 5 12 6.5ZM12 6.5V20.5"></path></svg></button>
+      <button class="tbi opt" aria-label="ภาษา: ไทย" title="ภาษา" style="gap: 6px"><svg width="20" height="14" viewBox="0 0 30 20" aria-hidden="true" style="border-radius: 2px"><rect width="30" height="20" fill="#A51931"></rect><rect y="3.33" width="30" height="13.33" fill="#F4F5F8"></rect><rect y="6.67" width="30" height="6.67" fill="#2D2A4A"></rect></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="tbi" aria-label="องค์กร Locarb Banking" style="gap: 10px; padding: 0 4px 0 0">
+        <span style="width: 40px; height: 40px; border-radius: 999px; background: #F2F2F2; display: flex; align-items: center; justify-content: center; color: #8A8A8A; font-size: 17px">LB</span>
+        <span class="orgn" style="font-size: 17px; font-weight: 600; color: #041F3F">Locarb Banking</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
     </header>
+    <div class="protobar" role="region" aria-label="ตัวควบคุมต้นแบบ">
+      <span class="mock">ต้นแบบ · ข้อมูลตัวอย่าง ไม่เชื่อมระบบจริง</span>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #C9D3E1">บทบาท
+        <select class="inp" value="{{ role }}" onChange="{{ onRole }}" aria-label="สลับบทบาทผู้ใช้ (จำลอง)" style="height: 30px; min-width: 0; max-width: 220px; font-size: 12px; padding: 0 6px"><option value="hq">วิภา ส. · ผู้บันทึก (ทุกองค์กร)</option><option value="rev">ธนา ก. · ผู้ตรวจสอบ</option><option value="br">สุภาพร ร. · ผู้บันทึก (สาขาโล-คาร์บ)</option></select>
+      </label>
+      <button onClick="{{ toggleDemo }}" aria-expanded="{{ demoOpen }}" style="height: 30px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; background: transparent; color: #FFFFFF; font-size: 12px">ลำดับการสาธิต</button>
+    </div>
 
     <template data-k="if" value="{{ demoOpen }}" hint-placeholder-val="{{ false }}">
       <section aria-label="ลำดับการสาธิต" style="margin: 16px 32px 0; background: #0D1F3C; color: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
@@ -747,26 +780,53 @@ fieldset .inp{width:100%;box-sizing:border-box}
 
       <!-- ================= EM (existing CarbonCal page, simplified) ================= -->
       <template data-k="if" value="{{ isEm }}" hint-placeholder-val="{{ false }}">
-        <section class="legacy" style="display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><h1 style="margin: 0; font-size: 24px; flex: 1 1 300px">ข้อมูลกิจกรรม (EM)</h1><span class="mut">หน้าเดิมของ CarbonCal แบบย่อ · คอลัมน์ “ใช้ในมาตรการ” และปุ่มเริ่มมาตรการคือส่วนที่เพิ่ม</span></div>
-          <div class="fbar">
-            <label class="fld" style="flex: 1 1 220px">ค้นหา<input class="inp" type="search" value="{{ emQ }}" onInput="{{ onEmQ }}" placeholder="รหัส EM, รหัสแหล่งปล่อย หรือชื่ออาคาร"></label>
-            <label class="fld">องค์กร<select class="inp" value="{{ emOrg }}" onChange="{{ onEmOrg }}"><option value="all">ทั้งหมด</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
-            <label class="fld">ปี<select class="inp" value="{{ emYm }}" onChange="{{ onEmYm }}"><option value="all">ทั้งหมด</option><option value="2026">2026</option><option value="2025">2025</option></select></label>
-            <label class="fld">กลุ่มการปล่อย<select class="inp" value="{{ emGrp }}" onChange="{{ onEmGrp }}"><option value="all">ทั้งหมด</option><option value="พลังงาน">พลังงาน</option><option value="เชื้อเพลิง">เชื้อเพลิง</option><option value="การเดินทางเพื่อธุรกิจ">การเดินทางเพื่อธุรกิจ</option></select></label>
-            <label class="fld">สถานะ<select class="inp" value="{{ emSt }}" onChange="{{ onEmSt }}"><option value="all">ทั้งหมด</option><option value="อนุมัติแล้ว">อนุมัติแล้ว</option><option value="แบบร่าง">แบบร่าง</option></select></label>
+        <section class="legacy lgpage" aria-label="เพิ่มข้อมูลการปล่อย GHGs">
+          <div class="lgband"><div class="lgtabs">
+            <template data-k="for" list="{{ emTabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="background: {{ t.bg }}; color: {{ t.fg }}">{{ t.l }}</button></template>
+          </div></div>
+          <div class="lgbody">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+              <div class="lgf" style="flex: 0 1 400px"><span class="lgl">องค์กรย่อย</span><span style="display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden"><span class="chip">Locarb Banking HQ ⊗</span><span class="chip">สาขาโล-คาร์บ ⊗</span><span style="font-size: 13px">+1</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" aria-hidden="true" style="margin-left: auto; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></div>
+              <label class="lgf" style="flex: 0 1 200px"><span class="lgl">ประเภทข้อมูล</span><select value="{{ emGrp }}" onChange="{{ onEmGrp }}" aria-label="กลุ่มการปล่อย"><option value="all">ทั้งหมด</option><option value="พลังงาน">พลังงาน</option><option value="เชื้อเพลิง">เชื้อเพลิง</option><option value="การเดินทางเพื่อธุรกิจ">การเดินทางเพื่อธุรกิจ</option></select></label>
+              <label class="lgf" style="flex: 0 1 220px"><span class="lgl">ปี</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5B5B" stroke-width="1.6" aria-hidden="true" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><select value="{{ emYm }}" onChange="{{ onEmYm }}" aria-label="ปี"><option value="all">ทุกปี</option><option value="2026">2026</option><option value="2025">2025</option></select></label>
+              <span style="flex: 1 1 0"></span>
+              <button class="lgbtn" disabled title="หน้าเดิมของระบบ (ต้นแบบนี้ไม่บันทึกข้อมูล)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>เพิ่มข้อมูลการปล่อย GHGs</button>
+            </div>
+            <div class="lgsum">
+              <span><strong>รายการ :</strong> {{ emSum.n }} รายการ</span>
+              <span><strong>การปล่อย GHGs :</strong> {{ emSum.t }} tCO₂e</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 999px; background: #3D3BE8; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l5 3V9l5 3V5h6v15z"></path></svg></span><strong>Scope 1 :</strong> {{ emSum.s1 }} tCO₂e</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 999px; background: #E5534B; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></span><strong>Scope 2 :</strong> {{ emSum.s2 }} tCO₂e</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 26px; border-radius: 999px; background: #F0B23B; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l18-7-7 18-2-8z"></path></svg></span><strong>Scope 3 :</strong> {{ emSum.s3 }} tCO₂e</span>
+            </div>
+            <label class="lgsearch" aria-label="ค้นหา"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ emQ }}" onInput="{{ onEmQ }}" placeholder="ค้นหา"></label>
+            <template data-k="if" value="{{ noEm }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 20px; color: #818181">ไม่พบข้อมูล</p></template>
+            <div class="lgtw"><table class="lgtb">
+              <thead><tr><th style="width: 36px"><span class="cb"></span></th><th>ID</th><th>วันที่</th><th>องค์กรย่อย</th><th>สินทรัพย์</th><th>กลุ่มการปล่อย GHGs</th><th>แหล่งที่มา</th><th style="text-align: right">ปริมาณ</th><th>หน่วย</th><th style="text-align: right">การปล่อย (kgCO₂e)</th><th class="newcol">ใช้ในมาตรการ</th><th class="newcol"></th></tr></thead>
+              <tbody><template data-k="for" list="{{ emRows }}" as="r" hint-placeholder-count="8"><tr>
+                <td><span class="cb"></span></td><td style="white-space: nowrap">{{ r.id }}</td><td style="white-space: nowrap">{{ r.ym }}</td><td class="ell">{{ r.org }}</td><td class="ell">{{ r.asset }}</td><td style="white-space: nowrap">{{ r.grp }}</td><td class="ell" title="{{ r.src }} · {{ r.name }}">{{ r.name }}</td>
+                <td style="text-align: right"><span class="qbox">{{ r.qty }}</span></td><td>{{ r.unit }}</td><td style="text-align: right; white-space: nowrap">{{ r.kg }}</td>
+                <td class="newcol"><template data-k="for" list="{{ r.used }}" as="u" hint-placeholder-count="1"><button class="lnk" onClick="{{ u.go }}" style="margin-right: 6px; font-size: 13px">{{ u.id }}</button></template></td>
+                <td class="newcol" style="white-space: nowrap"><template data-k="if" value="{{ r.canStart }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.start }}" style="height: 30px; padding: 0 10px; font-size: 12px">เริ่มมาตรการลด</button></template> <template data-k="if" value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.edit }}" title="จำลองว่ามีผู้แก้ค่า EM นี้ภายหลัง" style="height: 30px; padding: 0 10px; font-size: 12px">จำลองแก้ค่า</button></template></td>
+              </tr></template></tbody>
+            </table></div>
+            <div class="lgpager"><span>จำนวนต่อหน้า</span><span style="font-weight: 500">12 ▾</span><span>{{ emRange }}</span><button onClick="{{ emPrev }}" disabled="{{ emPrevDis }}" aria-label="หน้าก่อน">‹</button><button onClick="{{ emNext }}" disabled="{{ emNextDis }}" aria-label="หน้าถัดไป">›</button></div>
+            <p style="margin: 0; font-size: 12px; color: #818181">หน้าเดิมของ CarbonCal (จำลองหน้าตา) · คอลัมน์พื้นเขียวอ่อน “ใช้ในมาตรการ” และปุ่ม “เริ่มมาตรการลด” คือส่วนที่เพิ่มเพื่อเชื่อมกับเมนูการลดการปล่อย</p>
           </div>
-          <template data-k="if" value="{{ noEm }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0; text-align: center; padding: 20px">ไม่พบข้อมูลตามตัวกรอง</p></template>
-          <div class="tw"><table class="tb">
-            <thead><tr><th>รหัส EM</th><th>เดือน</th><th>องค์กร · อาคาร/อุปกรณ์</th><th>แหล่งปล่อย</th><th>Scope</th><th class="num">ปริมาณ</th><th class="num">tCO₂e</th><th>สถานะ · เวอร์ชัน</th><th>ใช้ในมาตรการ</th><th></th></tr></thead>
-            <tbody><template data-k="for" list="{{ emRows }}" as="r" hint-placeholder-count="8"><tr>
-              <td class="mono">{{ r.id }}</td><td style="white-space: nowrap">{{ r.ym }}</td><td>{{ r.org }}<div class="mut">{{ r.asset }}</div></td><td><span class="mono">{{ r.src }}</span><div class="mut">{{ r.name }}</div></td><td>{{ r.scope }}</td>
-              <td class="num">{{ r.qty }} {{ r.unit }}</td><td class="num">{{ r.t }}</td><td>{{ r.st }}<div class="mut mono">{{ r.v }}</div></td>
-              <td><template data-k="for" list="{{ r.used }}" as="u" hint-placeholder-count="1"><button class="lnk mono" onClick="{{ u.go }}" style="margin-right: 6px">{{ u.id }}</button></template></td>
-              <td style="white-space: nowrap"><template data-k="if" value="{{ r.canStart }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.start }}">เริ่มมาตรการลด</button></template> <template data-k="if" value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.edit }}" title="จำลองว่ามีผู้แก้ค่า EM นี้ภายหลัง">จำลองแก้ค่า</button></template></td>
-            </tr></template></tbody>
-          </table></div>
-          <div style="display: flex; align-items: center; gap: 10px; justify-content: flex-end"><span class="mut">{{ emCount }}</span><button class="btns" onClick="{{ emPrev }}" disabled="{{ emPrevDis }}">ก่อนหน้า</button><button class="btns" onClick="{{ emNext }}" disabled="{{ emNextDis }}">ถัดไป</button></div>
+        </section>
+      </template>
+
+      <template data-k="if" value="{{ isLegacy }}" hint-placeholder-val="{{ false }}">
+        <section class="legacy lgpage" aria-label="{{ lgPage }}">
+          <div class="lgband"><div class="lgtabs">
+            <template data-k="for" list="{{ lgTabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" style="background: {{ t.bg }}; color: {{ t.fg }}">{{ t.l }}</button></template>
+          </div></div>
+          <div class="lgbody" style="align-items: center; justify-content: center; text-align: center; min-height: 520px; gap: 14px">
+            <span style="width: 64px; height: 64px; border-radius: 999px; background: #F2F2F2; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 25" fill="none" stroke="#041F3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ crumbD }}"></path></svg></span>
+            <h1 style="margin: 0; font-size: 20px; font-weight: 600; color: #041F3F">{{ lgTitle }} · {{ lgPage }}</h1>
+            <p style="margin: 0; max-width: 520px; color: #5B5B5B; line-height: 1.7">หน้านี้เป็นหน้าเดิมของระบบ CarbonCal และไม่อยู่ในขอบเขตของต้นแบบ ต้นแบบนี้จำลองเฉพาะเมนู “การลดการปล่อย” และจุดที่เชื่อมกับหน้าเพิ่มข้อมูลการปล่อย GHGs</p>
+            <button class="lgbtn" onClick="{{ goRed }}">ไปที่เมนูการลดการปล่อย</button>
+          </div>
         </section>
       </template>
 
@@ -1439,7 +1499,7 @@ class Component extends DCLogic {
     const navDef = [['ov', 'เป้าหมายและภาพรวม', ''], ['meas', 'มาตรการลด', todo.length ? String(todo.length) : ''], ['proj', 'โครงการ', 'ระยะถัดไป'], ['macc', 'ความคุ้มค่า (MACC)', 'ระยะถัดไป'], ['scen', 'แผนจำลอง', 'ระยะถัดไป']];
     const onIn = (k) => s.screen === k || (k === 'meas' && s.screen === 'mdet');
     const nav = navDef.map(([k, l, b]) => ({ label: l, badge: b, hasBadge: !!b, isP1: b === 'ระยะถัดไป', go: () => this.go(k), current: onIn(k) ? 'page' : 'false', bg: onIn(k) ? '#2F7A6B' : 'transparent', fg: onIn(k) ? '#FFFFFF' : '#D6DEEA', fw: onIn(k) ? '600' : '400' }));
-    const TT = { ov: ['การลดการปล่อย', 'เป้าหมายและภาพรวม'], meas: ['การลดการปล่อย', 'มาตรการลด'], mdet: ['การลดการปล่อย / มาตรการลด', s.selM || ''], proj: ['การลดการปล่อย', 'โครงการ'], macc: ['การลดการปล่อย', 'ความคุ้มค่า (MACC)'], scen: ['การลดการปล่อย', 'แผนจำลอง'], em: ['การปล่อย GHGs', 'เพิ่มข้อมูล (ข้อมูลกิจกรรม)'], rep: ['รายงาน', 'รายงานการลดการปล่อย'] };
+    const TT = { ov: ['การลดการปล่อย', 'เป้าหมายและภาพรวม'], meas: ['การลดการปล่อย', 'มาตรการลด'], mdet: ['การลดการปล่อย / มาตรการลด', s.selM || ''], proj: ['การลดการปล่อย', 'โครงการ'], macc: ['การลดการปล่อย', 'ความคุ้มค่า (MACC)'], scen: ['การลดการปล่อย', 'แผนจำลอง'], em: ['การปล่อย GHGs', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดการปล่อย'] };
     const nw = !s.wz;
     const tt = s.wz ? ['การลดการปล่อย / มาตรการลด', s.wz.mode === 'new' ? 'เพิ่มมาตรการลด' : (s.wz.mid || '')] : (TT[s.screen] || ['', '']);
     const demoSteps = [
@@ -1451,7 +1511,53 @@ class Component extends DCLogic {
       ['ลองแผนจำลอง', 'เลือกมาตรการที่วางแผนไว้ แล้วดูช่องว่างถึงเป้า', () => this.go('scen', { demoOpen: false })],
       ['ค่า actual ไม่ถูกแก้ไข', 'แผนจำลองแยกจากค่าจริงใน GS', () => this.go('scen', { demoOpen: false, scen: { ...s.scen, cur: 'B' } })]
     ].map(([t, d, go], i) => ({ n: String(i + 1), t, d, go }));
+    const IC = {
+      ov: ['M10.5 19.9V4.1C10.5 2.6 9.86 2 8.27 2H4.23C2.64 2 2 2.6 2 4.1V19.9C2 21.4 2.64 22 4.23 22H8.27C9.86 22 10.5 21.4 10.5 19.9ZM22 10.9V4.1C22 2.6 21.36 2 19.77 2H15.73C14.14 2 13.5 2.6 13.5 4.1V10.9C13.5 12.4 14.14 13 15.73 13H19.77C21.36 13 22 12.4 22 10.9ZM22 19.9V18.1C22 16.6 21.36 16 19.77 16H15.73C14.14 16 13.5 16.6 13.5 18.1V19.9C13.5 21.4 14.14 22 15.73 22H19.77C21.36 22 22 21.4 22 19.9Z', ''],
+      em: ['M16 2H8C4 2 2 4 2 8V21C2 21.55 2.45 22 3 22H16C20 22 22 20 22 16V8C22 4 20 2 16 2Z', 'M8.5 12H15.5M12 15.5V8.5'],
+      eco: ['M6.88 18.95V16.88M12 18.95V14.81M17.12 18.95V12.73M17.12 6.65L16.66 7.19C14.11 10.17 10.69 12.28 6.88 13.23M14.19 6.65H17.12V9.57M9 22.8H15C20 22.8 22 20.8 22 15.8V9.8C22 4.8 20 2.8 15 2.8H9C4 2.8 2 4.8 2 9.8V15.8C2 20.8 4 22.8 9 22.8Z', ''],
+      gs: ['M12 20.3A7.5 7.5 0 1 0 12 5.3A7.5 7.5 0 1 0 12 20.3ZM12 15.8A3 3 0 1 0 12 9.8A3 3 0 1 0 12 15.8ZM12 4.8V2.8M4 12.8H2M12 20.8V22.8M20 12.8H22', ''],
+      red: ['M2 6.5L8.5 13L12.5 9L21 17.5M15.5 17.5H21V12', ''],
+      rp: ['M8 12.37H15M8 16.37H12.38M10 6.17H14C16 6.17 16 5.17 16 4.17C16 2.17 15 2.17 14 2.17H10C9 2.17 8 2.17 8 4.17C8 6.17 9 6.17 10 6.17ZM16 4.19C19.33 4.37 21 5.6 21 10.17V16.17C21 20.17 20 22.17 15 22.17H9C4 22.17 3 20.17 3 16.17V10.17C3 5.61 4.67 4.37 8 4.19', ''],
+      fe: ['M3 21H21M5 21V10M9.5 21V10M14.5 21V10M19 21V10M12 3L20 8H4L12 3Z', ''],
+      st: ['M3.5 9.11V14.88C3.5 17 3.5 17 5.5 18.35L11 21.53C11.83 22.01 13.18 22.01 14 21.53L19.5 18.35C21.5 17 21.5 17 21.5 14.89V9.11C21.5 7 21.5 7 19.5 5.65L14 2.47C13.18 1.99 11.83 1.99 11 2.47L5.5 5.65C3.5 7 3.5 7 3.5 9.11ZM12.5 15A3 3 0 1 0 12.5 9A3 3 0 1 0 12.5 15Z', '']
+    };
+    const LG = {
+      ov: ['ภาพรวม', ['การปล่อย GHGs ทั้งหมด', 'ขอบเขตที่ 1', 'ขอบเขตที่ 2', 'ขอบเขตที่ 3']],
+      em: ['การปล่อย GHGs', ['เพิ่มข้อมูล', 'นำเข้าข้อมูล']],
+      eco: ['ประสิทธิภาพเชิงนิเวศเศรษฐกิจ', ['แดชบอร์ด', 'เพิ่มข้อมูล']],
+      gs: ['เป้าหมาย', ['แดชบอร์ด', 'เพิ่มข้อมูล']],
+      rp: ['รายงาน', ['คาร์บอนฟุตพริ้นท์องค์กร', 'สรุป']],
+      fe: ['การปล่อยจากการลงทุน', ['แดชบอร์ด', 'ผู้กู้', 'รายงาน']],
+      st: ['ตั้งค่า', ['รูปแบบกิจกรรม', 'ตัวชี้วัดทางเศรษฐกิจ', 'การจัดการไฟล์', 'การควบคุมการเข้าถึง', 'โครงสร้างธุรกิจ', 'API Keys']]
+    };
+    const lgKey = s.screen === 'legacy' ? (s.lg || 'ov:0') : '';
+    const redScreens = ['ov', 'meas', 'mdet', 'proj', 'macc', 'scen'];
+    const grpOf = () => s.wz || redScreens.includes(s.screen) ? 'red' : s.screen === 'em' ? 'em' : s.screen === 'rep' ? 'rp' : lgKey ? lgKey.split(':')[0] : '';
+    const curG = grpOf();
+    const kid = (label, on, go, badge) => ({ label, go, cur: on ? 'page' : 'false', bg: on ? '#0B9485' : 'transparent', fw: on ? '500' : '400', badge: badge || '', hasBadge: !!badge });
+    const legacyKids = (g) => LG[g][1].map((l, i) => kid(l, lgKey === g + ':' + i, () => this.go('legacy', { lg: g + ':' + i, wz: null })));
+    const order = ['ov', 'em', 'eco', 'gs', 'red', 'rp', 'fe', 'st'];
+    const menu = order.map((g) => {
+      let label, kids, isNew = false;
+      if (g === 'red') { label = 'การลดการปล่อย'; isNew = true; kids = navDef.map(([k, l]) => kid(l, !s.wz && onIn(k), () => this.go(k, { wz: null }))); }
+      else if (g === 'em') { label = LG.em[0]; kids = [kid('เพิ่มข้อมูล', s.screen === 'em' && !s.wz, () => this.go('em', { wz: null })), kid('นำเข้าข้อมูล', lgKey === 'em:1', () => this.go('legacy', { lg: 'em:1', wz: null }))]; }
+      else if (g === 'rp') { label = LG.rp[0]; kids = [...legacyKids('rp'), kid('การลดการปล่อย', s.screen === 'rep' && !s.wz, () => this.go('rep', { wz: null }), 'ใหม่')]; }
+      else { label = LG[g][0]; kids = legacyKids(g); }
+      const on = curG === g;
+      return { label, kids, isNew, d: IC[g][0], d2: IC[g][1] || 'M0 0', hasD2: !!IC[g][1], on, icCol: on ? '#3FD0B4' : '#FFFFFF', lblCol: on ? '#3FD0B4' : '#FFFFFF', go: kids[0].go };
+    });
+    const lgParts = lgKey ? lgKey.split(':') : null;
+    const lgGroup = lgParts ? LG[lgParts[0]] : null;
+    const crumbG = curG ? (curG === 'red' ? 'การลดการปล่อย' : LG[curG] ? LG[curG][0] : '') : '';
+    const crumbIc = curG ? IC[curG] : IC.ov;
+    const pageTitle = lgParts ? lgGroup[1][+lgParts[1]] : tt[1];
+    const crumbMid = !lgParts && tt[0].includes('/') ? tt[0].split('/').slice(1).map((x) => x.trim()).join(' / ') : '';
     return {
+      menu, crumbG, crumbD: crumbIc[0], crumbD2: crumbIc[1] || 'M0 0', hasCrumbMid: !!crumbMid, crumbMid, pageTitle,
+      isLegacy: nw && s.screen === 'legacy', lgTitle: lgGroup ? lgGroup[0] : '', lgPage: pageTitle,
+      lgTabs: lgGroup ? lgGroup[1].map((l, i) => ({ l, on: +lgParts[1] === i, bg: +lgParts[1] === i ? '#0B9485' : '#FFFFFF', fg: +lgParts[1] === i ? '#FFFFFF' : '#041F3F', go: () => (lgParts[0] === 'em' && i === 0) ? this.go('em') : this.go('legacy', { lg: lgParts[0] + ':' + i }) })) : [],
+      goRed: () => this.go('ov'),
+      emTabs: [{ l: 'เพิ่มข้อมูล', bg: '#0B9485', fg: '#FFFFFF', go: () => {} }, { l: 'นำเข้าข้อมูล', bg: '#FFFFFF', fg: '#041F3F', go: () => this.go('legacy', { lg: 'em:1' }) }],
       nav, crumb: tt[0], title: tt[1],
       isOv: nw && s.screen === 'ov', isMeas: nw && s.screen === 'meas', isMdet: nw && s.screen === 'mdet', isProj: nw && s.screen === 'proj', isMacc: nw && s.screen === 'macc', isScen: nw && s.screen === 'scen', isEm: nw && s.screen === 'em', isRep: nw && s.screen === 'rep',
       secRedBg: ['ov', 'meas', 'mdet', 'proj', 'macc', 'scen'].includes(s.screen) ? 'rgba(127,211,180,0.14)' : 'transparent',
@@ -2124,7 +2230,7 @@ class Component extends DCLogic {
     const PS = 12; const pages = Math.max(1, Math.ceil(all.length / PS)); const pg = Math.min(F.page, pages - 1);
     const rows = all.slice(pg * PS, pg * PS + PS).map((r) => {
       const S = this.srcMap()[r.srcId]; const u = usedIn[r.id] ? [...usedIn[r.id]] : [];
-      return { id: r.id, ym: this.mL(r.ym), org: r.org, asset: r.asset, src: r.srcId, name: r.srcName, grp: r.group, scope: r.scope, qty: this.fq(r.qty), unit: r.unit, t: this.f(r.qty * S.ef.val / 1000, 4), st: r.status, v: 'v' + r.v + (r.editedAt ? ' · แก้ ' + r.editedAt.slice(0, 10) : ''),
+      return { kg: this.f(r.qty * S.ef.val, 2) + ' kg', id: r.id, ym: this.mL(r.ym), org: r.org, asset: r.asset, src: r.srcId, name: r.srcName, grp: r.group, scope: r.scope, qty: this.fq(r.qty), unit: r.unit, t: this.f(r.qty * S.ef.val / 1000, 4), st: r.status, v: 'v' + r.v + (r.editedAt ? ' · แก้ ' + r.editedAt.slice(0, 10) : ''),
         used: u.map((id) => ({ id, go: () => this.setState({ screen: 'mdet', dTab: 'res', rAll: false, hAll: false, selM: id }) })), hasUsed: u.length > 0,
         start: () => this.openWz({ mode: 'new', srcId: r.srcId }), canStart: c.R.edit && S.unit === 'kWh' && !S.re,
         edit: () => { const e = s.emEdits[r.id]; const nv = (e ? e.v : 1) + 1; this.setState({ emEdits: { ...s.emEdits, [r.id]: { v: nv, d: (e ? e.d : 0) + Math.round(r.qty * 0.05) || 1, at: this.now(), by: c.R.user, note: 'จำลองแก้ค่าเพิ่ม 5% ในเมนูเพิ่มข้อมูล' } }, flash: r.id + ' ถูกแก้เป็น v' + nv + ' (จำลอง) — มาตรการที่ใช้ EM นี้ในผลที่ส่งตรวจ/อนุมัติแล้ว จะขึ้นสถานะ “ข้อมูลต้นทางถูกแก้ · รอตรวจใหม่”' }); },
@@ -2133,7 +2239,10 @@ class Component extends DCLogic {
     // report
     const G = c.G; const rep = G.filter((g) => g.type !== 're').map((g) => { const L = c.ms.filter((m) => m.goals.includes(g.code) && c.canSee(m.org)); const appr = L.reduce((a, m) => a + (c.AG[m.id].appr || 0), 0); const pend = L.reduce((a, m) => a + c.AG[m.id].pend, 0); return { code: g.code, name: g.name, n: String(L.length), appr: this.ft(appr), pend: this.ft(pend) }; });
     const repM = c.ms.filter((m) => c.canSee(m.org) && c.AG[m.id].appr !== null).map((m) => ({ id: m.id, name: m.name, org: m.org, appr: this.ft(c.AG[m.id].appr), rounds: m.rounds.filter((r) => this.lastAppr(r)).map((r) => 'รอบที่ ' + r.n + ' v' + this.lastAppr(r).v).join(', ') }));
-    return { emRows: rows, noEm: rows.length === 0, emCount: 'พบ ' + all.length + ' รายการ · หน้า ' + (pg + 1) + '/' + pages, emQ: F.q, onEmQ: (e) => set({ q: e.target.value }), emOrg: F.org, onEmOrg: (e) => set({ org: e.target.value }), emYm: F.ym, onEmYm: (e) => set({ ym: e.target.value }), emGrp: F.grp, onEmGrp: (e) => set({ grp: e.target.value }), emSt: F.st, onEmSt: (e) => set({ st: e.target.value }),
+    const tOf = (r) => r.qty * this.srcMap()[r.srcId].ef.val / 1000; const sc = (k) => all.filter((r) => String(r.scope).includes(k)).reduce((a, r) => a + tOf(r), 0);
+    const emSum = { n: String(all.length), t: this.f(all.reduce((a, r) => a + tOf(r), 0), 2), s1: this.f(sc('1'), 2), s2: this.f(sc('2'), 2), s3: this.f(sc('3'), 2) };
+    const emRange = all.length ? (pg * PS + 1) + '–' + Math.min(all.length, pg * PS + PS) + ' จาก ' + all.length : '0–0 จาก 0';
+    return { emSum, emRange, emRows: rows, noEm: rows.length === 0, emCount: 'พบ ' + all.length + ' รายการ · หน้า ' + (pg + 1) + '/' + pages, emQ: F.q, onEmQ: (e) => set({ q: e.target.value }), emOrg: F.org, onEmOrg: (e) => set({ org: e.target.value }), emYm: F.ym, onEmYm: (e) => set({ ym: e.target.value }), emGrp: F.grp, onEmGrp: (e) => set({ grp: e.target.value }), emSt: F.st, onEmSt: (e) => set({ st: e.target.value }),
       emPrev: () => set({ page: Math.max(0, pg - 1) }), emNext: () => set({ page: Math.min(pages - 1, pg + 1) }), emPrevDis: pg === 0, emNextDis: pg >= pages - 1, rep, repM,
       cycle: [['1', 'ตั้งเป้า', 'เมนูเป้าหมาย · ปีฐาน 2025', 'done'], ['2', 'ติดตามรายรอบ', 'มาตรการส่งผลทุก 3 เดือน', 'done'], ['3', 'รายงานประจำปี 2026', 'สรุปเมื่อปิดปี ม.ค. 2027', 'now'], ['4', 'ประเมินปลายรอบ', 'เทียบเป้าปี 2030 แล้วต่ออายุเป้า', 'next']].map(([n, t, d, st]) => ({ n, t, d, bg: st === 'now' ? '#0D1F3C' : (st === 'done' ? '#E6F4EE' : '#FFFFFF'), fg: st === 'now' ? '#FFFFFF' : '#14213D', st: st === 'now' ? 'รอบปัจจุบัน' : (st === 'done' ? 'ทำแล้ว' : 'ถัดไป') })) };
   }
