@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F6F9}
+body{margin:0;background:#F3F5F8}
 a{color:#2F7A6B}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
@@ -80,6 +80,15 @@ fieldset .inp{width:100%;box-sizing:border-box}
 .form{background:#FFFFFF;border:1px solid #E3E8EF;border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:24px}
 .seg{display:flex;background:#FFFFFF;border-radius:999px;overflow:hidden;border:1px solid #E3E8EF}
 .seg button{flex:1;height:48px;border:0;border-radius:999px;font-size:15px;font-weight:600}
+/* หน้าเดิมของ CarbonCal (เมนูด้านข้าง แถบด้านบน ข้อมูลกิจกรรม) ใช้ดีไซน์เดิมของระบบ */
+.legacy .card{border-radius:16px;border:0;box-shadow:0 1px 2px rgba(13,31,60,0.04)}
+.legacy .btn{border-radius:8px;box-shadow:none}
+.legacy .btn2{border:1px solid #CBD3DE;border-radius:8px}
+.legacy .btns{border:1px solid #CBD3DE;border-radius:7px}
+.legacy .inp{border:1px solid #CBD3DE;border-radius:8px}
+.legacy .tw{border-radius:12px;border:0}
+.legacy .tb th{font-size:inherit;padding:15px 18px}
+.legacy .fbar{border:0;border-radius:12px}
 @media (max-width:700px){.kpi{padding:12px 14px;gap:10px}.kpi .ic{display:none}.kpi .kn{font-size:21px}.card{padding:20px}.wrapc{padding:20px 16px 56px !important}.helpbox{max-height:45vh !important;left:auto !important;right:12px !important;bottom:12px !important}.form{padding:18px}.kv{grid-template-columns:1fr !important}.ptitle{font-size:20px}}
 .kv{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 16px;font-size:14px;line-height:1.55}
 .kv dt{color:#5B6577}
@@ -92,7 +101,7 @@ fieldset .inp{width:100%;box-sizing:border-box}
 <div style="position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start; min-height: 1180px; font-family: 'Noto Sans Thai', Tahoma, sans-serif; color: #14213D; background: #F3F5F8">
 
   <!-- ============ SIDEBAR ============ -->
-  <div class="sideslot"><nav aria-label="เมนูหลัก" class="side">
+  <div class="sideslot"><nav aria-label="เมนูหลัก" class="side legacy">
     <div class="logo" style="background: linear-gradient(135deg, #4CAF63 0%, #2E7BB8 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 0 20px 0 0">
       <svg width="56" height="46" viewBox="0 0 64 52" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M44 10 H22 a14 14 0 0 0 0 28 h10 a10 10 0 0 0 10-10"></path><rect x="50" y="6" width="5" height="5" fill="#FFFFFF" stroke="none"></rect><rect x="57" y="12" width="4" height="4" fill="#FFFFFF" stroke="none"></rect></svg>
       <div class="logotxt" style="font-size: 26px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF">CARBON<span style="font-weight: 400">CAL</span></div>
@@ -135,7 +144,7 @@ fieldset .inp{width:100%;box-sizing:border-box}
 
   <!-- ============ MAIN ============ -->
   <main style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
-    <header class="topbar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF">
+    <header class="topbar legacy" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #E3E8EF">
       <div style="flex: 1 1 260px; font-size: 17px; color: #5B6577">{{ crumb }} <span aria-hidden="true">/</span> <strong style="color: #14213D">{{ title }}</strong></div>
       <span class="mock">ข้อมูลตัวอย่าง · ไม่เชื่อมระบบจริง</span>
       <label class="fld" style="flex-direction: row; align-items: center; gap: 8px; min-width: 0; max-width: 100%">ดูในบทบาท
@@ -735,7 +744,7 @@ fieldset .inp{width:100%;box-sizing:border-box}
 
       <!-- ================= EM (existing CarbonCal page, simplified) ================= -->
       <sc-if value="{{ isEm }}" hint-placeholder-val="{{ false }}">
-        <section style="display: flex; flex-direction: column; gap: 16px">
+        <section class="legacy" style="display: flex; flex-direction: column; gap: 16px">
           <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><h1 style="margin: 0; font-size: 24px; flex: 1 1 300px">ข้อมูลกิจกรรม (EM)</h1><span class="mut">หน้าเดิมของ CarbonCal แบบย่อ · คอลัมน์ “ใช้ในมาตรการ” และปุ่มเริ่มมาตรการคือส่วนที่เพิ่ม</span></div>
           <div class="fbar">
             <label class="fld" style="flex: 1 1 220px">ค้นหา<input class="inp" type="search" value="{{ emQ }}" onInput="{{ onEmQ }}" placeholder="รหัส EM, รหัสแหล่งปล่อย หรือชื่ออาคาร"></label>
@@ -748,10 +757,10 @@ fieldset .inp{width:100%;box-sizing:border-box}
           <div class="tw"><table class="tb">
             <thead><tr><th>รหัส EM</th><th>เดือน</th><th>องค์กร · อาคาร/อุปกรณ์</th><th>แหล่งปล่อย</th><th>Scope</th><th class="num">ปริมาณ</th><th class="num">tCO₂e</th><th>สถานะ · เวอร์ชัน</th><th>ใช้ในมาตรการ</th><th></th></tr></thead>
             <tbody><sc-for list="{{ emRows }}" as="r" hint-placeholder-count="8"><tr>
-              <td class="mono">{{ r.id }}</td><td style="white-space: nowrap">{{ r.ym }}</td><td>{{ r.org }}<div class="mut">{{ r.asset }}</div></td><td style="min-width: 170px"><span class="mono">{{ r.src }}</span><div class="mut" style="font-size: 12px">{{ r.name }}</div></td><td style="white-space: nowrap">{{ r.scope }}</td>
+              <td class="mono">{{ r.id }}</td><td style="white-space: nowrap">{{ r.ym }}</td><td>{{ r.org }}<div class="mut">{{ r.asset }}</div></td><td><span class="mono">{{ r.src }}</span><div class="mut">{{ r.name }}</div></td><td>{{ r.scope }}</td>
               <td class="num">{{ r.qty }} {{ r.unit }}</td><td class="num">{{ r.t }}</td><td>{{ r.st }}<div class="mut mono">{{ r.v }}</div></td>
               <td><sc-for list="{{ r.used }}" as="u" hint-placeholder-count="1"><button class="lnk mono" onClick="{{ u.go }}" style="margin-right: 6px">{{ u.id }}</button></sc-for></td>
-              <td><div style="display: flex; flex-direction: column; gap: 6px; align-items: stretch"><sc-if value="{{ r.canStart }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.start }}">เริ่มมาตรการลด</button></sc-if> <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.edit }}" title="จำลองว่ามีผู้แก้ค่า EM นี้ภายหลัง">จำลองแก้ค่า</button></sc-if></div></td>
+              <td style="white-space: nowrap"><sc-if value="{{ r.canStart }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.start }}">เริ่มมาตรการลด</button></sc-if> <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.edit }}" title="จำลองว่ามีผู้แก้ค่า EM นี้ภายหลัง">จำลองแก้ค่า</button></sc-if></td>
             </tr></sc-for></tbody>
           </table></div>
           <div style="display: flex; align-items: center; gap: 10px; justify-content: flex-end"><span class="mut">{{ emCount }}</span><button class="btns" onClick="{{ emPrev }}" disabled="{{ emPrevDis }}">ก่อนหน้า</button><button class="btns" onClick="{{ emNext }}" disabled="{{ emNextDis }}">ถัดไป</button></div>
