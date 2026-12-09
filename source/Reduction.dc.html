@@ -347,6 +347,11 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .errsum ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
 .errsum .lglink{padding:0;color:#7A1616;text-decoration:underline;font-weight:600}
 .ferr{display:block;font-size:13px;color:#C62828;margin-top:4px}
+.scbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EDEDED}
+.scbar span{display:block;height:100%}
+.scgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.sccard{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid #E3E6EB;border-radius:10px;background:#FAFBFC;min-width:0}
+.scfoot{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;padding-top:10px;margin-top:4px;border-top:1px solid #EEF0F3;font-size:13px;color:#3A4352}
 .howbox{border:1px solid #E3E6EB;border-radius:10px;background:#FFFFFF;padding:0}
 .howbox summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:600;color:#041F3F;list-style:none}
 .howbox summary::-webkit-details-marker{display:none}
@@ -465,6 +470,20 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </div>
             <div class="lggrid5" data-tour="dash-kpi" style="gap: 16px">
               <sc-for list="{{ db.kpis }}" as="k" hint-placeholder-count="5"><button class="lgcard" onClick="{{ k.go }}" style="padding: 20px 22px; text-align: left; font: inherit; color: #041F3F; cursor: pointer; background: #FFFFFF"><span style="display: flex; gap: 10px; align-items: flex-start; width: 100%"><span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; color: #3A4352">{{ k.k }}</span><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.3px; color: {{ k.col }}">{{ k.v }}</strong><span style="font-size: 13px; color: #5B6577; line-height: 1.5">{{ k.u }}</span></span><span style="width: 40px; height: 40px; border-radius: 12px; background: {{ k.icb }}; color: {{ k.ic }}; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ip }}"></path></svg></span></span></button></sc-for>
+            </div>
+
+            <div class="lgcard" data-tour="dash-scope" style="gap: 16px; padding: 22px 24px" aria-label="การปล่อยแยกตามขอบเขต">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 280px">การปล่อยแยกตามขอบเขต · {{ db.scPer }}</span><span style="font-size: 13px; color: #5B5B5B">จากเมนูการปล่อย GHGs · ผลลดแสดงคู่กัน ไม่ได้หักออกจากยอด</span><button class="lglink" onClick="{{ db.scAll }}" style="padding: 0">ดูภาพรวมการปล่อย ›</button></div>
+              <div class="scbar" role="img" aria-label="{{ db.scBarL }}"><sc-for list="{{ db.scopes }}" as="x" hint-placeholder-count="3"><span class="lgtip" data-tip="{{ x.l }} {{ x.share }}" style="width: {{ x.w }}%; background: {{ x.c }}"></span></sc-for></div>
+              <div class="scgrid">
+                <sc-for list="{{ db.scopes }}" as="x" hint-placeholder-count="3"><div class="sccard">
+                  <div style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ x.c }}; flex: 0 0 auto"></span><strong style="font-size: 15px; font-weight: 600; flex: 1">{{ x.l }}</strong><span style="font-size: 13px; color: #5B6577">{{ x.share }}</span></div>
+                  <span style="font-size: 12px; color: #5B6577">{{ x.d }}</span>
+                  <div style="display: flex; align-items: baseline; gap: 6px"><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.3px">{{ x.v }}</strong><span style="font-size: 13px; color: #5B6577">tCO₂e</span></div>
+                  <span style="font-size: 13px; color: {{ x.chC }}">{{ x.ch }}</span>
+                  <div class="scfoot"><span>ผลลดที่อนุมัติแล้ว <strong style="color: #0B7A6D">{{ x.red }}</strong> t · {{ x.nM }}</span><button class="lglink" onClick="{{ x.go }}" style="padding: 0">รายละเอียด ›</button></div>
+                </div></sc-for>
+              </div>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
@@ -2385,6 +2404,16 @@ class Component extends DCLogic {
     const P = s.projects.filter((p) => inOrg(p.org));
     // ศักยภาพจากแผนจำลองของโครงการ (แผนที่เลือกอยู่ของแต่ละโครงการ ไม่นับซ้ำกับมาตรการ)
     const SIC = { co2: 'M4 18h16M6 18V9l4 3V8l4 3V6l4 3v9', ok: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.5l2.8 2.8L16 9.5', wait: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7.5V12l3 2', plan: 'M3 17l6-6 4 4 8-8M15 7h6v6', baht: 'M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7zM10 3v18' };
+    // การปล่อยแยกตามขอบเขต (ข้อมูลเดิมของ CarbonCal) + ผลลดที่อนุมัติแล้วในแต่ละขอบเขต
+    const SCD = [['Scope 1', 'ขอบเขตที่ 1', 'ปล่อยโดยตรง เช่น เชื้อเพลิงและยานพาหนะ', '#3D3BE8', 1], ['Scope 2', 'ขอบเขตที่ 2', 'ไฟฟ้าที่ซื้อมาใช้', '#E5534B', 2], ['Scope 3', 'ขอบเขตที่ 3', 'ทางอ้อมอื่น เช่น การเดินทางเพื่อธุรกิจ', '#F4B13E', 3]];
+    const in26 = (r) => r.ym >= '2026-01' && r.ym <= '2026-10', in25 = (r) => r.ym >= '2025-01' && r.ym <= '2025-10';
+    const SMp = this.srcMap(); const redBy = { 'Scope 1': 0, 'Scope 2': 0, 'Scope 3': 0 }; const mBy = { 'Scope 1': new Set(), 'Scope 2': new Set(), 'Scope 3': new Set() };
+    ms.forEach((m) => c.AG[m.id].rows.forEach((r) => { if ((r.st === 'APPROVED' || r.st === 'NEEDS_REVIEW') && !r.sold) (r.parts || []).forEach((pp) => { const sc = (SMp[pp.at] || {}).scope; if (redBy[sc] !== undefined) redBy[sc] += pp.kg / 1000; }); }));
+    ms.forEach((m) => m.links.forEach((L) => { const sc = (SMp[L.at] || {}).scope; if (mBy[sc]) mBy[sc].add(m.id); }));
+    const scT = SCD.map(([k]) => em.filter((r) => in26(r) && r.scope === k).reduce((a, r) => a + tOf(r), 0));
+    const scAll = scT.reduce((a, x) => a + x, 0) || 1;
+    const scopes = SCD.map(([k, l, d, col, n], i) => { const t = scT[i]; const p25 = em.filter((r) => in25(r) && r.scope === k).reduce((a, r) => a + tOf(r), 0); const ch = p25 ? (t - p25) / p25 * 100 : null;
+      return { l, d, c: col, v: this.f(t), w: (t / scAll * 100).toFixed(1), share: this.f(t / scAll * 100, 1) + '%', ch: ch === null ? 'ไม่มีข้อมูลปี 2025 เทียบ' : (ch <= 0 ? '▼ ลดลง ' : '▲ เพิ่มขึ้น ') + this.f(Math.abs(ch), 1) + '% จากช่วงเดียวกันปี 2025', chC: ch === null ? '#5B6577' : (ch <= 0 ? '#0B7A6D' : '#C62828'), red: this.f(redBy[k]), nM: mBy[k].size ? 'จาก ' + mBy[k].size + ' มาตรการ' : 'ยังไม่มีมาตรการ', go: () => this.go('legacy', { lg: 'ov:' + n, wz: null }) }; });
     const kpis = [
       ['การปล่อย GHGs 2026', this.f(tot26), 'tCO₂e · ' + (chg <= 0 ? 'ลดลง ' : 'เพิ่มขึ้น ') + this.f(Math.abs(chg), 1) + '% จากช่วงเดียวกันปี 2025', '#041F3F', '#556B82', 'co2', () => this.go('em')],
       ['ผลลดที่อนุมัติแล้ว', this.f(appr), 'tCO₂e สะสม · นับในเป้าหมาย', '#0B7A6D', '#0B9485', 'ok', () => this.go('meas')],
@@ -2416,7 +2445,7 @@ class Component extends DCLogic {
       yt: [mx, mx / 2, 0].map((v) => ({ l: this.f(v, 1), t: ((mx - v) / mx * H).toFixed(1) })),
       mon: mv.map((x) => ({ l: this.TM()[+x.mm - 1], hb: (x.prev / mx * H).toFixed(1), ht: (x.t / mx * H).toFixed(1), h1: x.t ? (x.s1 / x.t * 100).toFixed(1) : '0', h2: x.t ? (x.s2 / x.t * 100).toFixed(1) : '0', h3: x.t ? (x.s3 / x.t * 100).toFixed(1) : '0', tip: this.TM()[+x.mm - 1] + ' 2026: ' + this.f(x.t) + ' tCO₂e\nปี 2025: ' + this.f(x.prev) + ' tCO₂e' })),
       trend: 'ม.ค.–ต.ค. 2026 ปล่อยรวม ' + this.f(tot26) + ' tCO₂e ' + (chg <= 0 ? 'ลดลง' : 'เพิ่มขึ้น') + ' ' + this.f(Math.abs(chg), 1) + '% จากช่วงเดียวกันปี 2025 (' + this.f(tot25) + ' tCO₂e) · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+best.mm - 1] + ' (' + this.f(best.prev - best.t) + ' tCO₂e)',
-      pipe, projs, noProj: projs.length === 0, top, noTop: top.length === 0, atBars, noAt: atBars.length === 0,
+      pipe, projs, noProj: projs.length === 0, top, noTop: top.length === 0, atBars, noAt: atBars.length === 0, scopes, scPer: 'ม.ค.–ต.ค. 2026', scBarL: 'สัดส่วนการปล่อย: ' + scopes.map((x) => x.l + ' ' + x.share).join(', '), scAll: () => this.go('legacy', { lg: 'ov:0', wz: null }),
       goGoals: () => this.go('ov', { ovTab: 'goals' }), goProj: () => this.go('proj', { pTab: 'list' }), goMeas: () => this.go('meas')
     } };
   }
@@ -2441,6 +2470,7 @@ class Component extends DCLogic {
         steps: [
           { id: 'dash-org', tg: ['dash-org'], m: 'd1', t: 'เลือกองค์กรย่อย', d: 'เลือกองค์กรย่อยเพื่อกำหนดขอบเขตข้อมูลบนแดชบอร์ด ตัวเลขสรุป กราฟรายเดือน สถานะมาตรการ โครงการ และมาตรการเด่นจะแสดงเฉพาะองค์กรที่เลือก ตัวเลือก “ทั้งหมด (ที่มีสิทธิ์)” รวมทุกองค์กรที่คุณมีสิทธิ์ดู' },
           { id: 'dash-kpi', tg: ['dash-kpi'], m: '', t: 'อ่านตัวเลขสรุป', d: 'การ์ดชุดนี้สรุปการปล่อย GHGs ของปี ผลลดที่อนุมัติแล้ว (นับในเป้าหมาย) ผลที่รออนุมัติ (ยังไม่นับ) ศักยภาพจากแผน และเงินที่ประหยัดได้ ผลลดไม่ได้หักออกจากการปล่อยรวม กดการ์ดเพื่อไปยังหน้าที่เกี่ยวข้อง' },
+          { id: 'dash-scope', tg: ['dash-scope'], m: '', t: 'ดูการปล่อยแยกตามขอบเขต', d: 'การ์ดสามใบแสดงการปล่อยของขอบเขตที่ 1, 2 และ 3 สัดส่วนต่อทั้งหมด การเปลี่ยนแปลงจากช่วงเดียวกันของปีก่อน และผลลดที่อนุมัติแล้วในขอบเขตนั้น กด “รายละเอียด” เพื่อไปหน้าภาพรวมของขอบเขตนั้น' },
           { id: 'dash-trend', tg: ['dash-trend'], m: 'd2', t: 'ดูแนวโน้มการปล่อยรายเดือน', d: 'แท่งสีคือการปล่อยแต่ละเดือนของปีปัจจุบัน แยกตามขอบเขตที่ 1, 2 และ 3 แท่งสีเทาคือเดือนเดียวกันของปีฐาน วางเมาส์บนแท่งเพื่อดูตัวเลข และอ่านข้อสรุปการเปลี่ยนแปลงในกล่องใต้กราฟ' },
           { id: 'dash-goals', tg: ['dash-goals'], m: 'd3', t: 'ติดตามความคืบหน้าของเป้าหมาย', d: 'แต่ละแถวคือหนึ่งเป้าหมาย มีแถบความคืบหน้า ปริมาณที่ยังขาด และสถานะ เช่น “ตามแผน” หรือ “ช้ากว่าแผน” กดแถวเพื่อเปิดรายละเอียดเป้าหมาย หรือกด “ดูทั้งหมด”' },
           { id: 'dash-pipe', tg: ['dash-pipe'], m: 'd4', t: 'ดูสถานะมาตรการ', d: 'ตัวเลขในวงกลมคือจำนวนมาตรการในแต่ละขั้น ตั้งแต่สร้างมาตรการ ยืนยันค่าฐานติดตามผลรายเดือน อนุมัติผล จนถึงล็อกแล้ว กดขั้นใดก็ได้เพื่อเปิดรายการที่เกี่ยวข้อง' },
