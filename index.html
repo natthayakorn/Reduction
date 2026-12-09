@@ -342,6 +342,10 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .wzactions{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;background:linear-gradient(to top,#F7F8FA 70%,rgba(247,248,250,0))}
 @media (max-width:1000px){.wzgrid{grid-template-columns:1fr}.wzside{position:static;order:-1}}
 @media (max-width:700px){.atlist-h{display:none}.atrow{grid-template-columns:24px minmax(0,1fr);row-gap:6px}.atrow>span:nth-child(3),.atrow>span:nth-child(4){grid-column:2;text-align:left !important}.wzbar li+li::before{width:16px}.wzbar-t{font-size:13px}.wzsec{padding:18px 16px}}
+.errsum{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:8px;background:#FDECEC;border:1px solid #F3B8B8;color:#7A1616;font-size:14px}
+.errsum ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.errsum .lglink{padding:0;color:#7A1616;text-decoration:underline;font-weight:600}
+.ferr{display:block;font-size:13px;color:#C62828;margin-top:4px}
 .howbox{border:1px solid #E3E6EB;border-radius:10px;background:#FFFFFF;padding:0}
 .howbox summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:600;color:#041F3F;list-style:none}
 .howbox summary::-webkit-details-marker{display:none}
@@ -2069,7 +2073,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
       <div class="lgdb" style="display: flex; flex-direction: column; gap: 18px">
         <span style="font-size: 14px; color: #5B5B5B">ฟอร์มเดียวสำหรับทุกโครงการ · เลือกด้านล่างว่าจะยื่น T-VER หรือบันทึกในระบบอย่างเดียว</span>
         <div class="lgfg">
-          <label class="lgff" style="grid-column: 1 / -1"><span>ชื่อโครงการ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ pf.name }}" onInput="{{ pf.onName }}" placeholder="เช่น ประหยัดพลังงานสำนักงานใหญ่ 2027"></label>
+          <label class="lgff" style="grid-column: 1 / -1"><span>ชื่อโครงการ <span style="color: #D9453B">*</span></span><input class="lgin" data-pferr="name" aria-invalid="{{ pf.miss }}" style="border-color: {{ pf.nameBd }}" value="{{ pf.name }}" onInput="{{ pf.onName }}" placeholder="เช่น ประหยัดพลังงานสำนักงานใหญ่ 2027"><template data-k="if" value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><span class="ferr">กรอกชื่อโครงการ</span></template></label>
           <label class="lgff"><span>องค์กรย่อย <span style="color: #D9453B">*</span></span><span class="lgsw"><select class="lgin" value="{{ pf.org }}" onChange="{{ pf.onOrg }}"><template data-k="for" list="{{ pf.orgs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></template></select></span></label>
           <label class="lgff"><span>ผู้รับผิดชอบ</span><input class="lgin" value="{{ pf.owner }}" onInput="{{ pf.onOwner }}"></label>
           <label class="lgff"><span>เดือนที่เริ่ม</span><input class="lgin" type="month" value="{{ pf.start }}" onInput="{{ pf.onStart }}"></label>
@@ -2085,7 +2089,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
           </div>
         </fieldset>
         <template data-k="if" value="{{ pf.tver }}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 18px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><strong>หลังบันทึก:</strong> ① ระบบร่างรายงานแจ้งความประสงค์สำหรับยื่น อบก. ② ผู้ทวนสอบตรวจคำขอแล้วส่งต่อ อบก. ③ อบก. พิจารณาขึ้นทะเบียน ④ ผู้ทวนสอบเก็บข้อมูลผลลดจริง ⑤ รับรองคาร์บอนเครดิต</div></template>
-        <template data-k="if" value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #D9453B">กรอกชื่อโครงการก่อนบันทึก</span></template>
+        <template data-k="if" value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><div role="alert" class="errsum"><strong>ยังบันทึกไม่ได้ · ต้องแก้ 1 รายการ</strong><span>ชื่อโครงการ — กรอกชื่อโครงการ</span></div></template>
       </div>
       <div class="lgdf"><button class="lgbtn2" onClick="{{ pf.close }}">ยกเลิก</button><button class="lgbtn" onClick="{{ pf.save }}">{{ pf.saveL }}</button></div>
     </div></div>
@@ -2096,7 +2100,9 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
     <div class="lgov"><div class="lgback" onClick="{{ gf.close }}"></div><div class="lgdlg" role="dialog" aria-modal="true" aria-label="เพิ่มเป้าหมาย" style="width: min(960px, calc(100vw - 32px))">
       <div class="lgdh"><strong>เพิ่มเป้าหมาย</strong><button class="lgx" onClick="{{ gf.close }}" aria-label="ปิด">✕</button></div>
       <div class="lgdb" style="display: flex; flex-direction: column; gap: 20px">
-        <label class="lgff"><span>ชื่อเป้าหมาย <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ gf.name }}" onInput="{{ gf.onName }}" placeholder="เช่น ลดการใช้พลังงานสำนักงานใหญ่ 30% ภายในปี 2030"></label>
+        <template data-k="if" value="{{ gf.hasErrs }}" hint-placeholder-val="{{ false }}"><div role="alert" class="errsum"><strong>ยังบันทึกไม่ได้ · ต้องแก้ {{ gf.nErr }} รายการ</strong><ul><template data-k="for" list="{{ gf.errs }}" as="x" hint-placeholder-count="2"><li><button class="lglink" onClick="{{ x.go }}">{{ x.l }}</button> — {{ x.m }}</li></template></ul></div></template>
+        <label class="lgff"><span>ชื่อเป้าหมาย <span style="color: #D9453B">*</span></span><input class="lgin" data-gferr="name" aria-invalid="{{ gf.errN }}" style="border-color: {{ gf.nameBd }}" value="{{ gf.name }}" onInput="{{ gf.onName }}" placeholder="เช่น ลดการใช้พลังงานสำนักงานใหญ่ 30% ภายในปี 2030"></label>
+        <template data-k="if" value="{{ gf.errN }}" hint-placeholder-val="{{ false }}"><span class="ferr" style="margin-top: -14px">กรอกชื่อเป้าหมาย</span></template>
 
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 14px; font-weight: 600; flex: 1 1 280px">1. เลือกกิจกรรมที่นับในเป้าหมาย <span style="color: #D9453B">*</span></span><span style="font-size: 13px; color: #5B5B5B">ดึงจากกิจกรรมที่กรอกไว้ในเมนูการปล่อย GHGs · ระบบระบุขอบเขตให้เอง</span></div>
@@ -2107,7 +2113,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <span style="font-size: 13px; color: #5B5B5B">เลือกเร็วตามขอบเขต:</span>
             <template data-k="for" list="{{ gf.quick }}" as="q" hint-placeholder-count="3"><button aria-pressed="{{ q.on }}" onClick="{{ q.go }}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid {{ q.bd }}; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: {{ q.fw }}; color: #041F3F; cursor: pointer"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 999px; background: {{ q.ic }}"></span>{{ q.mark }} {{ q.l }} ({{ q.n }})</button></template>
           </div>
-          <div class="lgtw" style="max-height: 300px; overflow-y: auto"><table class="lgtb">
+          <div class="lgtw" data-gferr="acts" tabindex="-1" style="max-height: 300px; overflow-y: auto; outline: 2px solid {{ gf.actBd }}; outline-offset: 2px"><table class="lgtb">
             <thead><tr><th style="width: 40px; position: sticky; top: 0; z-index: 1"><input type="checkbox" checked="{{ gf.allOn }}" onChange="{{ gf.togAll }}" aria-label="เลือกทั้งหมดที่แสดง" style="width: 16px; height: 16px; accent-color: #0B9485"></th><th style="position: sticky; top: 0; z-index: 1">กิจกรรม (แหล่งที่มา)</th><th style="position: sticky; top: 0; z-index: 1">องค์กรย่อย</th><th style="position: sticky; top: 0; z-index: 1">ประเภทข้อมูล</th><th style="position: sticky; top: 0; z-index: 1">ขอบเขต (ระบบระบุ)</th><th style="text-align: right; position: sticky; top: 0; z-index: 1">การปล่อยปีฐาน (tCO₂e)</th></tr></thead>
             <tbody><template data-k="for" list="{{ gf.rows }}" as="r" hint-placeholder-count="5"><tr style="background: {{ r.bg }}">
               <td><input type="checkbox" checked="{{ r.on }}" onChange="{{ r.tog }}" aria-label="เลือก {{ r.name }}" style="width: 16px; height: 16px; accent-color: #0B9485"></td>
@@ -2118,6 +2124,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </tr></template></tbody>
           </table></div>
           <template data-k="if" value="{{ gf.noRows }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 16px; color: #818181">ไม่พบกิจกรรมตามตัวกรอง</p></template>
+          <template data-k="if" value="{{ gf.errA }}" hint-placeholder-val="{{ false }}"><span class="ferr">เลือกกิจกรรมอย่างน้อย 1 รายการ (ติ๊กในตาราง หรือกดเลือกเร็วตามขอบเขต)</span></template>
           <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ gf.auto }}" onChange="{{ gf.onAuto }}" style="width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span>รวมกิจกรรมที่เพิ่มภายหลังในแหล่งที่มาเดียวกันโดยอัตโนมัติ <span style="display: block; font-size: 12px; color: #818181">เช่น เมื่อกรอกค่าไฟเดือนใหม่ของมิเตอร์ที่เลือก ระบบนับเข้าเป้าหมายนี้ให้เลย</span></span></label>
         </div>
 
@@ -2133,13 +2140,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
           <div class="lgfg" style="grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr))">
             <label class="lgff"><span>ปีฐาน</span><span class="lgsw"><select class="lgin" value="{{ gf.by }}" onChange="{{ gf.onBy }}"><option value="2025">2025</option></select></span></label>
             <label class="lgff"><span>ปีเป้าหมาย</span><span class="lgsw"><select class="lgin" value="{{ gf.ty }}" onChange="{{ gf.onTy }}"><option value="2028">2028</option><option value="2030">2030</option><option value="2035">2035</option></select></span></label>
-            <label class="lgff"><span>ลดลงจากปีฐาน (%)</span><input class="lgin" type="number" min="0" max="100" step="1" value="{{ gf.pct }}" onInput="{{ gf.onPct }}"></label>
+            <label class="lgff"><span>ลดลงจากปีฐาน (%) <span style="color: #D9453B">*</span></span><input class="lgin" data-gferr="pct" aria-invalid="{{ gf.errP }}" style="border-color: {{ gf.pctBd }}" type="number" min="0" max="100" step="1" value="{{ gf.pct }}" onInput="{{ gf.onPct }}"><template data-k="if" value="{{ gf.errP }}" hint-placeholder-val="{{ false }}"><span class="ferr">กรอกตัวเลข 1–100</span></template></label>
           </div>
           <div class="lgsum" style="gap: 8px 32px"><template data-k="for" list="{{ gf.prev }}" as="x" hint-placeholder-count="3"><span><strong>{{ x.k }} :</strong> {{ x.v }}</span></template></div>
         </div>
-        <template data-k="if" value="{{ gf.miss }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #D9453B">{{ gf.missL }}</span></template>
       </div>
-      <div class="lgdf"><button class="lgbtn2" onClick="{{ gf.close }}">ยกเลิก</button><button class="lgbtn" onClick="{{ gf.save }}">บันทึกเป้าหมาย</button></div>
+      <div class="lgdf"><template data-k="if" value="{{ gf.hasErrs }}" hint-placeholder-val="{{ false }}"><span class="ferr" style="margin-right: auto">ยังกรอกไม่ครบ {{ gf.nErr }} รายการ</span></template><button class="lgbtn2" onClick="{{ gf.close }}">ยกเลิก</button><button class="lgbtn" onClick="{{ gf.save }}">บันทึกเป้าหมาย</button></div>
     </div></div>
   </template>
 
@@ -3643,10 +3649,10 @@ class Component extends DCLogic {
       out.pf = { ...pf, tNo: !pf.tver, tYes: !!pf.tver, noBd: pf.tver ? '#C4C4C4' : '#0B9485', noBg: pf.tver ? '#FFFFFF' : '#F1FAF7', yesBd: pf.tver ? '#0B9485' : '#C4C4C4', yesBg: pf.tver ? '#F1FAF7' : '#FFFFFF',
         orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })), goals: c.G.filter((g) => g.type === 'abs' || g.type === 'int').map((g) => ({ v: g.code, l: g.code + ' · ' + g.name })),
         onName: (e) => setPf({ name: e.target.value }), onOrg: (e) => setPf({ org: e.target.value }), onOwner: (e) => setPf({ owner: e.target.value }), onStart: (e) => setPf({ start: e.target.value }), onEnd: (e) => setPf({ end: e.target.value }), onBudget: (e) => setPf({ budget: e.target.value }), onGoalT: (e) => setPf({ goalT: e.target.value }), onGoal: (e) => setPf({ goal: e.target.value }),
-        pickNo: () => setPf({ tver: false }), pickYes: () => setPf({ tver: true }), miss: miss && pf.tried, dis: false, saveL: pf.tver ? 'บันทึกและเริ่มขั้นตอน T-VER' : 'บันทึกโครงการ',
+        pickNo: () => setPf({ tver: false }), pickYes: () => setPf({ tver: true }), miss: miss && pf.tried, nameBd: miss && pf.tried ? '#D9453B' : '#C4C4C4', dis: false, saveL: pf.tver ? 'บันทึกและเริ่มขั้นตอน T-VER' : 'บันทึกโครงการ',
         close: () => this.setState({ pForm: null }),
         save: () => {
-          if (miss) { setPf({ tried: true }); return; }
+          if (miss) { setPf({ tried: true }); setTimeout(() => { try { const el = document.querySelector('[data-pferr="name"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } } catch (e) {} }, 60); return; }
           const id = 'PJ-' + String(P.length + 1).padStart(3, '0'); const ml = (ym) => (/^\d{4}-\d{2}$/.test(ym || '') ? this.mL(ym) : '—');
           const np = { id, name: pf.name.trim(), org: pf.org, owner: pf.owner.trim() || c.R.user, progress: 0, period: ml(pf.start) + ' – ' + ml(pf.end), goalT: num(pf.goalT), goal: pf.goal, tver: !!pf.tver, tverStep: pf.tver ? 1 : 0, pOnly: [['งบประมาณโครงการ', pf.budget ? this.f(num(pf.budget), 0) + ' บาท' : '—'], ['การยื่น', pf.tver ? 'ยื่น T-VER (ผ่านผู้ทวนสอบและ อบก.)' : 'บันทึกในระบบเท่านั้น']] };
           this.setState({ projects: [...P, np], projSel: id, projChild: null, pForm: null, pTab: 'sim', sim: { ...s.sim, [id]: this.defSim(np) }, flash: 'สร้าง ' + id + ' แล้ว' + (np.tver ? ' · ตั้งเป็นยื่น T-VER (ขั้นแจ้งความประสงค์)' : ' · บันทึกในระบบ') + ' — เริ่มจำลองทางเลือกการลดได้เลย' });
@@ -3678,7 +3684,9 @@ class Component extends DCLogic {
       const scopes = ['Scope 1', 'Scope 2', 'Scope 3'].filter((k) => selA.some((a) => a.x.scope === k));
       const base = selA.reduce((a, z) => a + z.base, 0), act = selA.reduce((a, z) => a + z.act, 0), tv = base * (1 - num(gf.pct) / 100);
       const allShownOn = shown.length > 0 && shown.every((a) => a.on);
-      const missL = !gf.name.trim() ? 'กรอกชื่อเป้าหมาย' : (selA.length === 0 ? 'เลือกกิจกรรมอย่างน้อย 1 รายการ' : (!(num(gf.pct) > 0 && num(gf.pct) <= 100) ? 'กรอก % ลด 1–100' : ''));
+      const E = []; if (!gf.name.trim()) E.push(['name', 'ชื่อเป้าหมาย', 'กรอกชื่อเป้าหมาย']); if (selA.length === 0) E.push(['acts', 'กิจกรรมที่นับในเป้าหมาย', 'เลือกกิจกรรมอย่างน้อย 1 รายการ']); if (!(num(gf.pct) > 0 && num(gf.pct) <= 100)) E.push(['pct', 'ลดลงจากปีฐาน (%)', 'กรอกตัวเลข 1–100']);
+      const missL = E.length ? E[0][2] : ''; const gTried = !!gf.tried; const has = (k) => gTried && E.some((x) => x[0] === k);
+      const focusErr = (k) => setTimeout(() => { try { const el = document.querySelector('[data-gferr="' + k + '"]'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (el.focus) el.focus({ preventScroll: true }); } } catch (e) {} }, 60);
       out.gf = { ...gf, onName: (e) => setG({ name: e.target.value }), onBy: (e) => setG({ by: e.target.value }), onTy: (e) => setG({ ty: e.target.value }), onPct: (e) => setG({ pct: e.target.value }),
         onOrg: (e) => setG({ org: e.target.value }), onGrp: (e) => setG({ grp: e.target.value }), onAuto: () => setG({ auto: !gf.auto }),
         orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
@@ -3691,8 +3699,9 @@ class Component extends DCLogic {
         scCards: ['Scope 1', 'Scope 2', 'Scope 3'].map((k) => { const L = selA.filter((a) => a.x.scope === k); const t = L.reduce((a, z) => a + z.base, 0); return { l: SC[k][0], d: SC[k][3], ic: SC[k][1], ip: SC[k][2], v: L.length ? this.f(t) : '—', n: L.length + ' กิจกรรม', op: L.length ? '1' : '0.45', share: base > 0 && L.length ? this.f(t / base * 100, 0) + '% ของฐาน' : 'ไม่ได้เลือก' }; }),
         prev: [['ค่าฐานปี ' + gf.by, this.f(base) + ' tCO₂e (รวมกิจกรรมที่เลือก)'], ['เป้าหมายปี ' + gf.ty, this.f(tv) + ' tCO₂e (ลดลง ' + this.f(num(gf.pct), 0) + '%)'], ['ค่าจริงปี 2026 (ม.ค.–ต.ค.)', this.f(act) + ' tCO₂e']].map(([k, v]) => ({ k, v })),
         miss: !!(missL && gf.tried), missL, close: () => this.setState({ gForm: null }),
+        errs: E.map(([k, l, m]) => ({ l, m, go: () => focusErr(k) })), hasErrs: gTried && E.length > 0, nErr: String(E.length), errN: has('name'), errA: has('acts'), errP: has('pct'), nameBd: has('name') ? '#D9453B' : '#C4C4C4', actBd: has('acts') ? '#D9453B' : 'transparent', pctBd: has('pct') ? '#D9453B' : '#C4C4C4',
         save: () => {
-          if (missL) { setG({ tried: true }); return; }
+          if (missL) { setG({ tried: true }); focusErr(E[0][0]); return; }
           const code = 'GS-' + String(c.G.length + 1).padStart(3, '0');
           const g = { code, name: gf.name.trim(), type: 'abs', scopes, srcIds: selA.map((a) => a.x.id), autoAdd: !!gf.auto, unit: 'tCO₂e', baseYear: +gf.by, base: +base.toFixed(2), targetYear: +gf.ty, pct: num(gf.pct), actualYear: 2026, actual: +act.toFixed(2), bau: { 2028: +(act * 1.2).toFixed(2), 2030: +(act * 1.22).toFixed(2) } };
           this.setState({ xGoals: [...(s.xGoals || []), g], gForm: null, tSel: code, ovTab: 'dash', flash: 'บันทึก ' + code + ' แล้ว — ครอบคลุม ' + selA.length + ' กิจกรรม (' + scopes.map((k) => SC[k][0]).join(', ') + ') · ค่าฐานคำนวณจากข้อมูลในเมนูการปล่อย GHGs' });
