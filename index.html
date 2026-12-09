@@ -1247,35 +1247,79 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <section class="legacy lgpage rx" aria-label="ความคุ้มค่า MACC">
           <div class="lgbody">
             <div class="ph">
-              <div class="pht"><h1><template data-k="if" value="{{ tm.c1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c1.cls }}" style="background: {{ tm.c1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c1.n }}">{{ tm.c1.n }}</span></template>ความคุ้มค่า (MACC) <span class="p1">ระยะถัดไป</span></h1><span class="sub">เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลด 1 ตัน · กดแท่งหรือแถวเพื่อไฮไลต์รายการเดียวกัน</span></div>
+              <div class="pht"><h1><template data-k="if" value="{{ tm.c1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c1.cls }}" style="background: {{ tm.c1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c1.n }}">{{ tm.c1.n }}</span></template>ความคุ้มค่า (MACC) <span class="p1">ระยะถัดไป</span></h1><span class="sub">เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลด 1 ตัน · กด{{ maccPickL }}หรือแถวเพื่อไฮไลต์รายการเดียวกัน</span></div>
               <label class="lgf" style="flex: 0 1 340px"><span class="lgl">สูตรความคุ้มค่า</span><select class="lgsel" value="{{ maccFxV }}" onChange="{{ onMaccFx }}"><option value="mac">ต้นทุนสุทธิต่อตัน (ไม่คิดลด)</option><option value="macd">ต้นทุนสุทธิต่อตัน (คิดลด)</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
             </div>
             <div class="lgsum" style="display: block; line-height: 1.7"><strong>สูตรที่ใช้ :</strong> {{ maccFxL }}<br><strong>เกณฑ์จัดอันดับ :</strong> มีผลลดคาดการณ์บนฐานรายปีมากกว่า 0 และมีข้อมูลการเงินครบ 4 ค่า</div>
 
             <template data-k="if" value="{{ true }}" hint-placeholder-val="{{ true }}">
+              <template data-k="if" value="{{ isMaccBar }}" hint-placeholder-val="{{ true }}">
               <div class="lggrid3" style="gap: 16px">
                 <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #0B9485; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↓</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">แท่งอยู่ใต้เส้น 0</strong><span style="color: #5B5B5B">ได้เงินคืนมากกว่าที่ลงทุน · ควรทำก่อน</span></span></div></div>
                 <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #F4B13E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↑</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">แท่งอยู่เหนือเส้น 0</strong><span style="color: #5B5B5B">มีต้นทุนสุทธิต่อตันที่ลด · ยิ่งสูงยิ่งแพง</span></span></div></div>
                 <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #041F3F; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↔</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ความกว้างของแท่ง</strong><span style="color: #5B5B5B">ปริมาณที่ลดได้ต่อปี · ยิ่งกว้างยิ่งลดได้มาก</span></span></div></div>
               </div>
+              </template>
+              <template data-k="if" value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}">
+              <div class="lggrid3" style="gap: 16px">
+                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #0B9485; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↓</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ฟองอยู่ใต้เส้น 0</strong><span style="color: #5B5B5B">ได้เงินคืนมากกว่าที่ลงทุน · ช่องขวาล่าง (แรเงา) คือลดมากและได้เงินคืน ควรทำก่อน</span></span></div></div>
+                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #F4B13E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↑</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ฟองอยู่เหนือเส้น 0</strong><span style="color: #5B5B5B">มีต้นทุนสุทธิต่อตันที่ลด · ยิ่งสูงยิ่งแพง</span></span></div></div>
+                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #041F3F; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↔</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ตำแหน่งซ้าย–ขวา และขนาดฟอง</strong><span style="color: #5B5B5B">ยิ่งขวายิ่งลดได้มากต่อปี · ยิ่งฟองใหญ่ยิ่งใช้เงินลงทุนมาก</span></span></div></div>
+              </div>
+              </template>
               <div class="lgcard" style="gap: 16px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.c2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c2.cls }}" style="background: {{ tm.c2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c2.n }}">{{ tm.c2.n }}</span></template>กราฟต้นทุนการลดต่อตัน (MACC)</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0B9485"></span>ประหยัดสุทธิ</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #F4B13E"></span>มีต้นทุนสุทธิ</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.c2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c2.cls }}" style="background: {{ tm.c2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c2.n }}">{{ tm.c2.n }}</span></template>{{ maccTitle }}</span><span role="group" aria-label="รูปแบบกราฟ" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #EEF1F5"><template data-k="for" list="{{ maccViews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.go }}" aria-pressed="{{ v.on }}" style="border: 0; min-height: 36px; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: {{ v.fw }}; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.l }}</button></template></span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0A7A6E"></span>ได้เงินคืน (ใต้เส้น 0)</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #E0913F"></span>มีต้นทุน (เหนือเส้น 0)</span><template data-k="if" value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ขนาดฟอง = เงินลงทุน</span></template></div>
+                <template data-k="if" value="{{ hasMacc }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.6; padding: 10px 14px; border-radius: 8px; background: #F4F6F9">{{ maccTake }}</div></template>
                 <template data-k="if" value="{{ hasMacc }}" hint-placeholder-val="{{ true }}">
+                  <template data-k="if" value="{{ isMaccBar }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; gap: 8px">
-                    <div style="width: 22px; display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-90deg); white-space: nowrap; font-size: 12px">บาท/tCO₂e</span></div>
-                    <div style="position: relative; width: 64px; height: 280px; flex: 0 0 auto"><template data-k="for" list="{{ maccY }}" as="y" hint-placeholder-count="3"><span style="position: absolute; right: 6px; top: {{ y.t }}px; font-size: 12px; color: #5B5B5B">{{ y.l }}</span></template></div>
+                    <div style="width: 22px; display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-90deg); white-space: nowrap; font-size: 12px; font-weight: 600; color: #374151">ต้นทุนสุทธิ (บาท ต่อ 1 tCO₂e ที่ลด)</span></div>
+                    <div style="position: relative; width: 64px; height: 336px; flex: 0 0 auto"><template data-k="for" list="{{ maccY }}" as="y" hint-placeholder-count="5"><span style="position: absolute; right: 6px; top: {{ y.t }}px; font-size: 12px; color: {{ y.fg }}; font-weight: {{ y.fw }}; white-space: nowrap">{{ y.l }}</span></template></div>
                     <div style="flex: 1; min-width: 0; overflow-x: auto">
-                      <div style="position: relative; min-width: 560px; height: 280px; border-left: 1px solid #E6E6E6">
-                        <div style="position: absolute; left: 0; right: 0; top: {{ maccZero }}px; height: 1px; background: #041F3F"></div>
+                      <div style="position: relative; min-width: 560px; height: 336px; border-left: 1px solid #E6E6E6">
+                        <template data-k="for" list="{{ maccY }}" as="y" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{ y.g }}px; height: {{ y.gh }}px; background: {{ y.gc }}"></div></template>
+                        <span style="position: absolute; right: 4px; top: {{ maccZeroL }}px; font-size: 11px; font-weight: 600; color: #041F3F; background: #FFFFFF; padding: 0 4px">0 = คุ้มทุนพอดี</span>
                         <template data-k="for" list="{{ macc }}" as="m" hint-placeholder-count="5">
-                          <button onClick="{{ m.pick }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.left }}%; width: {{ m.w }}%; top: {{ m.top }}px; height: {{ m.h }}px; padding: 0; border: 0; background: transparent; min-width: 8px"><span style="display: block; width: calc(100% - 3px); height: 100%; margin-left: 1.5px; border-radius: 2px; background: {{ m.c }}; outline: {{ m.ol }}; outline-offset: 2px"></span></button>
-                          <span style="position: absolute; left: {{ m.left }}%; width: {{ m.w }}%; top: {{ m.lt }}px; text-align: center; font-size: 12px; font-weight: 600; pointer-events: none">{{ m.n }}</span>
+                          <button onClick="{{ m.pick }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.left }}%; width: {{ m.w }}%; top: {{ m.top }}px; height: {{ m.h }}px; padding: 0; border: 0; background: transparent; min-width: 8px"><span style="display: block; width: calc(100% - 3px); height: 100%; margin-left: 1.5px; border-radius: 2px; background: {{ m.c }}; opacity: {{ m.op }}; outline: {{ m.ol }}; outline-offset: 2px"></span></button>
+                          <template data-k="if" value="{{ m.inside }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: calc({{ m.left }}% + 10px); width: calc({{ m.w }}% - 20px); top: {{ m.it }}px; display: flex; flex-direction: column; gap: 2px; color: {{ m.tx }}; pointer-events: none; overflow: hidden"><span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ m.n }}. {{ m.name }}</span><span style="font-size: 12px; white-space: nowrap">{{ m.costL }} บาท/t · ลด {{ m.redL }} t/ปี</span></span></template>
+                          <template data-k="if" value="{{ m.outside }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: {{ m.ol2 }}%; transform: translateX({{ m.otx }}); top: {{ m.lt }}px; text-align: center; font-size: 12px; white-space: nowrap; pointer-events: none"><strong style="font-weight: 600">{{ m.n }}</strong> · {{ m.costL }}</span></template>
                         </template>
                       </div>
                       <div style="position: relative; min-width: 560px; height: 20px; border-top: 1px solid #E6E6E6"><template data-k="for" list="{{ maccX }}" as="x" hint-placeholder-count="3"><span style="position: absolute; left: {{ x.p }}%; transform: translateX({{ x.tx }}); font-size: 12px; color: #5B5B5B; white-space: nowrap">{{ x.l }}</span></template></div>
-                      <div style="text-align: center; font-size: 12px">ผลลดสะสมที่คาดการณ์ (tCO₂e/ปี) · ความกว้างแท่ง = ผลลดต่อปี</div>
+                      <div style="text-align: center; font-size: 12px; font-weight: 600; color: #374151">ปริมาณที่ลดได้สะสม (tCO₂e/ปี) · แท่งยิ่งกว้าง ยิ่งลดได้มาก</div>
                     </div>
                   </div>
+                  </template>
+                  <template data-k="if" value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; gap: 8px">
+                    <div style="width: 22px; display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-90deg); white-space: nowrap; font-size: 12px; font-weight: 600; color: #374151">ต้นทุนสุทธิ (บาท ต่อ 1 tCO₂e ที่ลด)</span></div>
+                    <div style="position: relative; width: 64px; height: 440px; flex: 0 0 auto"><template data-k="for" list="{{ bubY }}" as="y" hint-placeholder-count="5"><span style="position: absolute; right: 6px; top: {{ y.t }}px; font-size: 12px; color: {{ y.fg }}; font-weight: {{ y.fw }}; white-space: nowrap">{{ y.l }}</span></template></div>
+                    <div style="flex: 1; min-width: 0; overflow-x: auto">
+                      <div style="position: relative; min-width: 560px; height: 440px; border-left: 1px solid #E6E6E6; overflow: hidden">
+                        <div style="position: absolute; left: {{ bubQ.x }}%; right: 0; top: {{ bubQ.z }}px; bottom: 0; background: #EAF5F2"></div>
+                        <template data-k="for" list="{{ bubY }}" as="y" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{ y.g }}px; height: {{ y.gh }}px; background: {{ y.gc }}"></div></template>
+                        <div style="position: absolute; top: 0; bottom: 0; left: {{ bubQ.x }}%; border-left: 1px dashed #9AA3B2"></div>
+                        <span style="position: absolute; right: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #0A6B60">ทำทันที · ลดมาก + ได้เงินคืน</span>
+                        <span style="position: absolute; left: 8px; bottom: 8px; font-size: 12px; color: #5B6577">ทำได้เลย · คุ้มแต่ลดน้อย</span>
+                        <span style="position: absolute; left: 8px; top: 8px; font-size: 12px; color: #5B6577">ทบทวน · ลดน้อย + มีต้นทุน</span>
+                        <span style="position: absolute; right: 8px; top: 8px; font-size: 12px; color: #9A4E08">ลงทุนเชิงกลยุทธ์ · ลดมาก + มีต้นทุน</span>
+                        <template data-k="for" list="{{ macc }}" as="m" hint-placeholder-count="5">
+                          <button onClick="{{ m.pick }}" onMouseEnter="{{ m.hin }}" onMouseLeave="{{ m.hout }}" onFocus="{{ m.hin }}" onBlur="{{ m.hout }}" aria-label="{{ m.aria }}" style="position: absolute; left: calc({{ m.bx }}% - {{ m.br }}px); top: {{ m.bt }}px; width: {{ m.bd }}px; height: {{ m.bd }}px; padding: 0; border: 2px solid #FFFFFF; border-radius: 999px; background: {{ m.c }}; opacity: {{ m.bop }}; outline: {{ m.ol }}; outline-offset: 2px; color: {{ m.tx }}; font-size: 15px; font-weight: 600">{{ m.n }}</button>
+                        </template>
+                        <template data-k="for" list="{{ macc }}" as="m" hint-placeholder-count="5">
+                          <template data-k="if" value="{{ m.hov }}" hint-placeholder-val="{{ false }}"><div role="tooltip" style="position: absolute; z-index: 5; left: {{ m.tipX }}%; transform: translateX({{ m.tipTx }}); top: {{ m.tipY }}px; width: 252px; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: #041F3F; color: #FFFFFF; font-size: 13px; line-height: 1.5; pointer-events: none">
+                            <div style="font-weight: 600; margin-bottom: 4px">{{ m.n }}. {{ m.name }}</div>
+                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">ลดได้</span><span>{{ m.redL }} tCO₂e/ปี</span></div>
+                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">ต้นทุนสุทธิ</span><span style="font-weight: 600">{{ m.costL }} บาท/t</span></div>
+                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">เงินลงทุน</span><span>{{ m.capex }} บาท</span></div>
+                          </div></template>
+                        </template>
+                      </div>
+                      <div style="position: relative; min-width: 560px; height: 20px; border-top: 1px solid #E6E6E6"><template data-k="for" list="{{ bubX }}" as="x" hint-placeholder-count="4"><span style="position: absolute; left: {{ x.p }}%; transform: translateX({{ x.tx }}); font-size: 12px; color: #5B5B5B; white-space: nowrap">{{ x.l }}</span></template></div>
+                      <div style="text-align: center; font-size: 12px; font-weight: 600; color: #374151">ผลลดต่อปี (tCO₂e/ปี) · ยิ่งขวายิ่งลดได้มาก · เส้นประ = ค่ากลางของผลลด ({{ bubQ.mL }} t) · ชี้ที่ฟองเพื่อดูชื่อมาตรการ</div>
+                    </div>
+                  </div>
+                  </template>
                 </template>
                 <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><template data-k="if" value="{{ tm.c3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c3.cls }}" style="background: {{ tm.c3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c3.n }}">{{ tm.c3.n }}</span></template>ตารางข้อมูลที่ใช้คำนวณ</div>
                 <div class="lgtw"><table class="lgtb">
@@ -3151,7 +3195,7 @@ class Component extends DCLogic {
       else if (g === 'rp') { label = LG.rp[0]; kids = [...legacyKids('rp'), kid('การลดก๊าซเรือนกระจก', s.screen === 'rep' && !s.wz, () => this.go('rep', { wz: null }))]; }
       else { label = LG[g][0]; kids = legacyKids(g); }
       const on = curG === g;
-      return { label, kids, isNew, ws: g === 'red' ? 'normal' : 'nowrap', d: IC[g][0], d2: IC[g][1] || 'M0 0', hasD2: !!IC[g][1], on, icCol: on ? '#3FD0B4' : '#FFFFFF', lblCol: on ? '#3FD0B4' : '#FFFFFF', go: kids[0].go };
+      return { label, kids, isNew, ws: 'nowrap', d: IC[g][0], d2: IC[g][1] || 'M0 0', hasD2: !!IC[g][1], on, icCol: on ? '#3FD0B4' : '#FFFFFF', lblCol: on ? '#3FD0B4' : '#FFFFFF', go: kids[0].go };
     });
     const lgParts = lgKey && lgRaw !== 'acct' ? lgKey.split(':') : null;
     const lgGroup = lgParts ? LG[lgParts[0]] : null;
@@ -3813,18 +3857,63 @@ class Component extends DCLogic {
     });
     items.sort((a, b) => a.cost - b.cost);
     const totR = items.reduce((a, x) => a + x.e.red, 0) || 1;
-    const maxC = Math.max(0, ...items.map((x) => x.cost)), minC = Math.min(0, ...items.map((x) => x.cost)); const span = (maxC - minC) || 1; const H = 280;
-    const zero = maxC / span * H; let acc = 0;
+    const maxC = Math.max(0, ...items.map((x) => x.cost)), minC = Math.min(0, ...items.map((x) => x.cost));
+    const niceStep = (r) => { if (!(r > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(r))); const q = r / p; return (q <= 1 ? 1 : q <= 2 ? 2 : q <= 2.5 ? 2.5 : q <= 5 ? 5 : 10) * p; };
+    const yStep = niceStep((maxC - minC) / 4);
+    const hi = maxC > 0 ? Math.ceil(maxC / yStep) * yStep : 0, lo = minC < 0 ? Math.floor(minC / yStep) * yStep : 0;
+    const span = (hi - lo) || 1; const H = 280, PT = 28;
+    const yOf = (v) => PT + (hi - v) / span * H;
+    const zero = yOf(0); let acc = 0;
     out.macc = items.map((x, i) => {
-      const left = acc / totR * 100; acc += x.e.red; const w = x.e.red / totR * 100; const h = Math.max(2, Math.abs(x.cost) / span * H); const top = x.cost >= 0 ? zero - h : zero;
-      const on = s.maccSel === x.m.id;
-      return { n: String(i + 1), id: x.m.id, left: left.toFixed(3), w: w.toFixed(3), top: top.toFixed(1), h: h.toFixed(1), lt: (x.cost >= 0 ? top - 18 : top + h + 2).toFixed(1), c: x.cost < 0 ? '#0B9485' : '#E0913F', ol: on ? '3px solid #041F3F' : 'none', aria: x.m.id + ' ' + x.m.name + ' ต้นทุนสุทธิ ' + this.f(x.cost, 0) + ' บาทต่อตัน',
+      const left = acc / totR * 100; acc += x.e.red; const w = x.e.red / totR * 100;
+      const yv = yOf(x.cost); const h = Math.max(2, Math.abs(yv - zero)); const top = x.cost >= 0 ? zero - h : zero;
+      const on = s.maccSel === x.m.id; const neg = x.cost < 0;
+      const inside = w >= 12 && h >= 46;
+      const mid = left + w / 2;
+      return { n: String(i + 1), id: x.m.id, left: left.toFixed(3), w: w.toFixed(3), top: top.toFixed(1), h: h.toFixed(1),
+        lt: (neg ? top + h + 4 : top - 20).toFixed(1), it: (neg ? zero + 8 : top + 8).toFixed(1),
+        inside, outside: !inside, ol2: mid.toFixed(3), otx: mid < 4 ? '0' : mid > 96 ? '-100%' : '-50%',
+        c: neg ? '#0A7A6E' : '#E0913F', tx: neg ? '#FFFFFF' : '#041F3F', op: s.maccSel && !on ? '0.45' : '1',
+        ol: on ? '3px solid #041F3F' : 'none', aria: x.m.id + ' ' + x.m.name + ' ต้นทุนสุทธิ ' + this.f(x.cost, 0) + ' บาทต่อตัน',
         pick: () => this.setState({ maccSel: on ? null : x.m.id }), rowBg: on ? '#FFF8E1' : '#FFFFFF',
-        name: x.m.name, red: this.f(x.e.red, 4), capex: this.f(x.F.capex, 0), life: String(x.F.life), avg: this.f(x.F.capex / x.F.life, 0), opex: this.f(x.F.opex, 0), save: this.f(x.F.save, 0), cost: this.f(x.cost, 0), work: x.m.work, proj: x.m.proj || '—' };
+        costL: this.f(x.cost, 0), redL: this.f(x.e.red, 2),
+        name: x.m.name, red: this.f(x.e.red, 4), capex: this.f(x.F.capex, 0), life: String(x.F.life), avg: this.f(x.F.capex / x.F.life, 0), opex: this.f(x.F.opex, 0), save: this.f(x.F.save, 0), cost: this.f(x.cost, 0), cTx: neg ? '#0A6B60' : '#9A4E08', work: x.m.work, proj: x.m.proj || '—' };
     });
-    out.maccZero = zero.toFixed(1); out.hasMacc = items.length > 0;
-    out.maccY = [maxC, (maxC + minC) / 2, minC].map((v) => ({ l: this.f(v, 0), t: ((maxC - v) / span * H - 8).toFixed(1) }));
-    out.maccX = [0, 0.5, 1].map((p) => ({ l: this.f(totR * p, 2), p: String(p * 100), tx: String(-p * 100) + '%' }));
+    const mView = s.maccView === 'bub' ? 'bub' : 'bar';
+    out.isMaccBar = mView === 'bar'; out.isMaccBub = mView === 'bub'; out.maccPickL = mView === 'bub' ? 'ฟอง' : 'แท่ง';
+    out.maccTitle = mView === 'bub' ? 'จัดลำดับมาตรการ (Bubble)' : 'กราฟต้นทุนการลดต่อตัน (MACC)';
+    out.maccViews = [['bar', 'MACC'], ['bub', 'Bubble']].map(([k, l]) => { const on = mView === k; return { l, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#041F3F' : '#5B6577', fw: on ? '600' : '400', go: () => this.setState({ maccView: k }) }; });
+    {
+      const BH = 440, BP = 64;
+      const bStep = niceStep((hi - lo) / 4); const bHi = Math.ceil(maxC / bStep) * bStep, bLo = Math.floor(minC / bStep) * bStep; const bSpan = (bHi - bLo) || 1;
+      const byOf = (v) => BP + (bHi - v) / bSpan * (BH - 2 * BP);
+      const maxRed = Math.max(...items.map((x) => x.e.red), 0.01); const xMax = maxRed * 1.12; const xStepB = niceStep(xMax / 4);
+      const pad = 8; const bxOf = (r) => pad + r / xMax * (100 - 2 * pad);
+      const maxCap = Math.max(...items.map((x) => x.F.capex), 1);
+      const reds = items.map((x) => x.e.red).sort((a, b) => a - b); const med = reds.length ? (reds.length % 2 ? reds[(reds.length - 1) / 2] : (reds[reds.length / 2 - 1] + reds[reds.length / 2]) / 2) : 0;
+      out.bubQ = { x: bxOf(med).toFixed(2), z: byOf(0).toFixed(1), mL: this.f(med, 2) };
+      out.macc = out.macc.map((m, i) => {
+        const x = items[i]; const r = Math.round(22 + Math.sqrt(Math.max(0, x.F.capex) / maxCap) * 38); const bx = bxOf(x.e.red); const cy = byOf(x.cost);
+        const right = bx > 70; const nm = x.m.name.length > 26 ? x.m.name.slice(0, 25) + '…' : x.m.name;
+        return { ...m, bx: bx.toFixed(2), br: String(r), bd: String(r * 2), bt: (cy - r).toFixed(1), bop: s.maccSel && s.maccSel !== x.m.id ? '0.4' : '0.92',
+          hov: s.maccHov === x.m.id, hin: () => this.setState({ maccHov: x.m.id }), hout: () => this.setState({ maccHov: null }),
+          tipX: bx.toFixed(2), tipTx: bx < 22 ? '-' + r + 'px' : bx > 78 ? 'calc(-100% + ' + r + 'px)' : '-50%', tipY: ((cy - r - 8 - 126) >= 4 ? cy - r - 8 - 126 : cy + r + 8).toFixed(1),
+          blx: String(right ? -(r + 6) : r + 6), bltx: right ? '-100%' : '0', bly: (cy - 9).toFixed(1), short: nm, aria: m.aria + ' · ลด ' + this.f(x.e.red, 2) + ' t/ปี · ลงทุน ' + this.f(x.F.capex, 0) + ' บาท' };
+      });
+      const byt = []; for (let v = bHi; v >= bLo - bStep / 2; v -= bStep) byt.push(Math.abs(v) < bStep / 1e6 ? 0 : v);
+      out.bubY = byt.map((v) => { const z = v === 0; const y = byOf(v); return { l: this.f(v, 0), t: (y - 8).toFixed(1), g: (z ? y - 1 : y).toFixed(1), gh: z ? '2' : '1', gc: z ? '#041F3F' : '#E6E9EE', fg: z ? '#041F3F' : '#5B5B5B', fw: z ? '600' : '400' }; });
+      const bxt = []; for (let v = 0; v <= xMax + 1e-9; v += xStepB) bxt.push(v); const bxd = xStepB >= 1 ? 0 : xStepB >= 0.1 ? 1 : 2;
+      out.bubX = bxt.map((v) => ({ l: this.f(v, bxd), p: bxOf(v).toFixed(2), tx: '-50%' }));
+    }
+    out.maccZero = zero.toFixed(1); out.maccZeroL = (zero - 18).toFixed(1); out.hasMacc = items.length > 0;
+    const yt = []; for (let v = hi; v >= lo - yStep / 2; v -= yStep) yt.push(Math.abs(v) < yStep / 1e6 ? 0 : v);
+    out.maccY = yt.map((v) => { const z = v === 0; const y = yOf(v); return { l: this.f(v, 0), t: (y - 8).toFixed(1), g: (z ? y - 1 : y).toFixed(1), gh: z ? '2' : '1', gc: z ? '#041F3F' : '#EEEEEE', fg: z ? '#041F3F' : '#5B5B5B', fw: z ? '600' : '400' }; });
+    const xStep = niceStep(totR / 5); const xt = []; for (let v = 0; v <= totR + 1e-9; v += xStep) xt.push(v);
+    const xd = xStep >= 1 ? 0 : xStep >= 0.1 ? 1 : 2;
+    out.maccX = xt.map((v) => { const p = v / totR * 100; return { l: this.f(v, xd), p: p.toFixed(3), tx: p < 2 ? '0' : p > 98 ? '-100%' : '-50%' }; });
+    const gain = items.filter((x) => x.cost < 0), pay = items.filter((x) => x.cost >= 0);
+    const sumR = (a) => a.reduce((t, x) => t + x.e.red, 0);
+    out.maccTake = items.length ? (gain.length ? gain.length + ' มาตรการแรก (แท่งเขียว) ได้เงินคืนมากกว่าที่ลงทุน ลดได้รวม ' + this.f(sumR(gain), 2) + ' tCO₂e/ปี · ควรทำก่อน' : 'ยังไม่มีมาตรการที่ได้เงินคืน') + (pay.length ? ' · อีก ' + pay.length + ' มาตรการ (แท่งส้ม) มีต้นทุน ลดได้รวม ' + this.f(sumR(pay), 2) + ' tCO₂e/ปี' : ' · ไม่มีมาตรการที่มีต้นทุนสุทธิ') : '';
     out.maccUn = un; out.hasUn = un.length > 0;
 
     // ---------- scenario (แท็บแผนจำลองในโครงการ) ----------
