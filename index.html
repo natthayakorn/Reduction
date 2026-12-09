@@ -353,13 +353,37 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .scfoot{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:center;padding-top:10px;margin-top:4px;border-top:1px solid #EEF0F3;font-size:13px;color:#3A4352}
 .itip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:4px;padding:0;border:1.5px solid #8A94A6;border-radius:999px;background:#FFFFFF;color:#5B6577;font:600 11px/1 Inter,'Noto Sans Thai',sans-serif;font-style:normal;vertical-align:middle;cursor:help;flex:0 0 auto}
 .itip:hover,.itip:focus-visible{border-color:#0B9485;color:#0B9485;outline:none}
-.itip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:-10px;z-index:200;width:max-content;max-width:280px;padding:10px 12px;border-radius:8px;background:#041F3F;color:#FFFFFF;font:400 13px/1.55 Inter,'Noto Sans Thai',sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(4,31,63,0.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s}
+.itip::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:-10px;z-index:200;width:max-content;max-width:280px;padding:10px 12px;border-radius:8px;background:#041F3F;color:#FFFFFF;font:400 13px/1.55 Inter,'Noto Sans Thai',sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(4,31,63,0.3);display:none;pointer-events:none}
 .itip.r::after{left:auto;right:-10px}
-.itip:hover::after,.itip:focus::after{opacity:1;visibility:visible}
+.itip:hover::after,.itip:focus::after{display:block}
 .lgtb th .itip{border-color:currentColor;background:transparent;color:inherit;opacity:.75}
 .lgtb th .itip:hover,.lgtb th .itip:focus-visible{opacity:1}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px}
 .lgtw:has(.itip:hover),.lgtw:has(.itip:focus){overflow:visible}
+.dkpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.dkpi-c{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:18px 20px;text-align:left;font:inherit;color:#041F3F;cursor:pointer;background:#FFFFFF;min-width:0}
+.dkpi-h{display:flex;align-items:center;gap:10px;min-width:0}
+.dkpi-k{font-size:14px;color:#3A4352;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dkpi-v{font-size:26px;font-weight:600;letter-spacing:-0.3px;line-height:1.2;font-variant-numeric:tabular-nums}
+.dkpi-u{font-size:13px;color:#5B6577;line-height:1.5}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
+.dgrid>.c12{grid-column:span 12}.dgrid>.c8{grid-column:span 8}.dgrid>.c6{grid-column:span 6}.dgrid>.c4{grid-column:span 4}
+.sttiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sttile{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid #E3E6EB;border-radius:10px;background:#FAFBFC;font:inherit;color:#041F3F;cursor:pointer;text-align:left;min-width:0;transition:border-color .15s,background .15s}
+.sttile:hover{border-color:#B8C2D1;background:#FFFFFF}
+.sttile:focus-visible{outline:2px solid #0B9485;outline-offset:2px}
+.sttile-h{display:flex;align-items:center;gap:8px;min-width:0}
+.sttile-l{font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sttile-n{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sttile-n strong{font-size:24px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.sttile-n>span:not(.pill2){font-size:12px;color:#5B6577}
+.sttile-d{font-size:12px;color:#5B6577;line-height:1.5}
+.atbar-l{display:flex;flex-direction:column;gap:2px}
+.atbar-n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atbar-m{font-size:12px;color:#5B6577;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1200px){.dkpi{grid-template-columns:repeat(3,minmax(0,1fr))}.sttiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.dgrid>.c8,.dgrid>.c6,.dgrid>.c4{grid-column:span 12}}
+@media (max-width:700px){.dkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.sttiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dkpi-c{padding:14px 16px}.dkpi-v{font-size:22px}.dkpi-h>span:first-child{display:none!important}.dkpi-k{white-space:normal;font-size:13px}.sttile-l{white-space:normal}}
 .dashrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch}
 .stbar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#EDEDED;gap:2px}
 .stbar span{display:block;height:100%}
@@ -383,10 +407,10 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .calc-r:last-child{border-bottom:0}
 .calc-r dt{flex:0 0 220px;color:#5B6577}
 .calc-r dd{margin:0;flex:1 1 220px;font-variant-numeric:tabular-nums}
-.atbar{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(80px,2fr) 64px 150px;gap:12px;align-items:center}
+.atbar{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(80px,1.6fr) 56px 150px;gap:12px;align-items:center}
 .atbar-l{font-size:14px;line-height:1.4;min-width:0}
 .atbar-b{height:12px;border-radius:999px;background:#EDEDED;overflow:hidden;display:flex}
-.atbar-b span{background:#8E54D8;border-radius:999px}
+.atbar-b span{background:#5B7FA6;border-radius:999px}
 .atbar-v{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .atbar-a{display:flex;justify-content:flex-end}
 @media (max-width:700px){.atbar{grid-template-columns:1fr 64px}.atbar-b{grid-column:1 / -1;order:3}.atbar-a{grid-column:1 / -1;justify-content:flex-start;order:4}.fb-lbl{flex-basis:100%}.calc-r dt{flex-basis:100%}}
@@ -488,11 +512,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <label class="lgf" data-tour="dash-org" style="flex: 0 1 260px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ db.org }}" onChange="{{ db.onOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><template data-k="for" list="{{ db.orgs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></template></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
               <button class="lgbtn2" data-tour="dash-export" onClick="{{ db.exp }}">ส่งออก</button>
             </div>
-            <div class="lggrid5" data-tour="dash-kpi" style="gap: 16px">
-              <template data-k="for" list="{{ db.kpis }}" as="k" hint-placeholder-count="5"><button class="lgcard" onClick="{{ k.go }}" style="padding: 20px 22px; text-align: left; font: inherit; color: #041F3F; cursor: pointer; background: #FFFFFF"><span style="display: flex; gap: 10px; align-items: flex-start; width: 100%"><span style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; color: #3A4352">{{ k.k }}</span><strong style="font-size: 26px; font-weight: 600; letter-spacing: -0.3px; color: {{ k.col }}">{{ k.v }}</strong><span style="font-size: 13px; color: #5B6577; line-height: 1.5">{{ k.u }}</span></span><span style="width: 40px; height: 40px; border-radius: 12px; background: {{ k.icb }}; color: {{ k.ic }}; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ip }}"></path></svg></span></span></button></template>
+            <div class="dkpi" data-tour="dash-kpi">
+              <template data-k="for" list="{{ db.kpis }}" as="k" hint-placeholder-count="5"><button class="lgcard dkpi-c" onClick="{{ k.go }}"><span class="dkpi-h"><span style="width: 30px; height: 30px; border-radius: 9px; background: {{ k.icb }}; color: {{ k.ic }}; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ip }}"></path></svg></span><span class="dkpi-k">{{ k.k }}</span></span><strong class="dkpi-v" style="color: {{ k.col }}">{{ k.v }}</strong><span class="dkpi-u">{{ k.u }}</span></button></template>
             </div>
 
-            <div class="lgcard" data-tour="dash-scope" style="gap: 16px; padding: 22px 24px" aria-label="การปล่อยแยกตามขอบเขต">
+            <div class="dgrid">
+            <div class="lgcard c12" data-tour="dash-scope" style="gap: 16px; padding: 22px 24px" aria-label="การปล่อยแยกตามขอบเขต">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 280px">การปล่อยแยกตามขอบเขต · {{ db.scPer }}</span><span style="font-size: 13px; color: #5B5B5B">จากเมนูการปล่อย GHGs · ผลลดแสดงคู่กัน ไม่ได้หักออกจากยอด</span><button class="lglink" onClick="{{ db.scAll }}" style="padding: 0">ดูภาพรวมการปล่อย ›</button></div>
               <div class="scbar" role="img" aria-label="{{ db.scBarL }}"><template data-k="for" list="{{ db.scopes }}" as="x" hint-placeholder-count="3"><span class="lgtip" data-tip="{{ x.l }} {{ x.share }}" style="width: {{ x.w }}%; background: {{ x.c }}"></span></template></div>
               <div class="scgrid">
@@ -506,8 +531,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-              <div class="lgcard" style="flex: 3 1 min(600px, 100%); gap: 14px; padding: 22px 24px" data-tour="dash-trend" aria-label="แนวโน้มการปล่อยรายเดือน">
+            <div class="lgcard c8" style="gap: 14px; padding: 22px 24px" data-tour="dash-trend" aria-label="แนวโน้มการปล่อยรายเดือน">
                 <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.d2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d2.cls }}" style="background: {{ tm.d2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d2.n }}">{{ tm.d2.n }}</span></template>การปล่อยรายเดือน 2026 เทียบปีฐาน 2025</span>
                   <template data-k="for" list="{{ db.leg }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: {{ l.h }}; border-radius: 2px; background: {{ l.c }}"></span>{{ l.l }}</span></template></div>
                 <div style="display: flex; gap: 8px; padding-top: 14px">
@@ -524,7 +548,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span>{{ db.trend }}</span></div>
               </div>
-              <div class="lgcard" data-tour="dash-goals" style="flex: 2 1 340px; gap: 12px; padding: 22px 24px" aria-label="ความคืบหน้าตามเป้าหมาย">
+              <div class="lgcard c4" data-tour="dash-goals" style="gap: 12px; padding: 22px 24px" aria-label="ความคืบหน้าตามเป้าหมาย">
                 <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.d3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d3.cls }}" style="background: {{ tm.d3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d3.n }}">{{ tm.d3.n }}</span></template>ความคืบหน้าตามเป้าหมาย</span><button class="lglink" onClick="{{ db.goGoals }}" style="padding: 0">ดูทั้งหมด ›</button></div>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                   <template data-k="for" list="{{ ovGRows }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.go }}" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer">
@@ -533,45 +557,50 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </button></template>
                 </div>
               </div>
-            </div>
 
-            <div class="dashrow">
-            <div class="lgcard" style="gap: 16px; padding: 22px 24px" data-tour="dash-pipe" aria-label="สถานะของมาตรการ">
+            <div class="lgcard c12" style="gap: 16px; padding: 22px 24px" data-tour="dash-pipe" aria-label="สถานะของมาตรการ">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 220px; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.d4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d4.cls }}" style="background: {{ tm.d4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d4.n }}">{{ tm.d4.n }}</span></template>สถานะของมาตรการ <button type="button" class="itip" aria-label="คำอธิบาย: {{ gl.stage }}" data-tip="{{ gl.stage }}">i</button></span><span style="font-size: 13px; color: #5B6577">ทั้งหมด {{ db.pipeN }} มาตรการ · กดสถานะเพื่อดูรายการ</span></div>
               <div class="stbar" role="img" aria-label="{{ db.pipeBarL }}"><template data-k="for" list="{{ db.pipe }}" as="x" hint-placeholder-count="5"><span style="width: {{ x.w }}%; background: {{ x.c }}"></span></template></div>
-              <div class="stlist">
-                <template data-k="for" list="{{ db.pipe }}" as="x" hint-placeholder-count="5"><button class="strow" onClick="{{ x.go }}" style="opacity: {{ x.op }}">
-                  <span class="stdot" style="background: {{ x.c }}"></span>
-                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left"><span style="font-size: 14px; font-weight: 600">{{ x.l }}</span><span style="font-size: 12px; color: #5B6577">{{ x.d }}</span></span>
-                  <template data-k="if" value="{{ x.act }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFF4E5; color: #8A4B08">รอดำเนินการ</span></template>
-                  <strong style="font-size: 20px; font-weight: 600; min-width: 28px; text-align: right">{{ x.n }}</strong>
-                  <span aria-hidden="true" style="color: #9AA3B2">›</span>
+              <div class="sttiles">
+                <template data-k="for" list="{{ db.pipe }}" as="x" hint-placeholder-count="5"><button class="sttile" onClick="{{ x.go }}" style="opacity: {{ x.op }}">
+                  <span class="sttile-h"><span class="stdot" style="background: {{ x.c }}"></span><span class="sttile-l">{{ x.l }}</span></span>
+                  <span class="sttile-n"><strong>{{ x.n }}</strong><span>มาตรการ</span><template data-k="if" value="{{ x.act }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFF4E5; color: #8A4B08; margin-left: auto">รอดำเนินการ</span></template></span>
+                  <span class="sttile-d">{{ x.d }}</span>
                 </button></template>
               </div>
             </div>
-            <div class="lgcard" data-tour="dash-todo" style="gap: 12px; padding: 22px 24px" aria-label="สิ่งที่ต้องทำ">
+
+            <div class="lgcard c8" data-tour="dash-at" style="gap: 14px; padding: 22px 24px" aria-label="กิจกรรมที่ปล่อยมาก">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px">กิจกรรมที่ปล่อยมาก</span><span style="font-size: 13px; color: #5B6577">tCO₂e ใน 12 เดือนล่าสุด · กด “สร้างมาตรการ” เพื่อเริ่มจากกิจกรรมนั้น</span></div>
+              <template data-k="if" value="{{ db.noAt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีข้อมูลข้อมูลการปล่อยที่อนุมัติแล้ว</p></template>
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <template data-k="for" list="{{ db.atBars }}" as="a" hint-placeholder-count="5"><div class="atbar">
+                  <span class="atbar-l"><strong class="atbar-n">{{ a.no }}</strong><span class="atbar-m">{{ a.name }} · {{ a.org }}</span></span>
+                  <span class="atbar-b"><span style="width: {{ a.w }}%"></span></span>
+                  <span class="atbar-v">{{ a.t }}</span>
+                  <span class="atbar-a"><template data-k="if" value="{{ a.can }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ a.mk }}" style="height: 34px; padding: 0 12px; font-size: 13px">+ สร้างมาตรการ</button></template><template data-k="if" value="{{ a.full }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #F1F3F6; color: #5B6577; display: inline-flex; align-items: center; gap: 4px">สัดส่วนเต็มแล้ว <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.allocFull }}" data-tip="{{ gl.allocFull }}">i</button></span></template></span>
+                </div></template>
+              </div>
+            </div>
+
+            <div class="lgcard c4" data-tour="dash-todo" style="gap: 12px; padding: 22px 24px" aria-label="สิ่งที่ต้องทำ">
                 <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.d6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d6.cls }}" style="background: {{ tm.d6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d6.n }}">{{ tm.d6.n }}</span></template>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
                 <template data-k="if" value="{{ noTodo }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ไม่มีงานค้าง</p></template>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                   <template data-k="for" list="{{ todo }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.open }}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer"><span aria-hidden="true" style="flex: 0 0 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #F4B13E"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{ t.k }}</span><span style="font-size: 12px; color: #5B5B5B">{{ t.d }}</span></span><span aria-hidden="true" style="color: #9E9E9E">›</span></button></template>
                 </div>
+                <template data-k="if" value="{{ todoMore }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ goTodo }}" style="padding: 0; align-self: flex-start">{{ todoMoreL }}</button></template>
             </div>
 
-            <div class="lgcard" data-tour="dash-at" style="gap: 14px; padding: 22px 24px" aria-label="กิจกรรมที่ปล่อยมาก">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px">กิจกรรมที่ปล่อยมาก · เริ่มสร้างมาตรการได้จากที่นี่</span><span style="font-size: 13px; color: #5B5B5B">tCO₂e ใน 12 เดือนล่าสุด จากข้อมูลการปล่อยที่อนุมัติแล้ว · กด “สร้างมาตรการ” ระบบเลือกกิจกรรมให้</span></div>
-              <template data-k="if" value="{{ db.noAt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีข้อมูลข้อมูลการปล่อยที่อนุมัติแล้ว</p></template>
-              <div style="display: flex; flex-direction: column; gap: 10px">
-                <template data-k="for" list="{{ db.atBars }}" as="a" hint-placeholder-count="5"><div class="atbar">
-                  <span class="atbar-l"><strong style="font-weight: 600">{{ a.no }}</strong> {{ a.name }}<span style="display: block; font-size: 12px; color: #5B6577">{{ a.org }} · {{ a.used }}</span></span>
-                  <span class="atbar-b"><span style="width: {{ a.w }}%"></span></span>
-                  <span class="atbar-v">{{ a.t }}</span>
-                  <span class="atbar-a"><template data-k="if" value="{{ a.can }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ a.mk }}" style="height: 34px; padding: 0 12px; font-size: 13px">+ สร้างมาตรการ</button></template><template data-k="if" value="{{ a.full }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A94A6; display: inline-flex; align-items: center; gap: 4px">สัดส่วนเต็ม <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.allocFull }}" data-tip="{{ gl.allocFull }}">i</button></span></template></span>
-                </div></template>
+            <div class="lgcard c8" data-tour="dash-top" style="gap: 12px; padding: 22px 24px" aria-label="มาตรการที่ลดได้มากที่สุด">
+                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1">มาตรการที่ลดได้มากที่สุด</span><button class="lglink" onClick="{{ db.goMeas }}" style="padding: 0">ดูทั้งหมด ›</button></div>
+                <span style="font-size: 13px; color: #5B5B5B">ผลลดที่อนุมัติแล้ว (tCO₂e)</span>
+                <template data-k="if" value="{{ db.noTop }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีผลที่อนุมัติ</p></template>
+                <div style="display: flex; flex-direction: column; gap: 12px">
+                  <template data-k="for" list="{{ db.top }}" as="m" hint-placeholder-count="4"><button onClick="{{ m.go }}" style="display: flex; flex-direction: column; gap: 4px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; color: #041F3F; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.name }}</span><strong style="font-weight: 600; white-space: nowrap">{{ m.v }}</strong></span><span style="height: 8px; width: 100%; border-radius: 999px; background: #EDEDED; overflow: hidden; display: flex"><span style="width: {{ m.w }}%; background: #0B9485"></span></span></button></template>
+                </div>
               </div>
-            </div>
-
-            <div class="lggrid2" style="gap: 16px">
-              <div class="lgcard" data-tour="dash-proj" style="gap: 12px; padding: 22px 24px" aria-label="โครงการ">
+            <div class="lgcard c4" data-tour="dash-proj" style="gap: 12px; padding: 22px 24px" aria-label="โครงการ">
                 <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><template data-k="if" value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></template>โครงการ</span><button class="lglink" onClick="{{ db.goProj }}" style="padding: 0">ดูทั้งหมด ›</button></div>
                 <template data-k="if" value="{{ db.noProj }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีโครงการ</p></template>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
@@ -581,17 +610,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </button></template>
                 </div>
               </div>
-              <div class="lgcard" data-tour="dash-top" style="gap: 12px; padding: 22px 24px" aria-label="มาตรการที่ลดได้มากที่สุด">
-                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1">มาตรการที่ลดได้มากที่สุด</span><button class="lglink" onClick="{{ db.goMeas }}" style="padding: 0">ดูทั้งหมด ›</button></div>
-                <span style="font-size: 13px; color: #5B5B5B">ผลลดที่อนุมัติแล้ว (tCO₂e)</span>
-                <template data-k="if" value="{{ db.noTop }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีผลที่อนุมัติ</p></template>
-                <div style="display: flex; flex-direction: column; gap: 12px">
-                  <template data-k="for" list="{{ db.top }}" as="m" hint-placeholder-count="4"><button onClick="{{ m.go }}" style="display: flex; flex-direction: column; gap: 4px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; color: #041F3F; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.name }}</span><strong style="font-weight: 600; white-space: nowrap">{{ m.v }}</strong></span><span style="height: 8px; width: 100%; border-radius: 999px; background: #EDEDED; overflow: hidden; display: flex"><span style="width: {{ m.w }}%; background: #0B9485"></span></span></button></template>
-                </div>
-              </div>
-                <template data-k="if" value="{{ todoMore }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ goTodo }}" style="padding: 0; align-self: flex-start">{{ todoMoreL }}</button></template>
-              </div>
-            </div>
+          </div>
           </div>
         </section>
       </template>
