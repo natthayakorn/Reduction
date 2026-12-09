@@ -301,6 +301,48 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .vrin{width:110px;height:36px;box-sizing:border-box;border:1px solid #C9CFD8;border-radius:6px;padding:0 8px;text-align:right;font:inherit;font-size:14px;color:#041F3F;background:#FFFFFF}
 .vrin:disabled{background:#F4F6F8;color:#8A94A6;border-color:#E3E6EB}
 .rx code,.lgdlg code{font-family:inherit}
+.wzbar{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wzbar li{display:flex;align-items:center;gap:8px}
+.wzbar li+li::before{content:'';width:40px;height:2px;background:#D5DAE1;display:block}
+.wzbar-b{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:4px 2px;font:inherit;cursor:pointer}
+.wzbar-b:disabled{cursor:default}
+.wzbar-n{width:30px;height:30px;border-radius:999px;border:2px solid;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-sizing:border-box}
+.wzbar-t{font-size:15px;font-weight:600}
+.wzgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.wzsec{display:flex;flex-direction:column;gap:14px;padding:22px 24px;background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.wzsec-h h2{margin:0;font-size:17px;font-weight:600;color:#041F3F}
+.wzsec-h p{margin:4px 0 0;font-size:13px;color:#5B6577;line-height:1.6}
+.wzmore summary{cursor:pointer;font-size:15px;font-weight:600;color:#041F3F;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hint{font-size:13px;color:#5B6577;line-height:1.6}
+.atlist{display:flex;flex-direction:column;gap:8px}
+.atlist-h,.atrow{display:grid;grid-template-columns:28px minmax(0,1fr) 130px 150px;gap:12px;align-items:center}
+.atlist-h{padding:0 16px;font-size:12px;color:#5B6577}
+.atrow{padding:12px 16px;border:1.5px solid #E0E3E8;border-radius:10px;background:#FFFFFF;text-align:left;font:inherit;color:#041F3F;cursor:pointer}
+.atrow:hover:not(:disabled){border-color:#0B9485}
+.atrow:disabled{opacity:.5;cursor:not-allowed}
+.rad{width:20px;height:20px;border-radius:999px;border:2px solid #B8C0CC;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.rad span{width:10px;height:10px;border-radius:999px}
+.pill2{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.typegrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.typecard{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #E0E3E8;border-radius:10px;background:#FFFFFF;text-align:left;font:inherit;color:#041F3F;cursor:pointer}
+.typecard:hover:not(:disabled){border-color:#0B9485}
+.typecard:disabled{cursor:not-allowed}
+.typeic{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.typeinfo{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:8px;background:#F1FAF7;font-size:13px;color:#0B3F37}
+.typeinfo span{color:#3A4352}
+.blsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.blsum>div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:8px;background:#F7F8FA}
+.blsum strong{font-size:15px}
+.wzside{position:sticky;top:80px;display:flex;flex-direction:column;gap:14px;padding:20px;background:#FFFFFF;border:1px solid #E3E6EB;border-radius:12px}
+.wzsum{margin:0;display:flex;flex-direction:column;gap:10px}
+.wzsum div{display:flex;flex-direction:column;gap:2px}
+.wzsum dt{font-size:12px;color:#5B6577}
+.wzsum dd{margin:0;font-size:14px;font-weight:500;line-height:1.45;word-break:break-word}
+.wznext{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:8px;background:#F7F8FA;font-size:13px;color:#3A4352;line-height:1.55}
+.wznext strong{color:#041F3F}
+.wzactions{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;background:linear-gradient(to top,#F7F8FA 70%,rgba(247,248,250,0))}
+@media (max-width:1000px){.wzgrid{grid-template-columns:1fr}.wzside{position:static;order:-1}}
+@media (max-width:700px){.atlist-h{display:none}.atrow{grid-template-columns:24px minmax(0,1fr);row-gap:6px}.atrow>span:nth-child(3),.atrow>span:nth-child(4){grid-column:2;text-align:left !important}.wzbar li+li::before{width:16px}.wzbar-t{font-size:13px}.wzsec{padding:18px 16px}}
 .howbox{border:1px solid #E3E6EB;border-radius:10px;background:#FFFFFF;padding:0}
 .howbox summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:600;color:#041F3F;list-style:none}
 .howbox summary::-webkit-details-marker{display:none}
@@ -1788,129 +1830,162 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         </div>
       </sc-if>
 
-  <!-- ================= WIZARD: สร้างมาตรการ (ผู้ใช้ 3 ขั้น + ผู้ดูแลอนุมัติผล) ================= -->
+  <!-- ================= WIZARD: สร้างมาตรการ (ผู้ใช้ 3 ขั้น แล้วผู้ดูแลระบบอนุมัติผล) ================= -->
       <sc-if value="{{ wzOpen }}" hint-placeholder-val="{{ false }}">
-        <section class="legacy lgpage rx" aria-label="{{ wz.title }}"><div class="lgbody">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button class="back" onClick="{{ wz.close }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>ยกเลิกและกลับ</button></div>
-          <div class="ph"><div class="pht"><h1>{{ wz.title }}</h1><span class="sub">ผู้ใช้ทำเอง 3 ขั้น ที่เหลือระบบทำให้ · หลังบันทึก ผู้ใช้บันทึกข้อมูลการปล่อยตามปกติทุกเดือน ไม่ต้องกรอกอะไรเพิ่มในมาตรการ</span></div></div>
-          <ol aria-label="ขั้นตอน" class="wzsteps">
-            <sc-for list="{{ wz.steps }}" as="st" hint-placeholder-count="4"><li style="display: flex"><button onClick="{{ st.go }}" aria-current="{{ st.cur }}" disabled="{{ st.dis }}" style="flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid {{ st.bd }}; background: {{ st.bg }}; color: {{ st.fg }}; text-align: left; font: inherit; cursor: pointer"><span style="width: 26px; height: 26px; flex: 0 0 26px; border-radius: 999px; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{ st.n }}</span><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ st.t }}</span><span style="font-size: 12px; opacity: .8">{{ st.d }}</span></span></button></li></sc-for>
+        <section class="legacy lgpage rx" aria-label="{{ wz.title }}"><div class="lgbody" style="gap: 20px">
+          <div><button class="back" onClick="{{ wz.close }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>ยกเลิกและกลับ</button></div>
+          <div class="ph"><div class="pht"><h1>{{ wz.title }}</h1><span class="sub">กรอก 3 ขั้น ใช้เวลาประมาณ 3 นาที · หลังบันทึก ระบบคำนวณผลลดให้ทุกเดือนจากข้อมูลการปล่อยที่บันทึกตามปกติ</span></div></div>
+
+          <ol class="wzbar" aria-label="ขั้นตอน">
+            <sc-for list="{{ wz.steps }}" as="st" hint-placeholder-count="3"><li><button onClick="{{ st.go }}" aria-current="{{ st.cur }}" disabled="{{ st.dis }}" class="wzbar-b" style="color: {{ st.fg }}"><span class="wzbar-n" style="background: {{ st.nbg }}; color: {{ st.nfg }}; border-color: {{ st.nbd }}">{{ st.mark }}</span><span class="wzbar-t">{{ st.t }}</span></button></li></sc-for>
           </ol>
-          <sc-if value="{{ wz.hasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616">{{ wz.err }}</div></sc-if>
-          <div class="note" style="background: #F7F7F7; color: #041F3F">กิจกรรมที่จะลด: <strong>{{ wz.atL }}</strong><sc-if value="{{ wz.fromDash }}" hint-placeholder-val="{{ false }}"> · ระบบเติมให้จากหน้าภาพรวม</sc-if></div>
 
-          <!-- ขั้นที่ 1 -->
-          <sc-if value="{{ wz.s1 }}" hint-placeholder-val="{{ true }}">
-            <div class="lgcard" style="padding: 22px 24px; gap: 16px">
-              <div><h2 class="h3" style="font-size: 17px">1. เลือกกิจกรรมที่จะลด</h2><span class="mut" style="font-size: 13px">กิจกรรมคือ “สิ่งที่ทำให้เกิดการปล่อย” ที่ตั้งไว้ใน ตั้งค่า → รูปแบบกิจกรรม (สินทรัพย์ + แหล่งที่มา + หน่วย) · ตัวช่วยเลือกแสดง tCO₂e ต่อปี และจำนวนเดือนที่มีข้อมูลการปล่อยอนุมัติแล้วใน 12 เดือนล่าสุด</span></div>
-              <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-                <label class="lgsearch" aria-label="ค้นหากิจกรรม" style="flex: 1 1 240px; width: auto; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ wz.q }}" onInput="{{ wz.onQ }}" placeholder="ค้นหากิจกรรม สินทรัพย์ หรือองค์กร"></label>
-                <label class="lgf" style="flex: 0 1 220px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ wz.org }}" onChange="{{ wz.onOrg }}"><option value="all">ทั้งหมด</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
-                <label class="lgf" style="flex: 0 1 220px"><span class="lgl">กลุ่ม</span><select class="lgsel" value="{{ wz.grp }}" onChange="{{ wz.onGrp }}"><option value="all">ทั้งหมด</option><option value="พลังงาน">พลังงาน</option><option value="เชื้อเพลิง">เชื้อเพลิง</option><option value="การเดินทางเพื่อธุรกิจ">การเดินทางเพื่อธุรกิจ</option></select></label>
-              </div>
-              <sc-if value="{{ wz.noAtRows }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">ไม่พบกิจกรรมตามตัวกรอง</p></sc-if>
-              <div role="radiogroup" aria-label="กิจกรรม" class="atgrid">
-                <sc-for list="{{ wz.atRows }}" as="r" hint-placeholder-count="6"><button role="radio" aria-checked="{{ r.on }}" onClick="{{ r.pick }}" class="atcard" style="border-color: {{ r.bd }}; background: {{ r.bg }}">
-                  <span style="display: flex; gap: 8px; align-items: center; width: 100%"><strong style="font-size: 14px">{{ r.no }}</strong><span style="font-size: 12px; color: #5B6577; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.org }} · {{ r.scope }}</span><sc-if value="{{ r.full }}" hint-placeholder-val="{{ false }}"><span class="bdg" style="background: #FDECEC; color: #9B1C1C">สัดส่วนเต็ม</span></sc-if></span>
-                  <span style="font-size: 14px; line-height: 1.45">{{ r.name }}</span>
-                  <span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px"><span><strong style="font-weight: 600">{{ r.t }}</strong></span><span style="color: #5B6577">ข้อมูลการปล่อยอนุมัติ {{ r.n }}</span><span style="color: #5B6577">เหลือสัดส่วน {{ r.rem }}</span></span>
-                  <sc-if value="{{ r.hasWho }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A4B08">ใช้อยู่: {{ r.who }}</span></sc-if>
-                </button></sc-for>
-              </div>
-            </div>
-          </sc-if>
+          <div class="wzgrid">
+            <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+              <sc-if value="{{ wz.hasErr }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616">{{ wz.err }}</div></sc-if>
 
-          <!-- ขั้นที่ 2 -->
-          <sc-if value="{{ wz.s2 }}" hint-placeholder-val="{{ false }}">
-            <div class="lgcard" style="padding: 22px 24px; gap: 18px">
-              <h2 class="h3" style="font-size: 17px">2. กรอกข้อมูลมาตรการ</h2>
-              <div class="lgfg">
-                <label class="lgff"><span>ชื่อมาตรการ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.name }}" onInput="{{ wz.onName }}" placeholder="เช่น เปลี่ยนหลอด LED ชั้น 1"></label>
-                <label class="lgff"><span>วันเริ่มใช้งาน <span style="color: #D9453B">*</span></span><input class="lgin" type="date" value="{{ wz.start }}" onInput="{{ wz.onStart }}"></label>
-                <label class="lgff"><span>ผู้รับผิดชอบ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.owner }}" onInput="{{ wz.onOwner }}"></label>
-                <label class="lgff"><span>เป้าที่เกี่ยวข้อง (ไม่บังคับ)</span><span class="lgsw"><select class="lgin" value="{{ wz.goal }}" onChange="{{ wz.onGoal }}"><option value="">ไม่ผูกเป้าหมาย</option><sc-for list="{{ wz.goals }}" as="g" hint-placeholder-count="4"><option value="{{ g.v }}" disabled="{{ g.dis }}">{{ g.l }}</option></sc-for></select></span></label>
-              </div>
-              <sc-if value="{{ wz.goalOk }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #0B7A6D">✓ {{ wz.goalOkL }}</span></sc-if>
-              <sc-if value="{{ wz.hasGoalBad }}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size: 12px">เป้าที่ผูกไม่ได้: {{ wz.goalBad }}</span></sc-if>
-              <div style="display: flex; flex-direction: column; gap: 10px">
-                <span style="font-size: 15px; font-weight: 600">วิธีลด <span style="color: #D9453B">*</span> <span class="mut" style="font-weight: 400; font-size: 13px">ทุกกิจกรรมคำนวณจาก ปริมาณ × ตัวคูณการปล่อยการลดจึงมีได้ 3 วิธี และกรณีพิเศษโซลาร์</span></span>
-                <div role="radiogroup" aria-label="วิธีลด" class="typegrid">
-                  <sc-for list="{{ wz.types }}" as="t" hint-placeholder-count="4"><button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" disabled="{{ t.dis }}" class="atcard" style="border-color: {{ t.bd }}; background: {{ t.bg }}; opacity: {{ t.op }}"><strong style="font-size: 14px">{{ t.l }}</strong><span style="font-size: 13px">{{ t.s }} · {{ t.links }}</span><span style="font-size: 12px; color: #5B6577">เช่น {{ t.ex }}</span><code style="font-size: 12px; background: #F4F6F8; padding: 4px 6px; border-radius: 4px; white-space: normal">{{ t.f }}</code></button></sc-for>
+              <!-- ขั้นที่ 1 -->
+              <sc-if value="{{ wz.s1 }}" hint-placeholder-val="{{ true }}">
+                <div class="wzsec">
+                  <div class="wzsec-h"><h2>เลือกกิจกรรมที่จะลด</h2><p>กิจกรรมคือสิ่งที่ทำให้เกิดการปล่อยและมีอยู่แล้วในระบบ เช่น มิเตอร์ไฟฟ้าของอาคาร · เรียงจากที่ปล่อยมากไปน้อย · กิจกรรมที่สัดส่วนเต็มแล้วเลือกไม่ได้</p></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                    <label class="lgsearch" aria-label="ค้นหากิจกรรม" style="flex: 1 1 200px; min-width: 0; max-width: 100%; box-sizing: border-box; width: auto; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ wz.q }}" onInput="{{ wz.onQ }}" placeholder="ค้นหาชื่อกิจกรรมหรือสินทรัพย์"></label>
+                    <label class="lgf" style="flex: 0 1 230px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ wz.org }}" onChange="{{ wz.onOrg }}"><option value="all">ทั้งหมด</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
+                  </div>
+                  <sc-if value="{{ wz.noAtRows }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">ไม่พบกิจกรรมตามตัวกรอง</p></sc-if>
+                  <div role="radiogroup" aria-label="กิจกรรม" class="atlist">
+                    <div class="atlist-h" aria-hidden="true"><span></span><span>กิจกรรม</span><span style="text-align: right">ปล่อยต่อปี</span><span>ข้อมูล 12 เดือนล่าสุด</span></div>
+                    <sc-for list="{{ wz.atRows }}" as="r" hint-placeholder-count="6"><button role="radio" aria-checked="{{ r.on }}" onClick="{{ r.pick }}" disabled="{{ r.full }}" class="atrow" style="background: {{ r.bg }}; border-color: {{ r.bd }}">
+                      <span class="rad" style="border-color: {{ r.rbd }}"><span style="background: {{ r.rdot }}"></span></span>
+                      <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px; font-weight: 600">{{ r.no }}</strong><span style="font-size: 12px; color: #5B6577">{{ r.org }} · {{ r.scope }} · หน่วย {{ r.unit }}</span><sc-if value="{{ r.hasWho }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #8A4B08">มีมาตรการอื่นใช้อยู่ · เหลือสัดส่วน {{ r.rem }}</span></sc-if></span>
+                      <span style="text-align: right; font-size: 14px; font-weight: 600; white-space: nowrap">{{ r.t }}</span>
+                      <span><span class="pill2" style="background: {{ r.nbg }}; color: {{ r.nfg }}">{{ r.nL }}</span></span>
+                    </button></sc-for>
+                  </div>
+                  <sc-if value="{{ wz.hasFull }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ wz.togFull }}" style="padding: 0; align-self: flex-start">{{ wz.fullL }}</button></sc-if>
                 </div>
-              </div>
-              <sc-if value="{{ wz.isB }}" hint-placeholder-val="{{ false }}">
-                <div class="subbox">
-                  <strong style="font-size: 14px">กิจกรรมใหม่ (ทิศทาง “เพิ่ม”) <span style="color: #D9453B">*</span></strong>
-                  <span class="mut" style="font-size: 13px">ผลลดคือส่วนที่ลดของกิจกรรมเดิม หักการปล่อยที่เพิ่มของกิจกรรมใหม่ ถ้าไม่หัก ผลลดจะสูงเกินจริง</span>
-                  <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><label class="lgf" style="flex: 1 1 320px"><span class="lgl">กิจกรรมใหม่</span><select class="lgsel" value="{{ wz.newAt }}" onChange="{{ wz.onNewAt }}"><option value="">เลือกกิจกรรม…</option><sc-for list="{{ wz.newAts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label><sc-if value="{{ wz.noXat }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ wz.openXat }}">+ สร้างกิจกรรมใหม่</button></sc-if></div>
-                  <sc-if value="{{ wz.xat }}" hint-placeholder-val="{{ false }}">
-                    <div class="subbox" style="background: #FFFFFF">
-                      <strong style="font-size: 14px">สร้างกิจกรรมใหม่ (เช่น ไฟชาร์จ EV)</strong>
-                      <div class="lgfg"><label class="lgff"><span>สินทรัพย์ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.xatAsset }}" onInput="{{ wz.onXatAsset }}" placeholder="เช่น จุดชาร์จ EV ลานจอด"></label><label class="lgff"><span>แหล่งที่มา</span><span class="lgsw"><select class="lgin" value="{{ wz.xatSrc }}" onChange="{{ wz.onXatSrc }}"><sc-for list="{{ wz.xatSrcs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span></label></div>
-                      <span class="mut" style="font-size: 12px">{{ wz.xatInfo }}</span>
-                      <div style="display: flex; gap: 8px; justify-content: flex-end"><button class="lgbtn2" onClick="{{ wz.cancelXat }}">ยกเลิก</button><button class="lgbtn" onClick="{{ wz.saveXat }}" disabled="{{ wz.xatDis }}">สร้างกิจกรรม</button></div>
+              </sc-if>
+
+              <!-- ขั้นที่ 2 -->
+              <sc-if value="{{ wz.s2 }}" hint-placeholder-val="{{ false }}">
+                <div class="wzsec">
+                  <div class="wzsec-h"><h2>ข้อมูลมาตรการ</h2><p>ช่องที่มี * ต้องกรอก</p></div>
+                  <label class="lgff"><span>ชื่อมาตรการ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.name }}" onInput="{{ wz.onName }}" placeholder="เช่น เปลี่ยนหลอด LED ชั้น 1"></label>
+                  <div class="lgfg">
+                    <label class="lgff"><span>วันเริ่มใช้งาน <span style="color: #D9453B">*</span></span><input class="lgin" type="date" value="{{ wz.start }}" onInput="{{ wz.onStart }}"></label>
+                    <label class="lgff"><span>ผู้รับผิดชอบ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.owner }}" onInput="{{ wz.onOwner }}"></label>
+                  </div>
+                  <span class="hint">เดือนที่เริ่มใช้งานจะไม่ถูกนับทั้งในค่าฐานและในผลลด เพราะมีทั้งช่วงก่อนและหลังปนกัน</span>
+                </div>
+                <div class="wzsec">
+                  <div class="wzsec-h"><h2>ลดด้วยวิธีไหน <span style="color: #D9453B">*</span></h2><p>เลือกวิธีที่ตรงกับสิ่งที่ทำ ระบบจะใช้สูตรตามวิธีนั้น</p></div>
+                  <div role="radiogroup" aria-label="วิธีลด" class="typegrid2">
+                    <sc-for list="{{ wz.types }}" as="t" hint-placeholder-count="4"><button role="radio" aria-checked="{{ t.on }}" onClick="{{ t.pick }}" disabled="{{ t.dis }}" class="typecard" style="border-color: {{ t.bd }}; background: {{ t.bg }}; opacity: {{ t.op }}">
+                      <span class="typeic" style="background: {{ t.ibg }}; color: {{ t.ifg }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.ip }}"></path></svg></span>
+                      <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><strong style="font-size: 14px">{{ t.l }}</strong><span style="font-size: 12px; color: #5B6577">เช่น {{ t.ex }}</span></span>
+                    </button></sc-for>
+                  </div>
+                  <div class="typeinfo"><strong>{{ wz.tSel.l }}</strong><span>{{ wz.tSel.s }} · {{ wz.tSel.links }}</span><span>{{ wz.tSel.f }}</span></div>
+                  <sc-if value="{{ wz.isB }}" hint-placeholder-val="{{ false }}">
+                    <div class="subbox">
+                      <strong style="font-size: 14px">กิจกรรมใหม่ที่มาแทน <span style="color: #D9453B">*</span></strong>
+                      <span class="hint">ระบบจะหักการปล่อยของกิจกรรมใหม่ออก เพื่อไม่ให้ผลลดสูงเกินจริง</span>
+                      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><label class="lgf" style="flex: 1 1 300px"><span class="lgl">กิจกรรมใหม่</span><select class="lgsel" value="{{ wz.newAt }}" onChange="{{ wz.onNewAt }}"><option value="">เลือกกิจกรรม…</option><sc-for list="{{ wz.newAts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label><sc-if value="{{ wz.noXat }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ wz.openXat }}">+ สร้างกิจกรรมใหม่</button></sc-if></div>
+                      <sc-if value="{{ wz.xat }}" hint-placeholder-val="{{ false }}">
+                        <div class="subbox" style="background: #FFFFFF">
+                          <strong style="font-size: 14px">สร้างกิจกรรมใหม่ (เช่น ไฟชาร์จรถ EV)</strong>
+                          <div class="lgfg"><label class="lgff"><span>สินทรัพย์ <span style="color: #D9453B">*</span></span><input class="lgin" value="{{ wz.xatAsset }}" onInput="{{ wz.onXatAsset }}" placeholder="เช่น จุดชาร์จ EV ลานจอด"></label><label class="lgff"><span>แหล่งที่มา</span><span class="lgsw"><select class="lgin" value="{{ wz.xatSrc }}" onChange="{{ wz.onXatSrc }}"><sc-for list="{{ wz.xatSrcs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span></label></div>
+                          <span class="hint">{{ wz.xatInfo }}</span>
+                          <div style="display: flex; gap: 8px; justify-content: flex-end"><button class="lgbtn2" onClick="{{ wz.cancelXat }}">ยกเลิก</button><button class="lgbtn" onClick="{{ wz.saveXat }}" disabled="{{ wz.xatDis }}">สร้างกิจกรรม</button></div>
+                        </div>
+                      </sc-if>
                     </div>
                   </sc-if>
+                  <sc-if value="{{ wz.isC }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08">ตรวจว่าการปล่อยไม่ได้ย้ายไปที่อื่น เช่น เลิกใช้รถคันหนึ่งแต่อีกคันวิ่งมากขึ้น ถ้าย้าย ให้เลือก “เปลี่ยนแหล่งพลังงาน” แทน · การปิดทั้งสาขาเป็นการเปลี่ยนขอบเขตองค์กร ไม่นับเป็นผลลด</div></sc-if>
                 </div>
-              </sc-if>
-              <sc-if value="{{ wz.isC }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08">ตรวจว่าไม่ได้ย้ายการปล่อยไปที่อื่น (เช่น เลิกใช้รถคันหนึ่ง แต่อีกคันวิ่งมากขึ้น) ถ้าย้าย ให้ใช้วิธีเปลี่ยนแหล่งพลังงาน · การปิดทั้งสาขาเป็นการเปลี่ยนขอบเขตองค์กร ควรคำนวณปีฐานของเป้าใหม่ ไม่นับเป็นผลลด</div></sc-if>
-              <sc-if value="{{ wz.isSolar }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #E8F1FB; color: #1D4F8C">โซลาร์ไม่ต้องใช้ค่าฐาน: ทุก kWh ที่ผลิตและใช้เองคือไฟฟ้าจากระบบสายส่ง ที่ไม่ต้องซื้อ · ผลลด = kWh จากข้อมูลการปล่อยประเภท “โซลาร์เซลล์ (พลังงานหมุนเวียน)” × ตัวคูณการปล่อยไฟฟ้าจากระบบสายส่ง</div></sc-if>
-              <sc-if value="{{ wz.hasOthers }}" hint-placeholder-val="{{ false }}">
-                <div class="subbox">
-                  <strong style="font-size: 14px">สัดส่วนผลลด <span style="color: #D9453B">*</span></strong>
-                  <span style="font-size: 13px">{{ wz.remL }}</span>
-                  <span class="mut" style="font-size: 12px">มิเตอร์วัดได้แค่ผลรวม จึงแบ่งตามสัดส่วนที่ผู้ใช้กำหนด (เช่น อิงค่าประมาณผลลด) รวมทุกมาตรการต้องไม่เกิน 100% · ถ้าต้องการผลแยกที่แม่นกว่า ให้ติดมิเตอร์ย่อยแล้วสร้างกิจกรรม แยก</span>
-                  <label class="lgff" style="max-width: 220px"><span>สัดส่วน (%)</span><input class="lgin" type="number" min="0" max="100" value="{{ wz.alloc }}" onInput="{{ wz.onAlloc }}"></label>
-                  <sc-if value="{{ wz.remZero }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #9B1C1C">สัดส่วนบนกิจกรรมนี้เหลือ 0% บันทึกมาตรการใหม่ไม่ได้</span></sc-if>
-                </div>
-              </sc-if>
-              <details class="subbox" style="gap: 12px"><summary style="cursor: pointer; font-weight: 600; font-size: 14px">หลักฐานและตัวเลขประมาณการ (ไม่บังคับ)</summary>
-                <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px">
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end"><label class="lgff" style="flex: 1 1 300px"><span>ชื่อไฟล์หลักฐาน</span><input class="lgin" value="{{ wz.evIn }}" onInput="{{ wz.onEvIn }}" placeholder="เช่น ใบส่งมอบงานติดตั้ง.pdf"></label><button class="lgbtn2" onClick="{{ wz.addEv }}">แนบไฟล์</button></div>
-                  <sc-if value="{{ wz.noEvid }}" hint-placeholder-val="{{ true }}"><span class="mut" style="font-size: 13px">ยังไม่มีไฟล์</span></sc-if>
-                  <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ wz.evid }}" as="e" hint-placeholder-count="1"><span class="atchip">{{ e.n }} <button class="lglink" onClick="{{ e.rm }}" aria-label="ลบ {{ e.n }}" style="padding: 0 0 0 4px">✕</button></span></sc-for></div>
-                  <div class="lgfg">
-                    <label class="lgff"><span>ค่าประมาณผลลดต่อปี (tCO₂e/ปี)</span><input class="lgin" type="number" value="{{ wz.exAnte }}" onInput="{{ wz.onExAnte }}" placeholder="ใช้วางแผน ไม่นับเป็นผล"></label>
-                    <label class="lgff"><span>เงินลงทุน (บาท)</span><input class="lgin" type="number" value="{{ wz.capex }}" onInput="{{ wz.onCapex }}"></label>
-                    <label class="lgff"><span>เงินที่ประหยัดได้ (บาท/ปี)</span><input class="lgin" type="number" value="{{ wz.save }}" onInput="{{ wz.onSave }}"></label>
+                <sc-if value="{{ wz.hasOthers }}" hint-placeholder-val="{{ false }}">
+                  <div class="wzsec">
+                    <div class="wzsec-h"><h2>สัดส่วนผลลด <span style="color: #D9453B">*</span></h2><p>{{ wz.remL }}</p></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end"><label class="lgff" style="width: 180px"><span>สัดส่วนของมาตรการนี้ (%)</span><input class="lgin" type="number" min="0" max="100" value="{{ wz.alloc }}" onInput="{{ wz.onAlloc }}"></label><span class="hint" style="flex: 1 1 260px">มิเตอร์วัดได้แค่ยอดรวม จึงแบ่งผลลดตามสัดส่วน รวมทุกมาตรการบนกิจกรรมเดียวกันต้องไม่เกิน 100%</span></div>
+                    <sc-if value="{{ wz.remZero }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616">สัดส่วนบนกิจกรรมนี้เต็มแล้ว บันทึกมาตรการใหม่ไม่ได้ · ลดสัดส่วนของมาตรการเดิมก่อน หรือติดมิเตอร์ย่อยแล้วสร้างกิจกรรมแยก</div></sc-if>
                   </div>
+                </sc-if>
+                <div class="wzsec">
+                  <div class="wzsec-h"><h2>เป้าหมายที่เกี่ยวข้อง</h2><p>ไม่บังคับ · เลือกได้เฉพาะเป้าที่ครอบคลุมขอบเขตของกิจกรรมนี้</p></div>
+                  <label class="lgff"><span>เป้าหมาย</span><span class="lgsw"><select class="lgin" value="{{ wz.goal }}" onChange="{{ wz.onGoal }}"><option value="">ไม่ผูกเป้าหมาย</option><sc-for list="{{ wz.goals }}" as="g" hint-placeholder-count="4"><option value="{{ g.v }}" disabled="{{ g.dis }}">{{ g.l }}</option></sc-for></select></span></label>
+                  <sc-if value="{{ wz.goalOk }}" hint-placeholder-val="{{ false }}"><span class="hint" style="color: #0B7A6D">✓ {{ wz.goalOkL }}</span></sc-if>
                 </div>
-              </details>
-            </div>
-          </sc-if>
+                <details class="wzsec wzmore">
+                  <summary>ข้อมูลเพิ่มเติม <span class="hint">ไม่บังคับ · หลักฐาน ค่าประมาณผลลด และตัวเลขการเงิน</span></summary>
+                  <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 14px">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end"><label class="lgff" style="flex: 1 1 280px"><span>ไฟล์หลักฐาน</span><input class="lgin" value="{{ wz.evIn }}" onInput="{{ wz.onEvIn }}" placeholder="เช่น ใบส่งมอบงานติดตั้ง.pdf"></label><button class="lgbtn2" onClick="{{ wz.addEv }}">แนบไฟล์</button></div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ wz.evid }}" as="e" hint-placeholder-count="1"><span class="atchip">{{ e.n }} <button class="lglink" onClick="{{ e.rm }}" aria-label="ลบ {{ e.n }}" style="padding: 0 0 0 4px">✕</button></span></sc-for></div>
+                    <div class="lgfg">
+                      <label class="lgff"><span>ค่าประมาณผลลด (tCO₂e/ปี)</span><input class="lgin" type="number" value="{{ wz.exAnte }}" onInput="{{ wz.onExAnte }}" placeholder="ใช้วางแผน"></label>
+                      <label class="lgff"><span>เงินลงทุน (บาท)</span><input class="lgin" type="number" value="{{ wz.capex }}" onInput="{{ wz.onCapex }}"></label>
+                      <label class="lgff"><span>เงินที่ประหยัดได้ (บาท/ปี)</span><input class="lgin" type="number" value="{{ wz.save }}" onInput="{{ wz.onSave }}"></label>
+                    </div>
+                  </div>
+                </details>
+              </sc-if>
 
-          <!-- ขั้นที่ 3 -->
-          <sc-if value="{{ wz.s3 }}" hint-placeholder-val="{{ false }}">
-            <div class="lgcard" style="padding: 22px 24px; gap: 16px">
-              <div><h2 class="h3" style="font-size: 17px">3. ยืนยันค่าฐาน</h2><span class="mut" style="font-size: 13px">ค่าฐานคือปริมาณ “ถ้าไม่ได้ทำมาตรการ” ระบบเสนอช่วงให้เอง: 12 เดือนก่อนเดือนที่เริ่มใช้งาน ({{ wz.startL }}) · เดือนที่เริ่มใช้งานไม่ใช้ทั้งเป็นค่าฐานและไม่คำนวณผล</span></div>
-              <sc-if value="{{ wz.isSolar }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #E8F1FB; color: #1D4F8C">การผลิตไฟฟ้าโซลาร์ไม่ต้องใช้ค่าฐาน · กดบันทึกมาตรการได้เลย</div></sc-if>
-              <sc-if value="{{ wz.hasBl }}" hint-placeholder-val="{{ true }}">
-                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
-                  <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 260px"><strong style="font-size: 14px">ช่วงค่าฐาน: {{ wz.win }}</strong><span style="font-size: 13px; color: #5B6577">ข้อมูลการปล่อยอนุมัติแล้ว {{ wz.blN }}/12 เดือน</span></div>
-                  <label class="lgf" style="flex: 0 1 280px"><span class="lgl">ปรับตามตัวแปร</span><select class="lgsel" value="{{ wz.vr }}" onChange="{{ wz.onVr }}"><option value="">ไม่ปรับ</option><option value="ชั่วโมงทำงาน">ชั่วโมงทำงาน</option><option value="ระยะทาง">ระยะทาง (กม.)</option><option value="ผลผลิต">ผลผลิต</option></select></label>
-                </div>
-                <sc-if value="{{ wz.hasVr }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #F7F7F7; color: #374151">สูตรปรับ: ค่าฐาน × ค่าตัวแปรเดือนนี้ ÷ ค่าตัวแปรเดือนฐาน · กรอกค่า{{ wz.vrName }}รายเดือน ({{ wz.vrU }}) ของช่วงค่าฐานในคอลัมน์ขวา</div></sc-if>
-                <sc-if value="{{ wz.blShort }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08"><strong>ค่าฐานสั้น</strong> — เดือนที่ขาดจะใช้ค่าเฉลี่ยของเดือนที่มี ส่งอนุมัติได้</div></sc-if>
-                <sc-if value="{{ wz.blFew }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616">มีเดือนที่ข้อมูลการปล่อยอนุมัติแล้วน้อยกว่า 3 เดือน ส่งอนุมัติค่าฐานไม่ได้ · บันทึกเป็นแบบร่างไว้ก่อนได้</div></sc-if>
-                <div class="lgtw"><table class="lgtb"><thead><tr><th>เดือน</th><th>ข้อมูลการปล่อย</th><th style="text-align: right">ปริมาณ ({{ wz.blUnit }})</th><th>สถานะข้อมูล</th><th>ใช้ในค่าฐาน</th><th style="text-align: right; min-width: 130px">ค่าตัวแปร</th></tr></thead>
-                  <tbody><sc-for list="{{ wz.bls }}" as="r" hint-placeholder-count="12"><tr>
-                    <td style="white-space: nowrap">{{ r.ym }}</td>
-                    <td style="white-space: nowrap"><sc-if value="{{ r.hasId }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ r.goEm }}" style="padding: 0">ดูข้อมูล</button></sc-if><sc-if value="{{ r.est }}" hint-placeholder-val="{{ false }}"><span class="mut" style="margin-left: 6px">· ค่าเฉลี่ย</span></sc-if></td>
-                    <td style="text-align: right">{{ r.qty }}</td><td>{{ r.st }}</td>
-                    <td><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><span class="bdg" style="background: #E3F5EF; color: #0B7A6D">ใช้ได้</span></sc-if><sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><span class="bdg" style="background: #FFE9A8; color: #6B4E00">ใช้ไม่ได้</span></sc-if><sc-if value="{{ r.est }}" hint-placeholder-val="{{ false }}"><span class="bdg" style="background: #FFF4E5; color: #8A4B08">เติมค่าเฉลี่ย</span></sc-if></td>
-                    <td style="text-align: right"><input class="vrin" type="number" value="{{ r.x }}" onInput="{{ r.onX }}" disabled="{{ wz.noVr }}" aria-label="ค่าตัวแปร {{ r.ym }}"></td>
-                  </tr></sc-for></tbody></table></div>
+              <!-- ขั้นที่ 3 -->
+              <sc-if value="{{ wz.s3 }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ wz.isSolar }}" hint-placeholder-val="{{ false }}">
+                  <div class="wzsec"><div class="wzsec-h"><h2>ไม่ต้องใช้ค่าฐาน</h2><p>ไฟที่ผลิตและใช้เองทุก kWh คือไฟจากระบบสายส่งที่ไม่ต้องซื้อ ระบบคำนวณผลลดจากข้อมูลโซลาร์รายเดือนได้เลย</p></div></div>
+                </sc-if>
+                <sc-if value="{{ wz.hasBl }}" hint-placeholder-val="{{ true }}">
+                  <div class="wzsec">
+                    <div class="wzsec-h"><h2>ยืนยันค่าฐาน</h2><p>ค่าฐานคือปริมาณ “ถ้าไม่ได้ทำมาตรการ” ระบบดึงข้อมูล 12 เดือนก่อนเริ่มใช้งานมาให้แล้ว ตรวจว่าถูกต้อง แล้วส่งให้ผู้ดูแลอนุมัติ</p></div>
+                    <div class="blsum">
+                      <div><span class="hint">ช่วงค่าฐาน</span><strong>{{ wz.win }}</strong></div>
+                      <div><span class="hint">เดือนที่ใช้ได้</span><strong>{{ wz.blN }} จาก 12 เดือน</strong></div>
+                      <div><span class="hint">สถานะ</span><span class="pill2" style="background: {{ wz.blStBg }}; color: {{ wz.blStFg }}">{{ wz.blStL }}</span></div>
+                    </div>
+                    <sc-if value="{{ wz.blShort }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08">ข้อมูลไม่ครบ 12 เดือน เดือนที่ขาดระบบจะใช้ค่าเฉลี่ยของเดือนที่มีแทน ส่งอนุมัติได้</div></sc-if>
+                    <sc-if value="{{ wz.blFew }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616">มีข้อมูลที่อนุมัติแล้วน้อยกว่า 3 เดือน จึงยังส่งอนุมัติไม่ได้ · บันทึกเป็นแบบร่างไว้ก่อน แล้วกลับมาส่งเมื่อข้อมูลครบ</div></sc-if>
+                    <sc-if value="{{ wz.noVr }}" hint-placeholder-val="{{ true }}">
+                      <div class="lgtw"><table class="lgtb"><thead><tr><th>เดือน</th><th style="text-align: right">ปริมาณ ({{ wz.blUnit }})</th><th>ใช้ในค่าฐาน</th><th></th></tr></thead>
+                        <tbody><sc-for list="{{ wz.bls }}" as="r" hint-placeholder-count="12"><tr>
+                          <td style="white-space: nowrap">{{ r.ym }}</td><td style="text-align: right">{{ r.qty }}</td>
+                          <td><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><span class="pill2" style="background: #E3F5EF; color: #0B7A6D">✓ ใช้ได้</span></sc-if><sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFE9A8; color: #6B4E00">ใช้ไม่ได้ · {{ r.st }}</span></sc-if><sc-if value="{{ r.est }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFF4E5; color: #8A4B08">ใช้ค่าเฉลี่ยแทน · {{ r.st }}</span></sc-if></td>
+                          <td style="text-align: right"><sc-if value="{{ r.hasId }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ r.goEm }}" style="padding: 0; font-size: 13px">ดูข้อมูล</button></sc-if></td>
+                        </tr></sc-for></tbody></table></div>
+                    </sc-if>
+                    <sc-if value="{{ wz.hasVr }}" hint-placeholder-val="{{ false }}">
+                      <div class="lgtw"><table class="lgtb"><thead><tr><th>เดือน</th><th style="text-align: right">ปริมาณ ({{ wz.blUnit }})</th><th>ใช้ในค่าฐาน</th><th style="text-align: right">{{ wz.vrName }} ({{ wz.vrU }})</th></tr></thead>
+                        <tbody><sc-for list="{{ wz.bls }}" as="r" hint-placeholder-count="12"><tr>
+                          <td style="white-space: nowrap">{{ r.ym }}</td><td style="text-align: right">{{ r.qty }}</td>
+                          <td><sc-if value="{{ r.ok }}" hint-placeholder-val="{{ true }}"><span class="pill2" style="background: #E3F5EF; color: #0B7A6D">✓ ใช้ได้</span></sc-if><sc-if value="{{ r.bad }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFE9A8; color: #6B4E00">ใช้ไม่ได้ · {{ r.st }}</span></sc-if><sc-if value="{{ r.est }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #FFF4E5; color: #8A4B08">ใช้ค่าเฉลี่ยแทน · {{ r.st }}</span></sc-if></td>
+                          <td style="text-align: right"><input class="vrin" type="number" value="{{ r.x }}" onInput="{{ r.onX }}" aria-label="{{ wz.vrName }} {{ r.ym }}"></td>
+                        </tr></sc-for></tbody></table></div>
+                    </sc-if>
+                    <details class="subbox" open="{{ wz.hasVr }}">
+                      <summary style="cursor: pointer; font-weight: 600; font-size: 14px">ปรับค่าฐานตามตัวแปร <span class="hint" style="font-weight: 400">ไม่บังคับ · ใช้เมื่อปริมาณขึ้นกับชั่วโมงทำงาน ระยะทาง หรือผลผลิต</span></summary>
+                      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding-top: 12px">
+                        <label class="lgff" style="width: 240px"><span>ตัวแปร</span><span class="lgsw"><select class="lgin" value="{{ wz.vr }}" onChange="{{ wz.onVr }}"><option value="">ไม่ปรับ</option><option value="ชั่วโมงทำงาน">ชั่วโมงทำงาน</option><option value="ระยะทาง">ระยะทาง (กม.)</option><option value="ผลผลิต">ผลผลิต</option></select></span></label>
+                        <span class="hint" style="flex: 1 1 260px">ระบบปรับค่าฐาน = ค่าฐาน × ค่าตัวแปรเดือนนี้ ÷ ค่าตัวแปรเดือนฐาน · กรอกค่าตัวแปรรายเดือนในตารางด้านบน</span>
+                      </div>
+                    </details>
+                  </div>
+                </sc-if>
               </sc-if>
             </div>
-          </sc-if>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+            <aside class="wzside" aria-label="สรุปมาตรการ">
+              <strong style="font-size: 15px">สรุป</strong>
+              <dl class="wzsum"><sc-for list="{{ wz.sum }}" as="x" hint-placeholder-count="6"><div><dt>{{ x.k }}</dt><dd style="color: {{ x.c }}">{{ x.v }}</dd></div></sc-for></dl>
+              <div class="wznext"><strong>หลังบันทึก</strong><span>ผู้ดูแลระบบอนุมัติค่าฐานครั้งเดียว จากนั้นระบบคำนวณผลลดทุกเดือน และผู้ดูแลอนุมัติผลในหน้า “ผลการติดตาม”</span></div>
+            </aside>
+          </div>
+
+          <div class="wzactions">
             <sc-if value="{{ wz.hasPrev }}" hint-placeholder-val="{{ false }}"><button class="lgbtn2" onClick="{{ wz.prev }}">‹ ย้อนกลับ</button></sc-if>
             <span style="flex: 1"></span>
-            <sc-if value="{{ wz.hasNext }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" onClick="{{ wz.next }}">ถัดไป ›</button></sc-if>
+            <sc-if value="{{ wz.hasNext }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" onClick="{{ wz.next }}">{{ wz.nextL }} ›</button></sc-if>
             <sc-if value="{{ wz.s3 }}" hint-placeholder-val="{{ false }}">
               <sc-if value="{{ wz.isSolar }}" hint-placeholder-val="{{ false }}"><button class="lgbtn" onClick="{{ wz.saveSolar }}" style="background: #0B9485">บันทึกมาตรการ</button></sc-if>
-              <sc-if value="{{ wz.notSolar }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ wz.saveDraft }}">บันทึกแบบร่าง</button><button class="lgbtn" onClick="{{ wz.submit }}" disabled="{{ wz.noSubmit }}" style="background: #0B9485">ส่งอนุมัติค่าฐาน</button></sc-if>
+              <sc-if value="{{ wz.notSolar }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ wz.saveDraft }}">บันทึกแบบร่าง</button><button class="lgbtn" onClick="{{ wz.submit }}" disabled="{{ wz.noSubmit }}" style="background: #0B9485">บันทึกและส่งอนุมัติค่าฐาน</button></sc-if>
             </sc-if>
           </div>
         </div></section>
@@ -3335,7 +3410,7 @@ class Component extends DCLogic {
     const s = c.s; const w = s.wz;
     const empty = { wzOpen: false, wz: { steps: [], atRows: [], types: [], goals: [], newAts: [], evid: [], bls: [], vrOpts: [] } };
     if (!w) return empty;
-    const SM = this.srcMap(); const T = this.TYPES(); const set = (o) => this.setState({ wz: { ...w, ...o, err: '' } });
+    const SM = this.srcMap(); const T = this.TYPES(); const set = (o) => this.setState({ wz: { ...w, err: '', ...o } });
     const S = SM[w.at];
     // ตัวช่วยเลือก: tCO₂e ต่อปีของกิจกรรม และจำนวนเดือนที่มีข้อมูลการปล่อยอนุมัติแล้ว (12 เดือนล่าสุด)
     const last12 = this.rng(this.addM(this.lastData(), -11), 12);
@@ -3343,11 +3418,12 @@ class Component extends DCLogic {
     const stat = (x) => { const rows = c.em.filter((r) => r.srcId === x.id && last12.includes(r.ym)); const ok = rows.filter((r) => r.status === 'อนุมัติแล้ว'); const ef = x.re ? 0 : x.ef.val; return { t: ok.reduce((a, r) => a + r.qty * ef, 0) / 1000, n: ok.length, q: ok.reduce((a, r) => a + r.qty, 0) }; };
     const atRows = allAt.filter((x) => (w.org === 'all' || x.org === w.org) && (w.grp === 'all' || x.group === w.grp) && (!w.q || (this.atL(x.id) + ' ' + x.asset + ' ' + x.org).toLowerCase().includes(w.q.toLowerCase()))).map((x) => {
       const st = stat(x); const used = this.allocUsed(c.ms, x.id, w.mid); const on = w.at === x.id;
-      return { id: x.id, no: this.atNo(x.id), name: x.name, org: x.org, asset: x.asset, scope: x.scope, unit: x.unit, re: !!x.re, t: x.re ? 'ผลิต ' + this.f(st.q, 0) + ' kWh' : this.f(st.t) + ' tCO₂e/ปี', n: st.n + '/12 เดือน', nLow: st.n < 3, rem: (100 - used) + '%', full: used >= 100, who: this.allocWho(c.ms, x.id, w.mid).join(' · '), hasWho: used > 0, on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : '#FFFFFF',
+      return { id: x.id, no: this.atNo(x.id), name: x.name, org: x.org, asset: x.asset, scope: x.scope, unit: x.unit, re: !!x.re, t: x.re ? 'ผลิต ' + this.f(st.q, 0) + ' kWh' : this.f(st.t) + ' tCO₂e', tv: x.re ? -1 : st.t, n: st.n + '/12 เดือน', nLow: st.n < 3, nL: st.n >= 12 ? 'ครบ 12 เดือน' : (st.n >= 3 ? 'มี ' + st.n + ' เดือน' : 'ไม่พอ (' + st.n + ' เดือน)'), nbg: st.n >= 12 ? '#E3F5EF' : (st.n >= 3 ? '#FFF4E5' : '#FDECEC'), nfg: st.n >= 12 ? '#0B7A6D' : (st.n >= 3 ? '#8A4B08' : '#9B1C1C'), rbd: on ? '#0B9485' : '#B8C0CC', rdot: on ? '#0B9485' : 'transparent', rem: (100 - used) + '%', full: used >= 100, who: this.allocWho(c.ms, x.id, w.mid).join(' · '), hasWho: used > 0, on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : '#FFFFFF',
         pick: () => set({ at: x.id, type: x.re ? 'solar' : (w.type === 'solar' ? 'A' : w.type), alloc: String(Math.max(0, 100 - used)) }) };
-    }).sort((a, b) => (a.full === b.full ? 0 : a.full ? 1 : -1));
+    }).sort((a, b) => (a.full === b.full ? b.tv - a.tv : a.full ? 1 : -1));
+    const nFull = atRows.filter((r) => r.full).length; const atShown = atRows.map((r) => (r.full ? { ...r, nL: 'สัดส่วนเต็มแล้ว', nbg: '#EDEDED', nfg: '#5B5B5B', hasWho: false } : r));
     const used = w.at ? this.allocUsed(c.ms, w.at, w.mid) : 0; const rem = 100 - used;
-    const types = ['A', 'B', 'C', 'solar'].map((k) => { const on = w.type === k; const dis = S ? (k === 'solar' ? !S.re : !!S.re) : false; return { k, l: T[k].l, s: T[k].s, ex: T[k].ex, f: T[k].f, links: T[k].links, on: on ? 'true' : 'false', dis, bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : (dis ? '#F7F7F7' : '#FFFFFF'), op: dis ? '0.5' : '1', pick: () => !dis && set({ type: k }) }; });
+    const types = ['A', 'B', 'C', 'solar'].map((k) => { const on = w.type === k; const dis = S ? (k === 'solar' ? !S.re : !!S.re) : false; return { k, l: T[k].l, s: T[k].s, ex: T[k].ex, f: T[k].f, links: T[k].links, on: on ? 'true' : 'false', dis, bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : (dis ? '#F7F7F7' : '#FFFFFF'), op: dis ? '0.45' : '1', ip: ({ A: 'M12 3v12M7 10l5 5 5-5M5 21h14', B: 'M4 8h13l-3-3M20 16H7l3 3', C: 'M6 6l12 12M18 6L6 18', solar: 'M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z' })[k], ibg: on ? '#0B9485' : '#EEF2F6', ifg: on ? '#FFFFFF' : '#041F3F', pick: () => !dis && set({ type: k }) }; });
     const G = c.G; const linksNow = [{ at: w.at }, ...(w.type === 'B' && w.newAt ? [{ at: w.newAt }] : [])];
     const goals = G.map((g) => { const fit = w.at ? this.goalFit(g, linksNow, w.type) : { ok: true, why: '' }; return { v: g.code, l: g.code + ' · ' + g.name + (fit.ok ? '' : ' — ผูกไม่ได้'), dis: !fit.ok, why: fit.why }; });
     const goalBad = goals.filter((g) => g.dis).map((g) => g.v + ': ' + g.why);
@@ -3360,7 +3436,7 @@ class Component extends DCLogic {
     const vrDef = { 'ชั่วโมงทำงาน': 'ชม./เดือน', 'ระยะทาง': 'กม./เดือน', 'ผลผลิต': 'หน่วย/เดือน' };
     const bls = bl ? bl.rows.map((r) => ({ ym: this.mL(r.ym), id: r.id || '—', hasId: !!r.id, qty: r.qty === null ? '—' : this.f(r.qty, 2), st: r.st, ok: r.ok, est: r.est, bad: !r.ok && !r.est, x: w.vv[r.ym] !== undefined ? String(w.vv[r.ym]) : (r.x === null || r.x === undefined ? '' : String(r.x)), onX: (e) => set({ vv: { ...w.vv, [r.ym]: e.target.value } }),
       goEm: () => this.setState({ screen: 'em', wz: null, emF: { ...s.emF, q: r.id, org: 'all', ym: 'all', grp: 'all', st: 'all', page: 0 }, flash: 'ออกจากฟอร์มเพื่อดู ' + r.id + ' — ข้อมูลที่ยังไม่บันทึกในฟอร์มจะหายไป' }) })) : [];
-    const steps = [['เลือกกิจกรรม', 'กิจกรรมที่จะลด'], ['กรอกข้อมูลมาตรการ', 'ชื่อ วิธีลด วันเริ่มใช้งาน'], ['ยืนยันค่าฐาน', '12 เดือนก่อนเริ่มใช้งาน'], ['อนุมัติผลรายเดือน', 'ผู้ดูแลระบบ · หลังบันทึก']].map(([t, d], i) => { const n = i + 1; const on = w.step === n; const done = n < w.step; const lock = n === 4; return { n: String(n), t, d, cur: on ? 'step' : 'false', bg: on ? '#041F3F' : (done ? '#F1FAF7' : '#FFFFFF'), fg: on ? '#FFFFFF' : (lock ? '#8A94A6' : '#041F3F'), bd: on ? '#041F3F' : (done ? '#0B9485' : '#D5DAE1'), dis: lock || (n > 1 && !w.at), go: () => !lock && (n === 1 || w.at) && set({ step: n }) }; });
+    const steps = [['เลือกกิจกรรม'], ['กรอกข้อมูลมาตรการ'], ['ยืนยันค่าฐาน']].map(([t], i) => { const n = i + 1; const on = w.step === n; const done = n < w.step; return { n: String(n), t, mark: done ? '✓' : String(n), cur: on ? 'step' : 'false', fg: on || done ? '#041F3F' : '#8A94A6', nbg: on ? '#041F3F' : (done ? '#0B9485' : '#FFFFFF'), nfg: on || done ? '#FFFFFF' : '#8A94A6', nbd: on ? '#041F3F' : (done ? '#0B9485' : '#C9CFD8'), dis: n > 1 && !w.at, go: () => (n === 1 || w.at) && set({ step: n }) }; });
     const ev = w.evid.map((n, i) => ({ n, rm: () => set({ evid: w.evid.filter((_, k) => k !== i) }) }));
     const chk = this.wzCheck(w, c.ms);
     const xa = w.xat;
@@ -3369,7 +3445,7 @@ class Component extends DCLogic {
       title: w.mode === 'edit' ? 'แก้ไข ' + w.mid : 'สร้างมาตรการ', step: String(w.step), steps, s1: w.step === 1, s2: w.step === 2, s3: w.step === 3, err: w.err, hasErr: !!w.err,
       close: () => this.setState({ wz: null }),
       atL: S ? this.atL(w.at) + ' · ' + S.org + ' · ' + S.scope + ' · ' + S.unit : 'ยังไม่ได้เลือก', hasAt: !!S, noAt: !S, fromDash: w.from === 'dash' && !!S,
-      q: w.q, onQ: (e) => set({ q: e.target.value }), org: w.org, onOrg: (e) => set({ org: e.target.value }), grp: w.grp, onGrp: (e) => set({ grp: e.target.value }), atRows, noAtRows: atRows.length === 0,
+      q: w.q, onQ: (e) => set({ q: e.target.value }), org: w.org, onOrg: (e) => set({ org: e.target.value }), grp: w.grp, onGrp: (e) => set({ grp: e.target.value }), atRows: atShown, noAtRows: atShown.length === 0, hasFull: false, fullL: w.showFull ? 'ซ่อนกิจกรรมที่สัดส่วนเต็มแล้ว' : 'แสดงกิจกรรมที่สัดส่วนเต็มแล้ว (' + nFull + ')', togFull: () => set({ showFull: !w.showFull }),
       name: w.name, onName: (e) => set({ name: e.target.value }), start: w.start, onStart: (e) => set({ start: e.target.value }), owner: w.owner, onOwner: (e) => set({ owner: e.target.value }),
       types, isB: w.type === 'B', isC: w.type === 'C', isSolar: w.type === 'solar', notSolar: w.type !== 'solar',
       goal: w.goal, onGoal: (e) => set({ goal: e.target.value }), goals, goalOk: !!gSel && !gSel.dis, goalOkL: gSel ? 'อยู่ในขอบเขต ' + gSel.why : '', goalBad: goalBad.join(' · '), hasGoalBad: goalBad.length > 0,
@@ -3378,11 +3454,14 @@ class Component extends DCLogic {
       xatInfo: xa ? 'หน่วย ' + XSRC[xa.src][0] + ' · ' + XSRC[xa.src][1] + ' · EF ' + XSRC[xa.src][3].code + ' ' + XSRC[xa.src][3].ver : '', xatDis: !xa || !String(xa.asset).trim(),
       cancelXat: () => set({ xat: null }),
       saveXat: () => { const k = XSRC[xa.src]; const xs = s.xAT || []; const nid = 'SRC-X-' + String(xs.length + 1).padStart(4, '0'); const no = xa.asset.trim(); const at = { id: nid, atNo: no, org: S.org, asset: xa.asset.trim(), group: k[2], name: xa.src.replace(' (grid)', '') + ' · ' + xa.asset.trim(), scope: k[1], unit: k[0], at: 'สร้างจากฟอร์มมาตรการ', ef: k[3], base: 0 }; this.setState({ xAT: [...xs, at], wz: { ...w, newAt: nid, xat: null, err: '' }, flash: 'สร้างกิจกรรม “' + at.name + '” แล้ว (ตั้งค่า → รูปแบบกิจกรรม) — ยังไม่มีข้อมูลการปล่อยจนกว่าจะบันทึกเดือนแรก' }); },
-      alloc: w.alloc, onAlloc: (e) => set({ alloc: e.target.value }), hasOthers: used > 0, remL: 'มาตรการอื่นบน ' + (S ? this.atNo(w.at) : '') + ': ' + (S ? this.allocWho(c.ms, w.at, w.mid).join(' · ') : '') + ' · เหลือ ' + rem + '%', remZero: used > 0 && rem <= 0,
+      alloc: w.alloc, onAlloc: (e) => set({ alloc: e.target.value }), hasOthers: used > 0, remL: 'กิจกรรมนี้มีมาตรการอื่นใช้อยู่แล้ว (' + (S ? this.allocWho(c.ms, w.at, w.mid).join(' · ') : '') + ') · เหลือ ' + Math.max(0, rem) + '%', remZero: used > 0 && rem <= 0,
       evid: ev, noEvid: ev.length === 0, evIn: w.evIn, onEvIn: (e) => set({ evIn: e.target.value }), addEv: () => String(w.evIn).trim() && set({ evid: [...w.evid, w.evIn.trim()], evIn: '' }),
       exAnte: w.exAnte, onExAnte: (e) => set({ exAnte: e.target.value }), capex: w.capex, onCapex: (e) => set({ capex: e.target.value }), save: w.save, onSave: (e) => set({ save: e.target.value }),
       win: this.mL(win[0]) + ' – ' + this.mL(win[11]), startL: w.start ? this.mL(w.start.slice(0, 7)) : '—', bls, hasBl: !!bl, blN: bl ? String(bl.n) : '0', blShort: !!(bl && bl.short), blFew: !!(bl && bl.tooFew), blOk: !!(bl && !bl.short && !bl.tooFew), blUnit: S ? S.unit : '',
       vr: w.vr, onVr: (e) => { const v = e.target.value; const vv = {}; if (v === 'ชั่วโมงทำงาน' || v === 'ระยะทาง') win.forEach((ym) => { vv[ym] = this.vrVal({ start: w.start }, { at: w.at, vr: { name: v } }, ym); }); set({ vr: v, vrU: vrDef[v] || '', vv }); }, hasVr: !!w.vr, noVr: !w.vr, vrU: w.vrU || '', vrName: w.vr,
+      tSel: T[w.type], nextL: w.step === 1 ? 'ถัดไป: กรอกข้อมูล' : 'ถัดไป: ยืนยันค่าฐาน',
+      blStL: !bl ? '—' : (bl.tooFew ? 'ข้อมูลไม่พอ' : (bl.short ? 'ใช้ได้ · ข้อมูลไม่ครบ' : 'พร้อมส่งอนุมัติ')), blStBg: !bl ? '#EDEDED' : (bl.tooFew ? '#FDECEC' : (bl.short ? '#FFF4E5' : '#E3F5EF')), blStFg: !bl ? '#374151' : (bl.tooFew ? '#9B1C1C' : (bl.short ? '#8A4B08' : '#0B7A6D')),
+      sum: [['กิจกรรม', S ? this.atNo(w.at) + ' · ' + S.org : 'ยังไม่ได้เลือก', S ? '#041F3F' : '#8A94A6'], ['ชื่อมาตรการ', String(w.name).trim() || '—', '#041F3F'], ['วิธีลด', T[w.type].l, '#041F3F'], ['เริ่มใช้งาน', w.start ? this.dL(w.start) : '—', '#041F3F'], ['ช่วงค่าฐาน', w.type === 'solar' ? 'ไม่ต้องใช้' : this.mL(win[0]) + ' – ' + this.mL(win[11]), '#041F3F'], ['สัดส่วน', (w.alloc || '0') + '%', '#041F3F'], ['เป้าหมาย', w.goal || 'ไม่ผูก', '#041F3F']].map(([k, v, c2]) => ({ k, v, c: c2 })),
       next: () => { if (w.step === 1 && !w.at) { set({ err: 'เลือกกิจกรรมที่จะลดก่อน' }); return; } if (w.step === 2) { const c2 = this.wzCheck(w, c.ms); if (c2.err) { set({ err: c2.err }); return; } } set({ step: Math.min(3, w.step + 1) }); },
       prev: () => set({ step: Math.max(1, w.step - 1) }), hasPrev: w.step > 1, hasNext: w.step < 3,
       saveDraft: () => this.saveWz(false), submit: () => this.saveWz(true), canSubmit: !!bl && !bl.tooFew && !chk.err, noSubmit: !(!!bl && !bl.tooFew && !chk.err), saveSolar: () => this.saveWz(false)
