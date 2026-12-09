@@ -5,6 +5,7 @@
   var pending = false, comp = null, lastScreen = null;
   function DCLogic(props) { this.props = props || {}; }
   DCLogic.prototype.setState = function (patch) {
+    if (this._ps === undefined) this._ps = this.state;
     this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch);
     if (!pending) { pending = true; Promise.resolve().then(function () { pending = false; render(); }); }
   };
@@ -74,6 +75,12 @@
     var scr = comp.state && comp.state.screen;
     if (lastScreen !== null && scr !== lastScreen) window.scrollTo(0, 0);
     lastScreen = scr;
+    /* React-style lifecycle: componentDidMount once, then componentDidUpdate(prevProps, prevState) */
+    var ps = comp._ps; comp._ps = undefined;
+    try {
+      if (!comp._mounted) { comp._mounted = true; if (comp.componentDidMount) comp.componentDidMount(); }
+      else if (comp.componentDidUpdate) comp.componentDidUpdate(comp.props, ps || comp.state);
+    } catch (err) { console.error(err); }
   }
 
   window.DCBoot = function (C) { comp = new C({}); window.__dc = comp; render(); };
