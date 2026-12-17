@@ -573,6 +573,21 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .ptb td.pm .lglink{display:block;margin-top:4px;padding:0}
 .ptb td.pa{text-align:right;width:1%}
 @media (max-width:767px){.ptw{border:0;background:transparent;overflow:visible}.ptb thead{display:none}.ptb,.ptb tbody,.ptb tr,.ptb td{display:block}.ptb tr{background:#FFFFFF;border:1px solid #E1E5EA;border-radius:12px;padding:12px 14px;margin-bottom:10px}.ptb td{padding:4px 0;border:0;min-width:0!important;width:auto!important}.ptb td.pa{text-align:left;padding-top:8px}.ptb td.pn{min-width:0}}
+.gb-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border:1px dashed #CBD2DA;border-radius:10px;background:#F7F8FA}
+.gb-nd{flex:0 0 12px;height:12px;border-radius:999px;border:2px dashed #E7AE45;background:transparent}
+.gb-nt{flex:1 1 240px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gb-nt strong{font-size:14px;color:#041F3F}
+.gb-nt span{font-size:12.5px;color:#5B6472;line-height:1.5}
+.mc-sum{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:10px;background:#F1F8F5;margin-top:4px}
+.mc-sh{font-size:13px;color:#1F6B55}
+.mc-sbig{display:flex;align-items:baseline;gap:8px}
+.mc-sbig b{font-size:26px;font-weight:700;color:#1F6B55;font-variant-numeric:tabular-nums}
+.mc-sbig span{font-size:13px;color:#3A4352}
+.mc-sr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;padding-top:8px;border-top:1px solid #DCEBE4}
+.mc-sr span{color:#3A4352;display:flex;align-items:center;gap:6px;min-width:0}
+.mc-sr i{display:inline-block;width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+.mc-sr strong{color:#1F6B55;text-align:right;font-weight:600}
+.mc-sr strong.x{color:#8A93A3;font-weight:500}
 @media (max-width:1100px){.mchart{flex-direction:column}.mc-det{flex:1 1 auto;border-left:0;border-top:1px solid #E3E6EB}}
 @media (max-width:700px){.scg2{grid-template-columns:minmax(0,1fr)}.sc2{padding:16px}.mc-main{padding:16px}.mc-det{padding:16px}}
 
@@ -833,8 +848,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                         </div></sc-for></div>
                     </div>
                   </div>
-                  <sc-for list="{{ db.gb.noM }}" as="r" hint-placeholder-count="1"><div class="sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><sc-if value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></sc-if></div></sc-for>
-                </div></div></sc-if>
+                </div></div>
+                <sc-for list="{{ db.gb.noM }}" as="r" hint-placeholder-count="1"><div class="gb-note"><span class="gb-nd" aria-hidden="true"></span><span class="gb-nt"><strong>{{ r.title }}</strong><span>{{ r.sub }}</span></span><sc-if value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 36px; white-space: nowrap">+ สร้างมาตรการ</button></sc-if></div></sc-for></sc-if>
                 <sc-if value="{{ db.notRedV }}" hint-placeholder-val="{{ true }}">
                 <div class="mc-scroll"><div class="mc-plot">
                   <div class="mc-y" style="height: {{ db.chH }}"><span class="mc-u">tCO₂e</span><sc-for list="{{ db.ticks }}" as="y" hint-placeholder-count="4"><span class="mc-t" style="top: {{ y.t }}px">{{ y.l }}</span><span class="mc-g" style="top: {{ y.t }}px; border-top: 1px {{ y.bs }} {{ y.bc }}"></span></sc-for></div>
@@ -851,7 +866,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </div>
                 </div></div>
                 </sc-if>
-                <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F1F8F5; border-radius: 8px; font-size: 13px; color: #1F6B55; line-height: 1.7"><span aria-hidden="true" style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #1F6B55; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-top: 2px">i</span><span>{{ db.vS }}</span></div>
+                
               </div>
               <aside class="mc-det" aria-label="รายละเอียดเดือน">
                 <span style="font-size: 13px; color: #5B6472">รายละเอียดเดือน · กดที่แท่งเพื่อเปลี่ยน</span>
@@ -862,6 +877,11 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 12px; border-top: 1px solid #E3E6EB; font-size: 14px"><span style="color: #3A4352">ลดได้คิดเป็น</span><strong style="color: #1F6B55">{{ db.det.pct }}</strong></div>
                 <span style="font-size: 13px; color: #5B6472; line-height: 1.6">{{ db.det.note }}</span>
                 <sc-if value="{{ db.det.pend }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 12px; border-radius: 8px; background: #FFF6DB; color: #6B4E00; font-size: 13px; line-height: 1.6">{{ db.det.pendL }}</div></sc-if>
+                <sc-if value="{{ db.isRedV }}" hint-placeholder-val="{{ false }}"><div class="mc-sum"><strong class="mc-sh">{{ db.gSum.title }}</strong>
+                  <div class="mc-sbig"><b>{{ db.gSum.big }}</b><span>tCO₂e ลดได้รวม</span></div>
+                  <sc-if value="{{ db.gSum.hasBest }}" hint-placeholder-val="{{ true }}"><div class="mc-sr"><span>เดือนที่ลดได้มากที่สุด</span><strong>{{ db.gSum.best }}</strong></div></sc-if>
+                  <sc-for list="{{ db.gSum.rows }}" as="x" hint-placeholder-count="3"><div class="mc-sr"><span><i style="background: {{ x.col }}"></i>{{ x.l }}</span><strong class="{{ x.cls }}">{{ x.v }}</strong></div></sc-for></div></sc-if>
+                <sc-if value="{{ db.notRedV }}" hint-placeholder-val="{{ true }}"><div class="mc-sum"><strong class="mc-sh">สรุปช่วงที่ดู</strong><span style="font-size: 13px; line-height: 1.7; color: #1F6B55">{{ db.sumTxt }}</span></div></sc-if>
               </aside>
             </div>
 
@@ -3388,11 +3408,13 @@ class Component extends DCLogic {
         const nb = (x) => (x >= 0 && x < hs.length && sg[x] === sg[j] && hs[x] > 0 ? hs[x] : 0); const hl = j > 0 ? nb(j - 1) : 0, hr = nb(j + 1); let lift = 0, hide = false, dx = 0;
         if (v) { const near = (h) => h > 0 && Math.abs(h - hh) < 15; const tall = (h) => h - hh >= 15;
           if ((near(hl) && j > 0 && hl > 0) ) { lift = 14; hide = !sel; } else if (near(hr)) { hide = false; }
-          if (tall(hl) && tall(hr)) { lift = Math.max(hl, hr) - hh + 17; hide = !sel; } else if (tall(hr)) dx = -3; else if (tall(hl)) dx = 3; }
+          if (tall(hl) && tall(hr)) { lift = Math.max(hl, hr) - hh + 17; hide = !sel; } else if (tall(hr)) dx = -8; else if (tall(hl)) dx = 8; }
         return { col, aria, has: v !== 0, hasPos: pos, hasNeg: neg, hp: pos ? hh.toFixed(1) + 'px' : '0px', hn: neg ? hh.toFixed(1) + 'px' : '0px', posL: pos ? '−' + this.f(v, 2) : '', negL: neg ? '+' + this.f(-v, 2) : '', lift: lift + 'px', dx: dx + 'px', vc: hide ? 'gb-v gb-hide' : 'gb-v', nc: hide ? 'gb-nv gb-hide' : 'gb-nv' }; });
       return { on: sel ? 'true' : 'false', fw: sel ? '700' : '400', l: TMn[+mm - 1], bars, pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n, pick: () => this.setState({ dbSel: mm }), mAria: ml + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }; });
-    const gNoM = SCC.filter(([k]) => !SMo.hasM[k]).map(([k, l, , col]) => { const x = scC.find((z) => z.k === k) || {}; return { col, nameL: l + ' · ยังไม่มีมาตรการ · ลดได้ 0.00 t', mk: x.mk, canMk: !!x.canMk }; });
+    const gNoM = SCC.filter(([k]) => !SMo.hasM[k]).map(([k, l, , col]) => { const x = scC.find((z) => z.k === k) || {}; return { col, title: l + ' ยังไม่มีมาตรการลด', sub: 'จึงไม่มีแท่งในกราฟนี้ · เมื่อสร้างมาตรการและมีข้อมูลแล้ว แท่งจะแสดงเองโดยอัตโนมัติ', mk: x.mk, canMk: !!x.canMk }; });
     const gb = { n: String(NM), bw: bw + 'px', plotH: plotH + 'px', upH: UPH + 'px', dnH: negPx + 'px', hasNeg: negPx > 0, ticks: gTicks, cols: gCols, noM: gNoM, hasNoM: gNoM.length > 0, any: actS.length > 0 };
+    const sumRows = SCC.map(([k, l, , col]) => { const f = firstI(k); return { col, l, cls: f < 0 ? 'x' : '', none: f < 0, v: f < 0 ? 'ยังไม่มีมาตรการ' : (f === 0 ? 'ลดได้ต่อเนื่องตั้งแต่ ' : 'เริ่มลดได้ตั้งแต่ ') + TMn[+SMo.months[f] - 1], t: f < 0 ? '' : T(tot[k].red) + ' t' }; });
+    const gSum = { title: 'สรุป ' + per, big: T(tAll.red), hasBest: tAll.red > 0, best: tAll.red ? TMn[+SMo.months[bestI] - 1] + ' · ' + this.f(mT[bestI].red, 2) + ' t' : '', rows: sumRows };
     const redSum = (() => { const parts = SCC.map(([k, l]) => ({ k, l, f: firstI(k) })).sort((a, b) => (a.f < 0) - (b.f < 0) || a.f - b.f || a.k.localeCompare(b.k)).map((x) => (x.f < 0 ? x.l + ' ยังไม่มีมาตรการ' : x.l + (x.f === 0 ? ' ลดได้ต่อเนื่องตั้งแต่ ' : ' เริ่มลดได้ตั้งแต่ ') + TMn[+SMo.months[x.f] - 1])).join(' · ');
       return per + ' ลดได้รวม ' + T(tAll.red) + ' t' + (parts ? ' · ' + parts : '') + (tAll.red ? ' · เดือนที่ลดได้มากที่สุดคือ ' + TMn[+SMo.months[bestI] - 1] + ' (' + this.f(mT[bestI].red, 2) + ' t)' : ''); })();
     const VW = { ba: ['การปล่อยรายเดือน แยกตามขอบเขต', 'ก่อนมีมาตรการ (ถ้าไม่ทำ) เทียบกับหลังมีมาตรการ (ปล่อยจริง)', per + ' ถ้าไม่ทำมาตรการจะปล่อย ' + T(tAll.base) + ' t · หลังมีมาตรการปล่อยจริง ' + T(tAll.act) + ' t · ลดได้ ' + T(tAll.red) + ' t (' + this.f(tAll.base ? tAll.red / tAll.base * 100 : 0, 1) + '%) · ขอบเขตที่ 1 ' + scT('Scope 1') + ' · ขอบเขตที่ 2 ' + scT('Scope 2') + ' · ขอบเขตที่ 3 ' + scT('Scope 3')],
@@ -3423,7 +3445,7 @@ class Component extends DCLogic {
       tabs: [['all', 'ทุกขอบเขต'], ['Scope 1', 'ขอบเขตที่ 1'], ['Scope 2', 'ขอบเขตที่ 2'], ['Scope 3', 'ขอบเขตที่ 3']].map(([k, l]) => ({ l, on: wfS === k ? 'true' : 'false', go: () => this.setState({ wfS: k }) })),
       boxes: [['มาจากมาตรการ', this.f(wY, 2) + ' t', drop > 0 ? '(' + this.f(wY / drop * 100, 1) + '% ของที่ลดลง)' : '', '#1F6B55'], ['มาจากปัจจัยอื่น', this.f(-wO, 2) + ' t', drop > 0 ? '(' + this.f(-wO / drop * 100, 1) + '%)' : '', '#334155'], [drop >= 0 ? 'การปล่อยลดลงรวม' : 'การปล่อยเพิ่มขึ้นรวม', this.f(Math.abs(drop), 2) + ' t', wB ? '(' + this.f(Math.abs(drop) / wB * 100, 1) + '%)' : '', '#334155']].map(([k, v, u, col]) => ({ k, v, u, col })),
       check: { b: wB, y: wY, o: wO, a: wA } };
-        return { SMo, scC, cross, views, view, VW, vLeg, gb, chart, ticks, H, negH, det, wf, tot };
+        return { SMo, scC, cross, views, view, VW, vLeg, gb, gSum, chart, ticks, H, negH, det, wf, tot };
     })();
     return { db: {
       org, onOrg: (e) => this.setState({ dbOrg: e.target.value }), per,
@@ -3431,7 +3453,7 @@ class Component extends DCLogic {
       onFrom: (e) => { const v = +e.target.value; this.setState({ dbFrom: v, dbTo: Math.max(v, mT) }); }, onTo: (e) => { const v = +e.target.value; this.setState({ dbTo: v, dbFrom: Math.min(v, mF) }); },
       rgAll: mF === 1 && mT === nM, rgReset: () => this.setState({ dbFrom: 1, dbTo: nM }), orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
       upd: this.now(), exp: () => this.setState({ flash: 'ต้นแบบ: ปุ่มส่งออกจะดาวน์โหลดหน้าภาพรวมนี้เป็น PDF/Excel เหมือนหน้าแดชบอร์ดเดิม' }),
-      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, isRedV: OV.view === 'red', notRedV: OV.view !== 'red', hasLeg: OV.vLeg.length > 0, gb: OV.gb, vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
+      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, isRedV: OV.view === 'red', notRedV: OV.view !== 'red', hasLeg: OV.vLeg.length > 0, gb: OV.gb, gSum: OV.gSum, sumTxt: OV.VW[OV.view][2], vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
       leg: [['ขอบเขตที่ 1', '#3D3BE8', '12px'], ['ขอบเขตที่ 2', '#E5534B', '12px'], ['ขอบเขตที่ 3', '#F4B13E', '12px'], ['รวมปี 2025', '#D6D6D6', '12px']].map(([l, cc, h]) => ({ l, c: cc, h })),
       yt: [mx, mx / 2, 0].map((v) => ({ l: this.f(v, 1), t: ((mx - v) / mx * H).toFixed(1) })),
       mon: mv.map((x) => ({ l: this.TM()[+x.mm - 1], hb: (x.prev / mx * H).toFixed(1), ht: (x.t / mx * H).toFixed(1), h1: x.t ? (x.s1 / x.t * 100).toFixed(1) : '0', h2: x.t ? (x.s2 / x.t * 100).toFixed(1) : '0', h3: x.t ? (x.s3 / x.t * 100).toFixed(1) : '0', tip: this.TM()[+x.mm - 1] + ' 2026: ' + this.f(x.t) + ' tCO₂e\nปี 2025: ' + this.f(x.prev) + ' tCO₂e' })),
