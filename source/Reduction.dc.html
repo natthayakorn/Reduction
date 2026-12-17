@@ -468,6 +468,111 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .sm-cp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px;padding:8px 0;margin-top:8px;border-top:1px solid #EEF0F3}
 .sm-cpt{font-size:14px;color:#3A4352;display:flex;align-items:center;gap:6px}
 @media (max-width:767px){.gb .sm-cp{position:sticky;left:0;width:calc(100vw - 160px);max-width:100%}}
+.p2band{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border-radius:12px;background:#E8F1FB;color:#1D4F8C;font-size:13px;line-height:1.55}
+.p2band strong{font-size:14px;color:#0F3566}
+.p2band button{margin-left:auto;height:34px;padding:0 14px;border:1px solid #1D4F8C;border-radius:999px;background:#FFFFFF;color:#1D4F8C;font-size:13px;font-weight:600;cursor:pointer}
+.mxstart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.mxopt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:16px 18px;border-radius:12px;border:1.5px solid #DDE1E6;background:#FFFFFF;cursor:pointer;font:inherit;color:#041F3F}
+.mxopt[aria-pressed="true"]{border-color:#0B9485;background:#F1FAF7;box-shadow:0 0 0 1px #0B9485 inset}
+.mxopt .rd{flex:0 0 20px;height:20px;border-radius:999px;border:2px solid #9AA5B4;margin-top:2px;box-sizing:border-box}
+.mxopt[aria-pressed="true"] .rd{border:6px solid #0B9485}
+.mxopt strong{display:block;font-size:15px;margin-bottom:4px}
+.mxopt span.d{font-size:13px;color:#5B6577;line-height:1.55}
+.mxsrc{display:flex;flex-wrap:wrap;gap:8px}
+.mxsrc button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid #C9CFD8;background:#FFFFFF;color:#041F3F;font-size:13px;cursor:pointer;text-align:left}
+.mxsrc button[aria-pressed="true"]{background:#041F3F;border-color:#041F3F;color:#FFFFFF;font-weight:600}
+.mxreq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 16px;border-radius:10px;background:#F4F8FD;color:#0F3566;font-size:13.5px;line-height:1.55}
+.mxreq b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:#041F3F}
+.mxnum{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:1px solid #C9CFD8;border-radius:8px;background:#FFFFFF}
+.mxnum input{width:120px;border:0;font:inherit;font-size:15px;font-variant-numeric:tabular-nums;outline:none;background:transparent}
+.mxtbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.mxtbl th,.mxtbl td{padding:10px 10px;border-bottom:1px solid #EEF0F3;text-align:right;white-space:nowrap;vertical-align:middle}
+.mxtbl thead th{background:#F7F8FA;font-size:12.5px;font-weight:600;color:#3A4352;position:sticky;top:0}
+.mxtbl th.l,.mxtbl td.l{text-align:left;white-space:normal}
+.mxtbl td.ck,.mxtbl th.ck{text-align:center;width:74px;background:#FBFCFD}
+.mxtbl th.ck.on,.mxtbl td.ck.on{background:#EAF6F3}
+.mxtbl input[type=checkbox]{width:20px;height:20px;accent-color:#0B9485;cursor:pointer}
+.mxtbl label{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.mxl{display:inline-flex;width:26px;height:26px;border-radius:8px;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#041F3F;color:#FFFFFF;flex:0 0 auto}
+.mxl.m{background:#0B9485}
+.mxkind{font-size:12px;color:#5B6577}
+.mxsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.mxset{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:14px;border:1.5px solid #E6E9EE;background:#FFFFFF}
+.mxset.best{border-color:#0B9485;box-shadow:0 0 0 1px #0B9485 inset}
+.mxset .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mxset .hd strong{font-size:16px}
+.mxset .rule{font-size:12.5px;color:#5B6577;line-height:1.5}
+.mxchips{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.mxbig{display:flex;align-items:baseline;gap:6px}
+.mxbig b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;color:#0B7A6D;letter-spacing:-0.3px}
+.mxbar{height:10px;border-radius:999px;background:#EDEFF2;position:relative;overflow:hidden}
+.mxbar span{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.mxrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 0;border-top:1px solid #F0F2F5}
+.mxrow span:first-child{color:#5B6577}
+.mxrow span:last-child{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.mxrow.win span:last-child{color:#0B7A6D;font-weight:700}
+.mxtag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.mxverdict{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.6}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px 3px 7px;border-radius:999px;white-space:nowrap;vertical-align:middle;line-height:1.2}
+.tg svg{flex:0 0 auto}
+.tg-m{background:#E3F5EF;color:#0B6B5F}
+.tg-p{background:#E8F1FB;color:#1D4F8C}
+.tg-o{background:#EEF0F3;color:#3A4352}
+.mpx{display:flex;flex-direction:column;gap:16px;padding:20px 22px;border-radius:14px;border:1px solid #DCE3EC;background:#FBFCFD}
+.mpx-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mpx-h strong{font-size:16px;color:#041F3F;flex:1 1 auto}
+.mpx-h button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #C9CFD8;background:#FFFFFF;color:#3A4352;font-size:13px;cursor:pointer}
+.mpx-g{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(220px,300px);gap:14px;align-items:stretch}
+.mpx-l{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mpx-proj{border:2px dashed #7FA6D6;border-radius:14px;padding:14px 16px;background:#F5F9FE;display:flex;flex-direction:column;gap:10px}
+.mpx-proj .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600;color:#0F3566}
+.mpx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mpx-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:8px;background:#FFFFFF;border:1px solid #D3E0F0;color:#1D4F8C}
+.mpx-chip s{color:#8A93A3;text-decoration:none;font-size:11px}
+.mpx-ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.mpx-m{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:10px;background:#FFFFFF;border:1.5px solid #0B9485;box-shadow:0 1px 2px rgba(16,24,40,0.05);font-size:13px;color:#041F3F;min-width:0}
+.mpx-m .v{font-weight:700;color:#0B7A6D;font-variant-numeric:tabular-nums}
+.mpx-m .n{color:#5B6577;font-size:12px}
+.mpx-note{font-size:12px;color:#5B6577;line-height:1.5}
+.mpx-solo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;border:1px dashed #C9CFD8;background:#FFFFFF;font-size:13px}
+.mpx-arr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:11.5px;color:#0B7A6D;font-weight:600;line-height:1.4}
+.mpx-goal{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:#0D1F3C;color:#FFFFFF}
+.mpx-goal b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.mpx-goal .r{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#C9D3E1;border-top:1px solid rgba(255,255,255,0.14);padding-top:6px}
+.mpx-goal .r span:last-child{color:#7FD3B4;font-weight:600;font-variant-numeric:tabular-nums}
+.mpx-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:10px}
+.mpx-k>div{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:10px;background:#FFFFFF;border:1px solid #E6E9EE;font-size:13px;line-height:1.55;color:#3A4352}
+.mpx-k ul{margin:0;padding-left:18px}
+.mpx-open{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #C9CFD8;background:#FFFFFF;color:#1D4F8C;font-size:13px;cursor:pointer}
+@media (max-width:900px){.mpx-g{grid-template-columns:1fr}.mpx-arr{flex-direction:row;padding:4px 0}.mpx-arr svg{transform:rotate(90deg)}}
+.mxset .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.mxset .act button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #C9CFD8;background:#FFFFFF;color:#041F3F;font-size:13px;cursor:pointer}
+.vseg{display:inline-flex;padding:3px;border-radius:10px;background:#F1F3F6;gap:2px;height:42px;align-items:stretch}
+.vseg button{min-width:72px;padding:0 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14px;color:#3A4352;cursor:pointer}
+.vseg button[aria-pressed="true"]{background:#FFFFFF;color:#041F3F;font-weight:600;box-shadow:0 1px 2px rgba(4,31,63,.12)}
+.vseg button:focus-visible{outline:2px solid #0B9485;outline-offset:1px}
+.ptw{overflow-x:auto;background:#FFFFFF;border:1px solid #E1E5EA;border-radius:14px}
+.ptb{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.ptb th{padding:12px 14px;text-align:left;font-size:12.5px;font-weight:600;color:#3A4352;background:#F7F8FA;border-bottom:1px solid #E1E5EA;white-space:nowrap}
+.ptb td{padding:14px;border-bottom:1px solid #EEF0F3;vertical-align:middle}
+.ptb tbody tr:last-child td{border-bottom:0}
+.ptb tbody tr:hover{background:#FAFBFC}
+.ptb .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ptb td.pn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:200px}
+.ptb .pnb{border:0;background:transparent;padding:0;text-align:left;font:inherit;font-size:15px;font-weight:600;color:#041F3F;cursor:pointer;line-height:1.45}
+.ptb .pnb:hover{text-decoration:underline}
+.ptb .ps{font-size:12.5px;color:#5B6577}
+.ptb td:nth-child(2){min-width:120px}
+.ptb td:nth-child(2) .tyb,.ptb td:nth-child(2) .mob,.ptb td:nth-child(2) .smpl{display:inline-flex;margin:0 6px 6px 0}
+.ptb .pr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ptb td.pg{min-width:130px}
+.ptb td.pg>span:first-child{display:block;margin-bottom:6px;white-space:nowrap}
+.pgb{display:flex;height:7px;border-radius:999px;background:#EEF0F3;overflow:hidden}
+.pgb span{background:#0B9485;border-radius:999px}
+.ptb td.pm{min-width:120px}
+.ptb td.pm .lglink{display:block;margin-top:4px;padding:0}
+.ptb td.pa{text-align:right;width:1%}
+@media (max-width:767px){.ptw{border:0;background:transparent;overflow:visible}.ptb thead{display:none}.ptb,.ptb tbody,.ptb tr,.ptb td{display:block}.ptb tr{background:#FFFFFF;border:1px solid #E1E5EA;border-radius:12px;padding:12px 14px;margin-bottom:10px}.ptb td{padding:4px 0;border:0;min-width:0!important;width:auto!important}.ptb td.pa{text-align:left;padding-top:8px}.ptb td.pn{min-width:0}}
 @media (max-width:1100px){.mchart{flex-direction:column}.mc-det{flex:1 1 auto;border-left:0;border-top:1px solid #E3E6EB}}
 @media (max-width:700px){.scg2{grid-template-columns:minmax(0,1fr)}.sc2{padding:16px}.mc-main{padding:16px}.mc-det{padding:16px}}
 
@@ -1245,7 +1350,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
             <sc-if value="{{ pHasSel }}" hint-placeholder-val="{{ true }}">
               <div class="hdr">
-                <button class="back" onClick="{{ pBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>โครงการทั้งหมด</button>
+                <button class="lgbtn2" style="height: 34px; align-self: flex-end; margin-bottom: 2px" onClick="{{ goMix }}">เทียบชุดมาตรการ ›</button><button class="back" onClick="{{ pBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>โครงการทั้งหมด</button>
                 <div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end">
                   <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
                     <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><sc-if value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></sc-if></span>
@@ -1609,11 +1714,22 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <sc-if value="{{ pTabList }}" hint-placeholder-val="{{ false }}">
               <div class="ph">
                 <div class="pht"><h1><span data-tour-a="l1" hidden></span><sc-if value="{{ tm.l1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l1.cls }}" style="background: {{ tm.l1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l1.n }}">{{ tm.l1.n }}</span></sc-if>โครงการ</h1><span class="sub">{{ pCountL }} · โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด · เลือกได้ว่าจะยื่น T-VER หรือบันทึกในระบบ</span></div>
-                <label class="lgsearch" aria-label="ค้นหาโครงการ" style="width: 260px; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ pQ }}" onInput="{{ onPQ }}" placeholder="ค้นหาโครงการ"></label>
-                <label class="lgf" style="flex: 0 1 220px"><span class="lgl">ประเภทโครงการ</span><select class="lgsel" value="{{ pfT }}" onChange="{{ onPfT }}"><option value="all">ทุกประเภท</option><sc-for list="{{ pfTOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
-                <label class="lgf" style="flex: 0 1 230px"><span class="lgl">รูปแบบแผน</span><select class="lgsel" value="{{ pfM }}" onChange="{{ onPfM }}"><option value="all">ทุกรูปแบบ</option><sc-for list="{{ pfMOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                <label class="lgsearch" aria-label="ค้นหาโครงการ" style="width: 210px; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ pQ }}" onInput="{{ onPQ }}" placeholder="ค้นหาโครงการ"></label>
+                <label class="lgf" style="flex: 0 1 190px"><span class="lgl">ประเภทโครงการ</span><select class="lgsel" value="{{ pfT }}" onChange="{{ onPfT }}"><option value="all">ทุกประเภท</option><sc-for list="{{ pfTOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                <label class="lgf" style="flex: 0 1 200px"><span class="lgl">รูปแบบแผน</span><select class="lgsel" value="{{ pfM }}" onChange="{{ onPfM }}"><option value="all">ทุกรูปแบบ</option><sc-for list="{{ pfMOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                <div class="vseg" role="group" aria-label="รูปแบบการแสดงรายการ"><sc-for list="{{ pvOpts }}" as="o" hint-placeholder-count="2"><button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.l }}</button></sc-for></div>
                 <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><span data-tour-a="l3" hidden></span><sc-if value="{{ tm.l3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l3.cls }}" style="background: {{ tm.l3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l3.n }}">{{ tm.l3.n }}</span></sc-if><button class="lgbtn" onClick="{{ openPForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>สร้างโครงการ</button></sc-if>
               </div>
+              <sc-if value="{{ pViewList }}" hint-placeholder-val="{{ true }}"><div class="ptw"><table class="ptb">
+                <thead><tr><th scope="col">โครงการ</th><th scope="col">ประเภท · รูปแบบแผน</th><th scope="col">ลดได้ เทียบเป้าโครงการ</th><th scope="col">มาตรการ · แผนจำลอง</th><th scope="col"><span class="vh">เปิด</span></th></tr></thead>
+                <tbody><sc-for list="{{ pList }}" as="p" hint-placeholder-count="3"><tr>
+                  <td class="pn"><span class="pr"><span class="idc">{{ p.id }}</span><span class="pill" style="background: {{ p.stBg }}; color: {{ p.stFg }}">{{ p.stL }}</span><span class="pill" style="background: {{ p.tvBg }}; color: {{ p.tvFg }}">{{ p.tvL }}</span></span><button class="pnb" onClick="{{ p.go }}">{{ p.name }}</button><span class="ps">{{ p.org }} · {{ p.period }}</span></td>
+                  <td data-tour="{{ p.tourT }}"><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.tyIc }}"></path></svg>{{ p.tyL }}</span><span class="mob">{{ p.moL }}</span><sc-if value="{{ p.sample }}" hint-placeholder-val="{{ false }}"><span class="smpl" style="margin-left: 0">ค่าตัวอย่าง</span></sc-if></td>
+                  <td class="pg"><span><strong>{{ p.appr }}</strong> / {{ p.goalT }} t <span style="color: #5B6577">({{ p.gw }}%)</span></span><span class="pgb"><span style="width: {{ p.gw }}%"></span></span></td>
+                  <td class="pm"><span>{{ p.n }} มาตรการ · {{ p.nPlans }} แผน</span><button class="lglink" onClick="{{ p.goSim }}">แผนจำลอง ›</button></td>
+                  <td class="pa"><button class="lgbtn2" onClick="{{ p.go }}" style="height: 36px">เปิด</button></td>
+                </tr></sc-for></tbody></table></div></sc-if>
+              <sc-if value="{{ pViewCards }}" hint-placeholder-val="{{ false }}">
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px">
                 <sc-for list="{{ pList }}" as="p" hint-placeholder-count="2"><div class="ocard hv">
                   <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ p.id }}</span><span class="pill" style="background: {{ p.tvBg }}; color: {{ p.tvFg }}">{{ p.tvL }}</span><span class="pill" style="background: {{ p.stBg }}; color: {{ p.stFg }}">{{ p.stL }}</span></span>
@@ -1623,9 +1739,112 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <span class="mini"><span><small>งานคืบหน้า (ไม่ใช่ปริมาณที่ลดได้)</small><strong>{{ p.prog }}%</strong></span><span><small>มาตรการ</small><strong>{{ p.n }} รายการ</strong></span><span><small>แผนจำลอง</small><strong>{{ p.nPlans }} แผน</strong></span></span>
                   <span style="display: flex; gap: 10px; flex-wrap: wrap"><button class="lgbtn2" onClick="{{ p.go }}" style="height: 38px">เปิดโครงการ</button><button class="lglink" onClick="{{ p.goSim }}">ไปที่แผนจำลอง ›</button></span>
                 </div></sc-for>
-              </div>
+              </div></sc-if>
               <sc-if value="{{ pNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 28px; color: #6B6B6B">ไม่พบโครงการ</p></sc-if>
-              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="l2" hidden></span><sc-if value="{{ tm.l2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l2.cls }}" style="background: {{ tm.l2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l2.n }}">{{ tm.l2.n }}</span></sc-if>แต่ละการ์ดบอกการยื่น สถานะ ปริมาณที่ลดได้เทียบเป้า และจำนวนแผนจำลอง</div>
+              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="l2" hidden></span><sc-if value="{{ tm.l2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l2.cls }}" style="background: {{ tm.l2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l2.n }}">{{ tm.l2.n }}</span></sc-if>แต่ละรายการบอกประเภท รูปแบบแผน สถานะ ปริมาณที่ลดได้เทียบเป้า และจำนวนแผนจำลอง</div>
+            </sc-if>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- ================= เทียบชุดมาตรการ  ================= -->
+      <sc-if value="{{ isMix }}" hint-placeholder-val="{{ false }}">
+        <section class="legacy lgpage rx" aria-label="เทียบชุดมาตรการ">
+          <div class="lgbody">
+            <div class="p2band" role="note"><strong>ตัวเลขประมาณการ</strong><span>ใช้ตัวเลขจากแผนจำลองของโครงการ · ตัวเลขเงินและปริมาณที่ลดได้เป็นการประมาณเพื่อตัดสินใจ ไม่ใช่ปริมาณที่ผู้ดูแลอนุมัติแล้ว</span></div>
+            <div class="ph">
+              <div class="pht"><h1>เทียบชุดมาตรการ <span class="mech">Reduction</span></h1><span class="sub">เลือกก่อนว่าเริ่มจากเป้าหมายการลดหรืองบประมาณ ระบบจัดชุดตั้งต้นให้ 3 แบบตามกติกาที่บอกไว้ แล้วสลับเลือกมาตรการเข้าออกได้ ผลเปลี่ยนทันที</span></div>
+              <label class="lgf" style="flex: 0 1 380px"><span class="lgl">โครงการ</span><select class="lgsel" value="{{ mx.pj }}" onChange="{{ mx.onPj }}" aria-label="โครงการ"><sc-for list="{{ mx.pjs }}" as="p" hint-placeholder-count="2"><option value="{{ p.v }}">{{ p.l }}</option></sc-for></select></label>
+            </div>
+
+            <sc-if value="{{ mx.deny }}" hint-placeholder-val="{{ false }}"><div class="lgcard" style="gap: 12px; padding: 22px 24px; align-items: flex-start"><span style="font-size: 15px; font-weight: 600">{{ mx.denyL }}</span><sc-if value="{{ mx.hasVis }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" onClick="{{ mx.goVis }}">{{ mx.visL }}</button></sc-if></div></sc-if>
+            <sc-if value="{{ mx.ok }}" hint-placeholder-val="{{ true }}">
+            <sc-if value="{{ mpx.show }}" hint-placeholder-val="{{ true }}">
+              <section class="mpx" data-tour="mix-mpx" aria-label="มาตรการกับโครงการต่างกันอย่างไร">
+                <div class="mpx-h"><strong>มาตรการ กับ โครงการ ต่างกันยังไง</strong><button onClick="{{ mpx.hide }}">ซ่อนคำอธิบาย</button></div>
+                <div class="mpx-g">
+                  <div class="mpx-l">
+                    <div class="mpx-proj">
+                      <span class="t"><span class="tg tg-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>โครงการ</span>{{ mpx.pid }} · {{ mpx.pname }}</span>
+                      <div class="mpx-chips"><sc-for list="{{ mpx.chips }}" as="x" hint-placeholder-count="4"><span class="mpx-chip">{{ x.k }} <strong>{{ x.v }}</strong></span></sc-for></div>
+                      <span class="mpx-note">↑ ข้อมูลของโครงการ ใช้วางแผนและติดตามงาน · ไม่ถูกนำไปคำนวณปริมาณที่ลดได้</span>
+                      <div class="mpx-ms"><sc-for list="{{ mpx.ins }}" as="m" hint-placeholder-count="3"><div class="mpx-m"><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span>{{ m.id }} · {{ m.name }}</span><span class="n">{{ m.v }}</span></div></sc-for></div>
+                      <span class="mpx-note">↑ มาตรการในโครงการ · ระบบวัดผลเองทุกเดือนจาก (ค่าฐาน − ปริมาณจริง) × ตัวคูณการปล่อย</span>
+                    </div>
+                    <sc-if value="{{ mpx.hasSolo }}" hint-placeholder-val="{{ true }}"><div class="mpx-solo"><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span style="flex: 1 1 200px">{{ mpx.solo.id }} · {{ mpx.solo.name }} · <span style="color: #5B6577">ไม่อยู่ในโครงการไหน ก็วัดผลและนับเข้าเป้าได้</span></span><strong style="color: #0B7A6D; font-size: 12.5px">{{ mpx.solo.v }}</strong></div></sc-if>
+                  </div>
+                  <div class="mpx-arr" aria-hidden="true"><svg width="60" height="22" viewBox="0 0 60 22" fill="none" stroke="#0B9485" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h52M46 4l8 7-8 7"></path></svg><span>นับเฉพาะปริมาณที่ลดได้<br>ของมาตรการ<br>ที่อนุมัติแล้ว</span></div>
+                  <div class="mpx-goal">
+                    <span style="font-size: 13px; color: #C9D3E1">ปริมาณที่ลดได้ที่นับเข้าเป้า {{ mpx.gcode }}</span>
+                    <span><b>{{ mpx.gsum }}</b> <span style="font-size: 13px">tCO₂e</span></span>
+                    <div class="r"><span>จากมาตรการในโครงการ</span><span>{{ mpx.gin }} t</span></div>
+                    <div class="r"><span>จากมาตรการนอกโครงการ</span><span>{{ mpx.gout }} t</span></div>
+                    <div class="r"><span>จากตัวโครงการเอง</span><span>0 t</span></div>
+                  </div>
+                </div>
+                <div class="mpx-k">
+                  <div><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span><strong>สิ่งที่ทำจริงหนึ่งอย่าง</strong> ผูกกับกิจกรรมที่มีอยู่แล้ว เช่น มิเตอร์ไฟอาคาร A</span><ul><li>มีค่าฐาน 12 เดือน และผลรายเดือนที่ผู้ดูแลอนุมัติและล็อก</li><li>นับเข้าเป้าองค์กรที่ระดับนี้ระดับเดียว</li><li>อยู่ได้โดยไม่ต้องมีโครงการ · เฟส 1</li></ul></div>
+                  <div><span class="tg tg-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>โครงการ</span><span><strong>แผนงานที่รวมหลายมาตรการ</strong> มีงบ ช่วงเวลา ผู้รับผิดชอบ และเป้าของตัวเอง</span><ul><li>ปริมาณที่ลดได้ของโครงการ = ผลรวมของมาตรการในโครงการ ไม่คำนวณเอง</li><li>งานคืบหน้า % ไม่ใช่ปริมาณที่ลดได้ · งบไม่กระจายลงมาตรการ</li><li>ใช้จำลอง เทียบชุดมาตรการ และยื่น T-VER · ระยะถัดไป</li></ul></div>
+                </div>
+              </section>
+            </sc-if>
+            <sc-if value="{{ mpx.hidden }}" hint-placeholder-val="{{ false }}"><button class="mpx-open" onClick="{{ mpx.open }}"><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span class="tg tg-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>โครงการ</span> ต่างกันยังไง?</button></sc-if>
+            <div class="lgcard" style="gap: 14px; padding: 20px 22px" aria-label="จุดเริ่มต้น" data-tour="mix-start">
+              <span style="font-size: 16px; font-weight: 600">1 · เริ่มจากอะไร</span>
+              <div class="mxstart">
+                <sc-for list="{{ mx.starts }}" as="o" hint-placeholder-count="2"><button class="mxopt" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}"><span class="rd" aria-hidden="true"></span><span><strong>{{ o.t }}</strong><span class="d">{{ o.d }}</span></span></button></sc-for>
+              </div>
+              <sc-if value="{{ mx.isGoal }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 10px">
+                  <span style="font-size: 13px; color: #3A4352; font-weight: 600">เป้าที่ชุดมาตรการต้องลดให้ได้</span>
+                  <div class="mxsrc"><sc-for list="{{ mx.tsrc }}" as="t" hint-placeholder-count="3"><button aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.l }}</button></sc-for></div>
+                  <sc-if value="{{ mx.isOwn }}" hint-placeholder-val="{{ false }}"><label class="mxnum"><span class="lgl" style="position: static">ต้องลด</span><input type="number" min="0" step="0.1" value="{{ mx.own }}" onInput="{{ mx.onOwn }}" aria-label="ต้องลดกี่ตันต่อปี"><span style="font-size: 13px; color: #5B6577">tCO₂e/ปี</span></label></sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{ mx.isBudget }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+                  <label class="mxnum"><span style="font-size: 13px; color: #5B6577">งบลงทุน</span><input type="number" min="0" step="10000" value="{{ mx.budget }}" onInput="{{ mx.onBudget }}" aria-label="งบลงทุน (บาท)"><span style="font-size: 13px; color: #5B6577">บาท</span></label>
+                  <div class="mxsrc"><sc-for list="{{ mx.bq }}" as="b" hint-placeholder-count="4"><button aria-pressed="{{ b.on }}" onClick="{{ b.pick }}">{{ b.l }}</button></sc-for></div>
+                </div>
+              </sc-if>
+              <div class="mxreq"><span style="flex: 1 1 320px">{{ mx.reqL }}</span><span><b>{{ mx.reqV }}</b> {{ mx.reqU }}</span></div>
+            </div>
+
+            <div class="lgcard" style="gap: 12px; padding: 20px 22px" aria-label="มาตรการที่เลือกได้" data-tour="mix-matrix">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 auto">2 · เลือกมาตรการเข้าออกในแต่ละชุด</span><span style="font-size: 13px; color: #5B6577">ตัวเลขในแถวคือทำรายการนั้นอย่างเดียว · ถ้าทำหลายอย่างพร้อมกัน ระบบคิดส่วนที่ซ้อนกันให้</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12.5px; color: #3A4352"><span style="display: inline-flex; gap: 6px; align-items: center"><span class="mxl">A</span><span class="tg tg-o"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>ทางเลือกจำลอง</span> ไอเดียจากแผนจำลองของโครงการ ยังไม่ใช่มาตรการ</span><span style="display: inline-flex; gap: 6px; align-items: center"><span class="mxl m">G</span><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span> ที่วางแผนไว้แล้วในเมนูมาตรการลด</span><span style="color: #5B6577">ทางเลือกจะกลายเป็นมาตรการเมื่อสร้างผ่าน “เพิ่มมาตรการ” และผู้ดูแลอนุมัติค่าฐาน</span></div>
+              <div style="overflow-x: auto">
+                <table class="mxtbl">
+                  <thead><tr><th class="l" scope="col">มาตรการ</th><th scope="col">ลด (t/ปี)</th><th scope="col">ลงทุน (บาท)</th><th scope="col">ประหยัด/ปี</th><th scope="col">คืนทุน</th><sc-for list="{{ mx.cols }}" as="h" hint-placeholder-count="3"><th class="ck {{ h.cls }}" scope="col">{{ h.l }}</th></sc-for></tr></thead>
+                  <tbody>
+                    <sc-for list="{{ mx.rows }}" as="r" hint-placeholder-count="7"><tr>
+                      <td class="l"><span style="display: flex; gap: 10px; align-items: center"><span class="mxl {{ r.lc }}">{{ r.k }}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">{{ r.name }}</span><span class="mxkind">{{ r.kind }}</span></span></span></td>
+                      <td>{{ r.red }}</td><td>{{ r.capex }}</td><td>{{ r.save }}</td><td>{{ r.pb }}</td>
+                      <sc-for list="{{ r.cks }}" as="x" hint-placeholder-count="3"><td class="ck {{ x.cls }}"><label><input type="checkbox" checked="{{ x.on }}" onChange="{{ x.tog }}" aria-label="{{ x.aria }}"></label></td></sc-for>
+                    </tr></sc-for>
+                  </tbody>
+                </table>
+              </div>
+              <sc-if value="{{ mx.hasNoFin }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #8A4B08">{{ mx.noFinL }}</span></sc-if>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px" aria-label="ผลเปรียบเทียบ" aria-live="polite">
+              <span style="font-size: 16px; font-weight: 600">3 · ผลเปรียบเทียบ (อัปเดตทันทีเมื่อเลือก)</span>
+              <div class="mxverdict" data-tour="mix-verdict" style="background: {{ mx.vBg }}; color: {{ mx.vFg }}"><strong style="flex: 0 0 auto">สรุป</strong><span>{{ mx.verdict }}</span></div>
+              <div class="mxsets" data-tour="mix-sets">
+                <sc-for list="{{ mx.sets }}" as="x" hint-placeholder-count="3"><div class="mxset {{ x.cls }}">
+                  <div class="hd"><strong>{{ x.t }}</strong><sc-if value="{{ x.isBest }}" hint-placeholder-val="{{ false }}"><span class="mxtag" style="background: #E3F5EF; color: #0B7A6D">ชุดที่แนะนำ</span></sc-if><sc-if value="{{ x.custom }}" hint-placeholder-val="{{ false }}"><span class="mxtag" style="background: #FFF4E5; color: #8A4B08">ปรับเอง</span></sc-if></div>
+                  <span class="rule">{{ x.rule }}</span>
+                  <div class="mxchips"><sc-for list="{{ x.chips }}" as="c" hint-placeholder-count="3"><span class="mxl {{ c.lc }}" title="{{ c.t }}">{{ c.k }}</span></sc-for><sc-if value="{{ x.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #8A93A3">ยังไม่ได้เลือกมาตรการ</span></sc-if></div>
+                  <div class="mxbig"><b>{{ x.red }}</b><span style="font-size: 13px; color: #5B6577">tCO₂e/ปี ที่ลดได้</span></div>
+                  <div style="display: flex; flex-direction: column; gap: 6px"><div class="mxbar" role="img" aria-label="{{ x.barL }}"><span style="width: {{ x.barW }}%; background: {{ x.barC }}"></span></div><span style="font-size: 12.5px; color: {{ x.barC }}; font-weight: 600">{{ x.barL }}</span></div>
+                  <div><sc-for list="{{ x.kv }}" as="k" hint-placeholder-count="6"><div class="mxrow {{ k.cls }}"><span>{{ k.k }}</span><span>{{ k.v }}</span></div></sc-for></div>
+                  <sc-if value="{{ x.hasOverlap }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5B6577; line-height: 1.5">{{ x.overlapL }}</span></sc-if>
+                  <div class="act"><sc-if value="{{ x.custom }}" hint-placeholder-val="{{ false }}"><button onClick="{{ x.reset }}">คืนค่าตามกติกา</button></sc-if><sc-if value="{{ x.canSave }}" hint-placeholder-val="{{ true }}"><button onClick="{{ x.save }}">บันทึกเป็นแผนในโครงการ</button></sc-if></div>
+                </div></sc-for>
+              </div>
+              <span style="font-size: 12.5px; color: #5B6577; line-height: 1.6">{{ mx.foot }}</span>
+            </div>
             </sc-if>
           </div>
         </section>
@@ -3230,7 +3449,7 @@ class Component extends DCLogic {
     if (s.screen === 'dash') return 'dash';
     if (s.screen === 'ov') return s.ovTab === 'dash' ? 'goal' : 'goals';
     if (s.screen === 'proj') return ({ ov: 'pov', sim: 'psim', ev: 'pov', tv: 'ptv' })[s.pTab] || 'plist';
-    if (['meas', 'mdet', 'res', 'macc', 'em', 'rep'].includes(s.screen)) return s.screen;
+    if (['meas', 'mdet', 'res', 'mix', 'macc', 'em', 'rep'].includes(s.screen)) return s.screen;
     return 'legacy';
   }
   TOURS() {
@@ -3303,6 +3522,14 @@ class Component extends DCLogic {
           { id: 'mdet-1', tg: ['tm-x2'], m: 'x2', t: 'ตัวเลขและปุ่มหลัก', d: 'ป้ายสถานะ ปริมาณที่ลดได้ บรรทัดที่บอกว่ามาจากเดือนไหนบ้าง ส่วนประกอบของมาตรการ (ประมาณ) และปุ่มส่งหรืออนุมัติค่าฐานตามบทบาท' },
           { id: 'mdet-2', tg: ['tm-x3'], m: 'x3', t: 'มาตรการนี้อยู่ขั้นไหน', d: '4 ขั้น: สร้างมาตรการ → ยืนยันค่าฐาน (ผู้ดูแลอนุมัติ) → ติดตามผลรายเดือน → ปิดงวด ข้อความด้านขวาบอกสิ่งที่ต้องทำต่อ' },
           { id: 'mdet-3', tg: ['tm-x4'], m: 'x4', t: 'สลับดูส่วนต่างๆ', d: 'แท็บผลรายเดือน ค่าฐาน กิจกรรมที่ผูก ข้อมูลมาตรการ และประวัติ (เรียงใหม่ → เก่า)' }] },
+      mix: { t: 'เทียบชุดมาตรการ', nav: { screen: 'mix' }, spot: true, what: 'ลองจัดชุดมาตรการหลายแบบแล้วเทียบกันทันที เริ่มจากเป้าการลดหรือจากงบประมาณ · ตัวเลขเป็นการประมาณเพื่อตัดสินใจ ไม่ใช่ปริมาณที่ลดได้ที่อนุมัติ',
+        steps: [
+          { id: 'mix-mpx', tg: ['mix-mpx'], m: '', t: 'มาตรการ กับ โครงการ', d: 'มาตรการคือสิ่งที่ทำจริงหนึ่งอย่างและระบบวัดผลได้ โครงการคือแผนที่รวมหลายมาตรการ มีงบและช่วงเวลา ปริมาณที่ลดได้ที่นับเข้าเป้ามาจากมาตรการเท่านั้น โครงการไม่คำนวณผลเอง' },
+          { id: 'mix-start', tg: ['mix-start'], m: '', t: 'เลือกว่าจะเริ่มจากอะไร', d: 'เริ่มจากเป้าหมาย: บอกว่าต้องลดกี่ตันต่อปี (จากเป้าโครงการ จากส่วนที่ขาดของเป้าองค์กร หรือกำหนดเอง) · เริ่มจากงบ: บอกเงินที่ลงทุนได้ กล่องสีฟ้าบอกเสมอว่าค่าตั้งต้นมาจากไหน' },
+          { id: 'mix-matrix', tg: ['mix-matrix'], m: '', t: 'สลับเลือกมาตรการในแต่ละชุด', d: 'แต่ละแถวคือหนึ่งรายการ A–F เป็นทางเลือกจำลองของโครงการ ส่วนตัวอักษรสีเขียวเป็นมาตรการที่วางแผนไว้แล้ว เลือกช่องในคอลัมน์ชุด 1–3 เพื่อใส่หรือเอาออก เช่น A B C → A B D ผลเปลี่ยนทันที' },
+          { id: 'mix-verdict', tg: ['mix-verdict'], m: '', t: 'อ่านสรุป', d: 'บอกว่าชุดไหนดีที่สุดตามจุดเริ่ม: ถ้าเริ่มจากเป้า คือชุดที่ถึงเป้าด้วยเงินน้อยที่สุด ถ้าเริ่มจากงบ คือชุดที่ลดได้มากที่สุดในงบ ถ้ายังไม่มีชุดไหนถึง ระบบบอกว่าขาดอีกเท่าไร' },
+          { id: 'mix-sets', tg: ['mix-sets'], m: '', t: 'เทียบ 3 ชุดเคียงกัน', d: 'ชุดตั้งต้นจัดตามกติกาที่เขียนบนการ์ด ตัวเลขสีเขียวคือดีที่สุดในแถวนั้น ถ้าปรับเองจะขึ้นป้าย “ปรับเอง” กด “คืนค่าตามกติกา” เพื่อย้อน หรือ “บันทึกเป็นแผนในโครงการ” เพื่อเก็บไว้ในแผนจำลอง' }
+        ] },
       macc: { t: 'ความคุ้มค่า (MACC)', nav: { screen: 'macc' }, what: 'เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลดก๊าซ 1 ตัน เพื่อช่วยเลือกว่าควรทำอะไรก่อน',
         steps: [S('c1', 'เลือกสูตร', 'เลือกต้นทุนสุทธิต่อตันแบบไม่คิดลดหรือคิดลด สูตรที่ใช้แสดงใต้หัวหน้าเสมอ'),
           S('c2', 'อ่านกราฟ', 'แท่งใต้เส้น 0 = ได้เงินคืนมากกว่าที่ลงทุน ควรทำก่อน แท่งเหนือเส้น 0 = มีต้นทุน ความกว้างของแท่งคือปริมาณที่ลดได้ต่อปี'),
@@ -4004,9 +4231,9 @@ class Component extends DCLogic {
     const todo = this.todoList(c);
     const nWait = todo.filter((t) => t.k === 'เดือนที่ต้องตรวจ' || t.k === 'งวดที่พร้อมปิด' || t.k === 'ค่าปรับพิเศษรออนุมัติ').length; // ตัวเลขบนเมนู = มาตรการที่มีเดือนต้องตรวจ + ค่าปรับพิเศษรออนุมัติ + งวดที่พร้อมปิด
     const navDef = [['dash', 'ภาพรวม', ''], ['ov', 'เป้าหมาย', ''], ['meas', 'มาตรการลด', ''], ['res', 'ผลรายเดือน', nWait ? String(nWait) : ''], ['proj', 'โครงการ', '']];
-    const onIn = (k) => s.screen === k || (k === 'meas' && s.screen === 'mdet');
+    const onIn = (k) => s.screen === k || (k === 'meas' && s.screen === 'mdet') || (k === 'proj' && s.screen === 'mix');
     const nav = navDef.map(([k, l, b]) => ({ label: l, badge: b, hasBadge: !!b, isP1: b === 'ระยะถัดไป', go: () => this.go(k), current: onIn(k) ? 'page' : 'false', bg: onIn(k) ? '#2F7A6B' : 'transparent', fg: onIn(k) ? '#FFFFFF' : '#D6DEEA', fw: onIn(k) ? '600' : '400' }));
-    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ผลรายเดือน'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'ev', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง', ev: 'หลักฐานที่ต้องเก็บ', tv: 'การยื่น T-VER' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
+    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ผลรายเดือน'], mix: ['การลดก๊าซเรือนกระจก / โครงการ', 'เทียบชุดมาตรการ'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'ev', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง', ev: 'หลักฐานที่ต้องเก็บ', tv: 'การยื่น T-VER' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
     const nw = !s.wz;
     const tt = s.wz ? ['การลดก๊าซเรือนกระจก / มาตรการลด', s.wz.mode === 'new' ? 'สร้างมาตรการ' : (s.wz.mid || '')] : (TT[s.screen] || ['', '']);
     const demoSteps = [
@@ -4016,6 +4243,7 @@ class Component extends DCLogic {
       ['ดูการคำนวณ LED (แบบ A)', 'RM-01 ปรับค่าฐานตามชั่วโมงทำงาน × ตัวคูณการปล่อย', () => this.setState({ screen: 'mdet', selM: 'RM-01', dTab: 'res', mrx: { mid: 'RM-01', ym: '2026-08' }, demoOpen: false })],
       ['ดูการคำนวณ EV (แบบ B)', 'RM-06 ส่วนที่ลด หักไฟที่ชาร์จเพิ่ม', () => this.setState({ screen: 'mdet', selM: 'RM-06', dTab: 'res', mrx: { mid: 'RM-06', ym: '2026-08' }, demoOpen: false })],
       ['ผู้ดูแลปิดงวดไตรมาส 3/2026', 'จำลองว่าข้อมูลไฟชาร์จรถ EV ก.ย. ได้รับอนุมัติแล้ว จึงปิดงวดได้', () => this.setState({ screen: 'res', role: 'rev', rf: { tab: 'all', org: 'all', mid: 'all', page: 1 }, emEdits: { ...this.state.emEdits, [this.emId('SRC-E-0106', '2026-09')]: { ...(this.state.emEdits[this.emId('SRC-E-0106', '2026-09')] || {}), st: 'อนุมัติแล้ว' } }, demoOpen: false })],
+      ['เทียบชุดมาตรการ', 'เริ่มจากเป้าหรืองบ แล้วสลับ A B C เป็น A B D ดูผลทันที', () => this.setState({ screen: 'mix', projSel: 'PJ-001', demoOpen: false })],
       ['ผลแสดงคู่กับเป้าหมาย', 'ไม่แก้ตัวเลขการปล่อยเดิม', () => this.go('ov', { tSel: 'GS-001', ovTab: 'dash', demoOpen: false })]
     ].map(([t, d, go], i) => ({ n: String(i + 1), t, d, go }));
     const META = {"pages": ["ov_0", "ov_1", "ov_2", "ov_3", "em_1", "eco_0", "eco_1", "eco_new", "gs_0", "gs_1", "gs_new", "rp_0", "rp_1", "fe_0", "fe_1", "fe_1b", "fe_bd", "fe_2", "fe_2b", "st_0", "st_1", "st_2", "st_3", "st_4", "st_4b", "st_5", "acct"], "mods": ["see_assets", "see_sources", "see_biz", "suborg_ov0", "suborg_ov_1", "suborg_ov_2", "suborg_ov_3", "imp_del", "imp_menu_6", "imp_menu_5", "imp_menu_4", "imp_menu_3", "imp_menu_2", "imp_menu_1", "up_1", "eco_del", "gen_rp_0", "gen_rp_1", "fe_addb", "fe_addloan", "fe_editb", "st_gen", "tpl_add1", "file_prev", "file_del", "file_menu_0", "file_menu_1", "file_menu_2", "file_menu_3", "file_menu_4", "st_invite", "mem_del", "asset_del", "asset_add", "api_new", "up_2", "up_3", "up_4", "em_add2", "em_add1", "switch_org", "tpl_add2", "orgmenu", "langmenu"], "toasts": {"ov_default": "คืนค่าตัวกรองเป็นค่าเริ่มต้นแล้ว", "ov_export": "กำลังส่งออกรายงานการปล่อยก๊าซเรือนกระจก เป็นไฟล์ Excel", "imp_dl_6": "กำลังดาวน์โหลด template_39_admin_1795418366709.xlsx", "imp_dl_5": "กำลังดาวน์โหลด template_39_natthayakorn.m_1792397209436.xlsx", "imp_dl_4": "กำลังดาวน์โหลด template_39_natthayakorn.m_1792397209436.xlsx", "imp_dl_3": "กำลังดาวน์โหลด template_39_natthayakorn.m_1792388879974.xlsx", "imp_dl_2": "กำลังดาวน์โหลด template_39_natthayakorn.m_1792397209436.xlsx", "imp_dl_1": "กำลังดาวน์โหลด template_39_natthayakorn.m_1792397209436.xlsx", "imp_tpl": "กำลังดาวน์โหลดไฟล์ template_39.xlsx", "eco_export": "กำลังส่งออกรายงานประสิทธิภาพเชิงนิเวศเศรษฐกิจ", "econ_add": "เพิ่มข้อมูลประสิทธิภาพเชิงนิเวศแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "gs_save": "บันทึกเป้าหมายแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "dlx_RET_4": "กำลังดาวน์โหลด รายงาน GHGs 2026 ครั้งที่ 1.xlsx", "dlw_RET_4": "กำลังดาวน์โหลด รายงาน GHGs 2026 ครั้งที่ 1.docx", "dlx_RET_3": "กำลังดาวน์โหลด Lo-carb HQ Report.xlsx", "dlw_RET_3": "กำลังดาวน์โหลด Lo-carb HQ Report.docx", "dlx_RES_1": "กำลังดาวน์โหลด รายงาน GHG.xlsx", "dlw_RES_1": "กำลังดาวน์โหลด รายงาน GHG.docx", "fe_reset": "รีเซ็ตตัวกรองแล้ว", "fe_export": "กำลังส่งออกแดชบอร์ดการปล่อยจากการลงทุน", "fb_reset": "รีเซ็ตตัวกรองแล้ว", "fbv_1727": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_7511": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_1356": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_157": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_7825": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_9544": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_3091": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_6286": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_109": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_6050": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_8593": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_19": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_3433": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_694": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_8296": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_2586": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_2356": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_5647": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_1192": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_5411": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_5552": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fbv_557": "ต้นแบบนี้เปิดรายละเอียดได้ที่ Udon Agro Co.", "fr_gen": "ระบบกำลังจัดทำรายงาน PCAF ปี 2025 · ดูไฟล์ได้ที่แท็บประวัติ", "frh_x": "กำลังดาวน์โหลด PCAF_2025.xlsx", "frh_p": "กำลังดาวน์โหลด PCAF_2025.pdf", "ei_save": "เพิ่มตัวชี้วัดแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "fdl_0": "กำลังดาวน์โหลด ใบแจ้งค่าไฟฟ้า_ต.ค.2026.pdf", "fdl_1": "กำลังดาวน์โหลด ใบเสร็จน้ำมัน_กข9886_ต.ค.png", "fdl_2": "กำลังดาวน์โหลด ใบเสร็จน้ำมัน_กก2221_ต.ค.png", "fdl_3": "กำลังดาวน์โหลด ใบแจ้งค่าน้ำ_ก.ย.2026.pdf", "fdl_4": "กำลังดาวน์โหลด template_39_activities.xlsx", "logo_up": "เลือกไฟล์โลโก้ (ต้นแบบ)", "bs_save": "บันทึกโปรไฟล์องค์กรแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "acc_save": "บันทึกโปรไฟล์แล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "pw_save": "ต้นแบบนี้ไม่เปลี่ยนรหัสผ่านจริง", "up_done": "ส่งไฟล์เข้าคิวนำเข้าแล้ว ระบบจะแจ้งเมื่อประมวลผลเสร็จ (ต้นแบบ: ไม่ได้บันทึกจริง)", "imp_deleted": "ลบไฟล์แล้ว (ต้นแบบ: ไม่ได้ลบจริง)", "em_ev": "แนบไฟล์หลักฐานแล้ว 1 ไฟล์", "em_saved": "บันทึกข้อมูลแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "up_716": "แนบรูปแล้ว", "up_730": "แนบรูปแล้ว", "up_471": "แนบรูปแล้ว", "gen_tgo": "ระบบกำลังจัดทำรายงานของคุณ โปรดรอสักครู่และสามารถดาวน์โหลดไฟล์ได้ในภายหลัง", "gen_sum": "ระบบกำลังจัดทำรายงานของคุณ โปรดรอสักครู่และสามารถดาวน์โหลดไฟล์ได้ในภายหลัง", "ab_ok": "สร้างผู้กู้แล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "al_ok": "เพิ่มสินเชื่อแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "eb_ok": "บันทึกการแก้ไขแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "inv_ok": "ส่งคำเชิญแล้ว (ต้นแบบ: ไม่ได้ส่งอีเมลจริง)", "api_ok": "สร้าง API Key แล้ว (ต้นแบบ: ไม่ได้สร้างคีย์จริง)", "as_ok": "เพิ่มสินทรัพย์แล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "gen_ok": "สร้างกิจกรรมรายเดือนแล้ว 2 รายการ (ต้นแบบ: ไม่ได้บันทึกจริง)", "fp_dl": "กำลังดาวน์โหลดไฟล์", "fd_ok": "ลบไฟล์แล้ว (ต้นแบบ: ไม่ได้ลบจริง)", "md_ok": "นำสมาชิกออกแล้ว (ต้นแบบ: ไม่ได้ลบจริง)", "ad_ok": "ลบสินทรัพย์แล้ว (ต้นแบบ: ไม่ได้ลบจริง)", "ed_ok": "ลบข้อมูลแล้ว (ต้นแบบ: ไม่ได้ลบจริง)", "org_Lo": "ต้นแบบนี้แสดงเฉพาะองค์กร Locarb Banking", "org_SS": "ต้นแบบนี้แสดงเฉพาะองค์กร Locarb Banking", "org_BF": "ต้นแบบนี้แสดงเฉพาะองค์กร Locarb Banking", "tpl_ev": "แนบไฟล์หลักฐานแล้ว 1 ไฟล์", "tpl_saved": "บันทึกข้อมูลแล้ว (ต้นแบบ: ไม่ได้บันทึกจริง)", "logout": "ต้นแบบนี้ไม่ออกจากระบบจริง", "lang_en": "ต้นแบบนี้แสดงภาษาไทยเท่านั้น", "manual": "เปิดคู่มือการใช้งาน CarbonCal (ระบบจริงเปิดในแท็บใหม่)"}, "sels": {"ov0_view": "chart", "sc_1": "desc", "sc_2": "desc", "sc_3": "desc", "sc_out": "desc", "ov0_as": "desc", "ov0_so": "desc", "ov0_bz": "desc", "ov0_by": "sub", "ov_y1": "2026", "ov_y2": "2026", "ov_1_bz": "desc", "ov_1_by": "sub", "ov_1_as": "desc", "ov_1_so": "desc", "ov_2_bz": "desc", "ov_2_by": "sub", "ov_2_as": "desc", "ov_2_so": "desc", "ov_3_bz": "desc", "ov_3_by": "sub", "ov_3_as": "desc", "ov_3_so": "desc", "imp_st": "all", "eco_ot": "sub", "eco_sub": "Locarb Banking HQ", "eco_ind": "EI-1", "eco_per": "y", "econ_type": "องค์กร", "econ_org": "", "econ_ind": "ประสิทธิภาพเชิงนิเวศเศรษฐกิจ 2026 (ล้านบาท)", "econ_base": "2026", "econ_env": "การปล่อยขอบเขต 1–3", "gs_sel": "GS-001", "gn_type": "องค์กร", "gn_meth": "", "gn_scope": "", "fe_year": "2025", "fe_ac": "all", "fe_sec": "all", "fe_ls": "all", "fe_dqs": "all", "fe_int": "out", "fe_sv": "fe", "fb_year": "2025", "fb_sec": "", "fb_type": "", "fb_st": "", "fl_ac": "all", "fl_st": "all", "fl_b": "all", "bd_tab": "sum", "bd_years": "5", "fr_year": "2025", "fr_sec": "all", "sf_y": "2026", "sf_t": "all", "sa_org": "all", "sa_role": "all", "sa_st": "all", "bs_ind": "การเงินและการธนาคาร", "bs_node": "n0", "acc_tab": "p", "em_sub": "", "em_site": "", "em_grp": "", "em_atype": "", "em_aname": "", "em_src": "", "em_dt": "รายเดือน", "rg_st": "อนุมัติ, รอดำเนินการ, แบบร่าง", "ab_isic": "", "ab_tsic": "", "al_b": "", "al_ac": "", "inv_role": "", "inv_sub": "", "as_t": "", "as_g": "", "as_s": "", "as_st": "เป็นเจ้าของและใช้งาน", "tpl_sub": "", "tpl_site": "", "tpl_grp": "", "tpl_atype": "", "tpl_aname": "", "tpl_src": "", "tpl_dt": "รายเดือน"}, "flags": {"ov0m_0": true, "ov0m_1": true, "ov0m_2": true, "ov0m_3": true, "ov0b_0": true, "ov0b_1": true, "ov0b_2": true, "ov0b_3": true, "org_0": true, "org_1": true, "org_2": true, "ov_1m_0": true, "ov_2m_0": true, "ov_3m_0": true, "ov_3m_1": true, "imp_6": false, "imp_5": false, "imp_4": false, "imp_3": false, "imp_2": false, "imp_1": false, "gs_plan": false, "fbg_0": true, "fbg_1": true, "fbg_2": true, "fbg_3": true, "fr_xlsx": true, "fr_pdf": true, "frs_1": true, "frs_2": false, "frs_3": false, "frs_4": false, "frs_5": false, "frs_6": false, "frs_7": false, "frs_8": false, "frs_9": false, "tpl_2": true, "tpl_1": true, "ei_new": false, "ei1_on": true, "api_ack": false}, "eqs": [["ov0_view", "chart"], ["ov0_view", "table"], ["ov0_as", "desc"], ["ov0_as", "asc"], ["ov0_so", "desc"], ["ov0_so", "asc"], ["ov_1_as", "desc"], ["ov_1_as", "asc"], ["ov_1_so", "desc"], ["ov_1_so", "asc"], ["ov_2_as", "desc"], ["ov_2_as", "asc"], ["ov_2_so", "desc"], ["ov_2_so", "asc"], ["ov_3_as", "desc"], ["ov_3_as", "asc"], ["ov_3_so", "desc"], ["ov_3_so", "asc"], ["gs_sel", "GS-001"], ["gs_sel", "GS-002"], ["gs_sel", "GS-003"], ["gs_sel", "GS-004"], ["fe_int", "out"], ["fe_int", "rev"], ["fe_int", "eq"], ["fe_int", "evic"], ["fe_sv", "fe"], ["fe_sv", "int"], ["bd_tab", "sum"], ["bd_tab", "loans"], ["bd_tab", "fin"], ["bd_tab", "em"], ["acc_tab", "p"], ["acc_tab", "pw"], ["bs_node", "n0"], ["bs_node", "n1"], ["bs_node", "n2"], ["bs_node", "n3"], ["bs_node", "n4"], ["bs_node", "n5"], ["bs_node", "n6"], ["bs_node", "n7"]]};
@@ -4041,7 +4269,7 @@ class Component extends DCLogic {
     const lgRaw = s.screen === 'legacy' ? (s.lg || 'ov:0').replace(':', '_') : '';
     const LGX = { eco_new: 'eco_1', gs_new: 'gs_1', fe_1b: 'fe_1', fe_bd: 'fe_1', fe_2b: 'fe_2', st_4b: 'st_4' };
     const lgKey = lgRaw ? (LGX[lgRaw] || lgRaw).replace('_', ':') : '';
-    const redScreens = ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'macc', 'scen'];
+    const redScreens = ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'mix', 'macc', 'scen'];
     const grpOf = () => s.wz || redScreens.includes(s.screen) ? 'red' : s.screen === 'em' ? 'em' : s.screen === 'rep' ? 'rp' : lgKey && lgRaw !== 'acct' ? lgKey.split(':')[0] : '';
     const curG = grpOf();
     const kid = (label, on, go, badge) => ({ label, go, cur: on ? 'page' : 'false', bg: on ? '#0B9485' : 'transparent', fw: on ? '500' : '400', badge: badge || '', hasBadge: !!badge });
@@ -4086,13 +4314,13 @@ class Component extends DCLogic {
       goRed: () => this.go('ov'),
       emTabs: [{ l: 'เพิ่มข้อมูล', bg: '#0B9485', fg: '#FFFFFF', go: () => {} }, { l: 'นำเข้าข้อมูล', bg: '#FFFFFF', fg: '#041F3F', go: () => this.go('legacy', { lg: 'em:1' }) }],
       nav, crumb: tt[0], title: tt[1],
-      isDash: nw && s.screen === 'dash', isOv: nw && s.screen === 'ov', isMeas: nw && s.screen === 'meas', isMdet: nw && s.screen === 'mdet', isRes: nw && s.screen === 'res', isProj: nw && s.screen === 'proj', isMacc: nw && s.screen === 'macc', isScen: false, isEm: nw && s.screen === 'em', isRep: nw && s.screen === 'rep',
-      secRedBg: ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'macc', 'scen'].includes(s.screen) ? 'rgba(127,211,180,0.14)' : 'transparent',
+      isDash: nw && s.screen === 'dash', isOv: nw && s.screen === 'ov', isMeas: nw && s.screen === 'meas', isMdet: nw && s.screen === 'mdet', isRes: nw && s.screen === 'res', isProj: nw && s.screen === 'proj', isMacc: nw && s.screen === 'macc', isMix: nw && s.screen === 'mix', isScen: false, isEm: nw && s.screen === 'em', isRep: nw && s.screen === 'rep',
+      secRedBg: ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'mix', 'macc', 'scen'].includes(s.screen) ? 'rgba(127,211,180,0.14)' : 'transparent',
       emNavBg: s.screen === 'em' ? '#2F7A6B' : 'transparent', emNavFg: s.screen === 'em' ? '#FFFFFF' : '#D6DEEA', emCurA: s.screen === 'em' ? 'page' : 'false', goEm: () => this.go('em'),
       repNavBg: s.screen === 'rep' ? '#2F7A6B' : 'transparent', repNavFg: s.screen === 'rep' ? '#FFFFFF' : '#D6DEEA', repCurA: s.screen === 'rep' ? 'page' : 'false', goRep: () => this.go('rep'),
       legacy: () => this.setState({ flash: 'เมนูนี้คงเดิมในระบบ CarbonCal — ต้นแบบนี้จำลองเฉพาะส่วนที่เชื่อมกับการลดก๊าซเรือนกระจก' }),
-      isRed: !s.wz && ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'macc', 'scen'].includes(s.screen),
-      showSubnav: !s.wz && ['dash', 'meas', 'res', 'macc', 'scen'].includes(s.screen) || (s.screen === 'ov' && s.ovTab !== 'dash') || (s.screen === 'proj' && !['ov', 'sim', 'ev', 'tv'].includes(s.pTab)), subnav: navDef.map(([k, l, b]) => ({ label: l, ic: ({ dash: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z', ov: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 11.5v1', meas: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', proj: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z', macc: 'M3 20h18M6 20V10M11 20V5M16 20v-7M20 20v-3', res: 'M4 19h16M7 16V9M12 16V5M17 16v-4M5 5l3 3 3-3', scen: 'M3 17l6-6 4 4 8-8M15 7h6v6' })[k], p1: false, cnt: b && b !== 'ระยะถัดไป' ? b : '', hasCnt: !!b && b !== 'ระยะถัดไป', go: () => this.go(k, ({ proj: { pTab: 'list', projChild: null, pForm: null }, ov: { ovTab: 'goals' } })[k]), cur: onIn(k) ? 'page' : 'false', fg: onIn(k) ? '#FFFFFF' : '#5B6577', bg: onIn(k) ? '#0D1F3C' : 'transparent', bd: 'transparent', fw: onIn(k) ? '600' : '500' })),
+      isRed: !s.wz && ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'mix', 'macc', 'scen'].includes(s.screen),
+      showSubnav: !s.wz && ['dash', 'meas', 'res', 'mix', 'macc', 'scen'].includes(s.screen) || (s.screen === 'ov' && s.ovTab !== 'dash') || (s.screen === 'proj' && !['ov', 'sim', 'ev', 'tv'].includes(s.pTab)), subnav: navDef.map(([k, l, b]) => ({ label: l, ic: ({ dash: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z', ov: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 11.5v1', meas: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', proj: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z', macc: 'M3 20h18M6 20V10M11 20V5M16 20v-7M20 20v-3', res: 'M4 19h16M7 16V9M12 16V5M17 16v-4M5 5l3 3 3-3', scen: 'M3 17l6-6 4 4 8-8M15 7h6v6' })[k], p1: false, cnt: b && b !== 'ระยะถัดไป' ? b : '', hasCnt: !!b && b !== 'ระยะถัดไป', go: () => this.go(k, ({ proj: { pTab: 'list', projChild: null, pForm: null }, ov: { ovTab: 'goals' } })[k]), cur: onIn(k) ? 'page' : 'false', fg: onIn(k) ? '#FFFFFF' : '#5B6577', bg: onIn(k) ? '#0D1F3C' : 'transparent', bd: 'transparent', fw: onIn(k) ? '600' : '500' })),
       hasFlash: !!s.flash, flash: s.flash, clearFlash: () => this.setState({ flash: '' }),
       role: s.role, roleLabel: c.R.label, persona: { name: c.R.name, roleL: c.R.roleL, ini: c.R.ini }, onRole: (e) => this.setState({ role: e.target.value, drawer: null, wz: null, pk: null, rsel: [], flash: 'สลับผู้ใช้สาธิตเป็น ' + this.roles()[e.target.value].label + ' — ปุ่มอนุมัติและการแก้ไขเปลี่ยนตามบทบาท' }),
       demoOpen: s.demoOpen, toggleDemo: () => this.setState({ demoOpen: !s.demoOpen }), demoSteps,
@@ -4854,12 +5082,13 @@ class Component extends DCLogic {
       return { tourT: p.id === 'PJ-003' ? 'plist-types' : (p.id === 'PJ-004' ? 'plist-modes' : ''), tyL: tyX.l + (p.air ? ' · แอร์' : ''), tyIc: tyX.ic, moL: moX.l, sample: !!p.sample, id: p.id, name: p.name, org: p.orgsL || orgsOf(p).join(', '), period: p.period, n: String(kids.length), appr: this.ft(appr), prog: String(p.progress), goalT: p.goalT ? this.f(p.goalT) : '—', gw: p.goalT ? this.f(Math.min(100, appr / p.goalT * 100), 0) : '0', nPlans: String(nPl(p)), ...tvB(p), ...stB(p),
         go: () => this.setState({ projSel: p.id, projChild: first, pTab: 'ov' }), goSim: () => this.setState({ projSel: p.id, projChild: first, pTab: 'sim' }) };
     });
+    { const pv = s.pView === 'cards' ? 'cards' : 'list'; out.pViewList = pv === 'list'; out.pViewCards = pv === 'cards'; out.pvOpts = [['list', 'รายการ'], ['cards', 'การ์ด']].map(([k, l]) => ({ l, on: pv === k ? 'true' : 'false', pick: () => this.setState({ pView: k }) })); }
     out.pNone = out.pList.length === 0; out.pRange = out.pList.length ? '1–' + out.pList.length + ' จาก ' + out.pList.length : '0–0 จาก 0';
     out.pQ = s.pQ || ''; out.onPQ = (e) => this.setState({ pQ: e.target.value });
     out.pCountL = 'ทั้งหมด ' + P.length + ' โครงการ';
     out.pTabOv = tab === 'ov'; out.pTabSim = tab === 'sim'; out.pTabEv = tab === 'ev'; out.pTabTv = tab === 'tv'; out.pTabList = tab === 'list'; out.pHasSel = tab !== 'list';
     out.pTabs = [['ov', 'ภาพรวม'], ['sim', ps.gen && !ps.air ? 'แผนจำลอง · ' + (this.PMODES().find((x) => x.k === ps.pmode) || {}).l : 'แผนจำลอง · ' + nPl(ps) + ' แผน'], ['ev', 'หลักฐานที่ต้องเก็บ'], ['tv', 'การยื่น T-VER']].map(([k, l]) => { const on = tab === k; return { l, on: on ? 'true' : 'false', go: () => this.setState({ pTab: k }) }; });
-    out.pBack = () => this.setState({ pTab: 'list' });
+    out.pBack = () => this.setState({ pTab: 'list' }); out.goMix = () => this.setState({ screen: 'mix', projSel: ps.id });
     out.pSelV = ps.id; out.pSelOpts = P.map((p) => ({ v: p.id, l: p.id + ' · ' + p.name })); out.onPSel = (e) => { const id = e.target.value; const k0 = c.ms.find((m) => m.proj === id); this.setState({ projSel: id, projChild: k0 ? k0.id : null }); };
     const kids = c.ms.filter((m) => m.proj === ps.id);
     const pSr = this.sumResults(kids.filter((m) => c.canSee(m.org)), c.AG); const pAppr = pSr.red; let pExp = 0, hidden = 0;
@@ -5209,6 +5438,161 @@ class Component extends DCLogic {
       gapOk: pGap(selRed) !== null && pGap(selRed) <= 0, gapBad: pGap(selRed) > 0, gapBig: pGap(selRed) === null ? 'ยังไม่ตั้ง' : this.f(Math.abs(pGap(selRed))), gapU: 't/ปี · เป้าโครงการ ' + (ps.goalT ? this.f(ps.goalT) : '—') + ' t/ปี' + (pGap(selRed) > 0 ? ' · ต้องเพิ่มทางเลือกหรือมาตรการ' : ''),
       convL: gs.conv, hasConv: !!gs.conv, actL: 'ค่าจริงปี ' + g.actualYear + ' = ' + this.f(g.actual, d) + ' ' + unitL + ' ไม่ถูกแก้ไขโดยแผนจำลอง · แต่ละแผนเก็บแยกกัน'
     };
+    // ---------- v4: เทียบชุดมาตรการ (เริ่มจากเป้าหรืองบ · สลับมาตรการแล้วเห็นผลทันที) ----------
+    {
+      const mxRoot = isGen ? (s.sim[ps.id] || {}) : SM; const MX = mxRoot.mix || {}; const setMX = (o) => (isGen ? this.setState({ sim: { ...s.sim, [ps.id]: { ...mxRoot, mix: { ...MX, ...o } } } }) : setSM({ mix: { ...MX, ...o } }));
+      const start = MX.start === 'budget' ? 'budget' : 'goal';
+      const budgetOf = (p) => { const r = (p.pOnly || []).find(([k]) => k.indexOf('งบประมาณ') === 0); return r ? Number(String(r[1]).replace(/[^0-9.]/g, '')) || 0 : 0; };
+      const pjBudget = budgetOf(ps);
+      const budget = MX.budget !== undefined && MX.budget !== '' ? Math.max(0, num(MX.budget)) : (pjBudget || 100000);
+      const tsrc = ['proj', 'org', 'own'].includes(MX.tsrc) ? MX.tsrc : (ps.goalT > 0 ? 'proj' : 'own');
+      const g0 = goalSim(0);
+      const orgReq = g.type === 'abs' ? (g0.bau !== null && g0.tv !== null ? g0.bau - g0.tv : null) : (g.type === 'int' && g.div && g.div[yr] ? g0.bau - g0.tv * g.div[yr] : null);
+      const ownDef = (() => { if (!isGen) return 2; const G0 = ps.gen; const bT = Object.keys(G0.bases).reduce((a, k) => { const E = this.efOf(G0.bases[k].efKey); return a + (E.ef ? G0.bases[k].qty * E.ef.val / 1000 : 0); }, 0); const gl = G0.goal || {}; return gl.kind === 't' ? (gl.v || 2) : (bT > 0 ? Math.round(bT * (gl.v || 20) / 100 * 100) / 100 : 2); })();
+      const own = MX.own !== undefined && MX.own !== '' ? Math.max(0, num(MX.own)) : ownDef;
+      const req = start !== 'goal' ? null : (tsrc === 'proj' ? ps.goalT : tsrc === 'org' ? orgReq : own);
+      // candidates: simulated options of this project + planned measures of the same sub-org
+      const LET = 'ABCDEFGHIJKL';
+      const roomL = isGen ? ((this.PTYPES().find((x) => x.k === ps.ptype) || {}).l || 'ประเภทอื่น') : SM.room;
+      const evalOpts = (ids) => { if (isGen) { const e = this.genEval(ps.gen, ids.map((id) => ({ id }))); return { t: e.red || 0, capex: e.capex, opex: 0, save: e.save, life: 1, ann: e.ann }; } return evalSet(ids); };
+      const pendOpts = [];
+      let optC;
+      if (isGen) { const G1 = ps.gen; const u1 = (Object.values(G1.bases)[0] || {}).unitL || 'หน่วย'; optC = G1.opts.filter((o) => !o.next).map((o) => { const e = this.genEval(G1, [{ id: o.id }]); if (e.red === null) { pendOpts.push(o.l + ' (รอค่า EF: ' + e.pend.join(', ') + ')'); return null; } return { id: o.id, kind: 'ทางเลือกจำลอง · ' + roomL, name: o.l + (o.perUnit ? ' (ต่อ 1 ' + u1 + ')' : ''), isOpt: true, red: e.red, capex: e.capex, save: e.save, ann: e.ann }; }).filter((x) => x && x.red > 0); }
+      else optC = DEF.map((D) => { const e = ind.find((x) => x.D.k === D.k).e; return { id: D.k, kind: 'ทางเลือกจำลอง · ' + roomL, name: D.t, isOpt: true, red: e.t, capex: e.capex, save: e.save - e.opex, ann: e.capex / (e.life || 1) + e.opex - e.save }; }).filter((x) => x.red > 0);
+      const mC = cand.filter((x) => x.ok && x.m.org === ps.org).map((x) => { const F = x.m.fin; const hasF = !!F && [F.capex, F.life, F.opex, F.save].every((v) => v !== null && v !== undefined) && F.life > 0;
+        return { id: x.id, kind: 'มาตรการที่วางแผนไว้ · ' + x.id, name: x.name, isOpt: false, red: x.red, capex: hasF ? F.capex : 0, save: hasF ? F.save - F.opex : 0, ann: hasF ? F.capex / F.life + F.opex - F.save : 0, noFin: !hasF }; });
+      const single = isGen && ps.pmode === 'excl';
+      const C = [...optC, ...mC].map((x, i) => ({ ...x, k: LET[i] }));
+      const byId = {}; C.forEach((x) => { byId[x.id] = x; });
+      const evalIds = (ids) => {
+        const okIds = ids.filter((id) => byId[id]);
+        const oks = okIds.filter((id) => byId[id].isOpt); const ms2 = okIds.filter((id) => !byId[id].isOpt).map((id) => byId[id]);
+        const e = oks.length ? evalOpts(oks) : { t: 0, capex: 0, opex: 0, save: 0, life: 1 };
+        const red = e.t + ms2.reduce((a, x) => a + x.red, 0);
+        const capex = e.capex + ms2.reduce((a, x) => a + x.capex, 0);
+        const save = e.save - e.opex + ms2.reduce((a, x) => a + x.save, 0);
+        const ann = (oks.length ? (e.ann !== undefined ? e.ann : e.capex / (e.life || 1) + e.opex - e.save) : 0) + ms2.reduce((a, x) => a + x.ann, 0);
+        const sumInd = okIds.reduce((a, id) => a + byId[id].red, 0);
+        return { ids: okIds, red, capex, save, ann, cpt: red > 0 ? ann / red : null, pb: capex <= 0 ? 0 : (save > 0 ? capex / save : null), overlap: sumInd - red, noFin: ms2.some((x) => x.noFin) };
+      };
+      const cptInd = (x) => (x.red > 0 ? x.ann / x.red : Infinity);
+      const RULES = start === 'goal' ? [
+        ['ต้นทุนต่อตันต่ำสุดก่อน', 'เรียงจากต้นทุนสุทธิต่อตันที่ลดต่ำสุด แล้วเพิ่มทีละรายการจนถึงเป้า', (a, b) => cptInd(a) - cptInd(b)],
+        ['ลงทุนน้อยที่สุดก่อน', 'เรียงจากเงินลงทุนน้อยสุด แล้วเพิ่มทีละรายการจนถึงเป้า', (a, b) => a.capex - b.capex || cptInd(a) - cptInd(b)],
+        ['ลดได้มากที่สุดก่อน', 'เรียงจากรายการที่ลดได้มากสุด แล้วเพิ่มทีละรายการจนถึงเป้า (ใช้รายการน้อยที่สุด)', (a, b) => b.red - a.red]
+      ] : [
+        ['คุ้มที่สุดภายในงบ', 'เรียงจากต้นทุนสุทธิต่อตันต่ำสุด แล้วเพิ่มเท่าที่งบยังพอ', (a, b) => cptInd(a) - cptInd(b)],
+        ['ลดได้มากที่สุดภายในงบ', 'เรียงจากรายการที่ลดได้มากสุด แล้วเพิ่มเท่าที่งบยังพอ', (a, b) => b.red - a.red],
+        ['ใช้งบน้อยที่สุดก่อน', 'เรียงจากเงินลงทุนน้อยสุด แล้วเพิ่มเท่าที่งบยังพอ', (a, b) => a.capex - b.capex || cptInd(a) - cptInd(b)]
+      ];
+      const autoSet = (cmp) => { if (start === 'goal' && !(req > 0)) return []; const order = C.slice().sort(cmp); const pick = []; let cur = evalIds([]);
+        for (const x of order) {
+          if (start === 'goal' && req !== null && cur.red >= req - 1e-9) break;
+          const nx = evalIds([...pick, x.id]);
+          if (nx.red - cur.red <= 0.001) continue;
+          if (start === 'budget' && nx.capex > budget + 1e-6) continue;
+          pick.push(x.id); cur = nx; if (single) break;
+        }
+        return pick; };
+      const SETS = MX.sets || {};
+      const keys = ['1', '2', '3'];
+      const idsOf = keys.map((k, i) => (Array.isArray(SETS[k]) ? SETS[k] : autoSet(RULES[i][2])));
+      const ev = idsOf.map((ids) => evalIds(ids));
+      const setIds = (i, ids) => setMX({ sets: { ...SETS, [keys[i]]: ids } });
+      const meets = (x) => (start === 'goal' ? req > 0 && x.red >= req - 1e-9 : x.capex <= budget + 1e-6 && x.ids.length > 0);
+      let best = -1;
+      ev.forEach((x, i) => { if (!meets(x)) return; if (best < 0) { best = i; return; } const b = ev[best];
+        if (start === 'goal') { if (x.capex < b.capex - 1e-6 || (Math.abs(x.capex - b.capex) < 1e-6 && x.red > b.red)) best = i; }
+        else if (x.red > b.red + 1e-9 || (Math.abs(x.red - b.red) < 1e-9 && x.capex < b.capex)) best = i; });
+      if (best < 0) { let bi = 0; ev.forEach((x, i) => { if (x.red > ev[bi].red) bi = i; }); best = ev[bi].red > 0 ? bi : -1; }
+      const pbL = (v) => (v === null ? 'ไม่คืนทุน' : v === 0 ? 'ไม่ต้องลงทุน' : this.f(v, 1) + ' ปี');
+      const winIdx = (vals, better) => { let bi = -1; vals.forEach((v, i) => { if (v === null || v === undefined || !isFinite(v)) return; if (bi < 0 || better(v, vals[bi])) bi = i; }); return bi; };
+      const wRed = winIdx(ev.map((x) => (x.ids.length ? x.red : null)), (a, b) => a > b);
+      const wCap = winIdx(ev.map((x) => (x.ids.length ? x.capex : null)), (a, b) => a < b);
+      const wSave = winIdx(ev.map((x) => (x.ids.length ? x.save : null)), (a, b) => a > b);
+      const wPb = winIdx(ev.map((x) => (x.ids.length ? x.pb : null)), (a, b) => a < b);
+      const wCpt = winIdx(ev.map((x) => (x.ids.length ? x.cpt : null)), (a, b) => a < b);
+      const orgAfter = (red) => { const gg = goalSim(red); return gg.simV === null ? 'รอข้อมูล' : this.f(gg.simV, g.type === 'int' ? 4 : 2) + ' (เป้า ' + this.f(gg.tv, g.type === 'int' ? 4 : 2) + ')'; };
+      const sets = ev.map((x, i) => {
+        const custom = Array.isArray(SETS[keys[i]]);
+        let barW = 0, barC = '#0B9485', barL = '';
+        if (start === 'goal') { if (req) { const p = x.red / req * 100; barW = Math.min(100, p); barC = p >= 99.999 ? '#0B9485' : '#E0913F'; barL = p >= 99.999 ? 'ถึงเป้า ' + this.f(p, 0) + '% · เกินเป้า ' + this.f(x.red - req) + ' t/ปี' : 'ได้ ' + this.f(p, 0) + '% ของเป้า · ยังขาด ' + this.f(req - x.red) + ' t/ปี'; } else barL = 'ยังไม่มีค่าเป้า'; }
+        else { const p = budget > 0 ? x.capex / budget * 100 : (x.capex > 0 ? 999 : 0); barW = Math.min(100, p); barC = x.capex <= budget + 1e-6 ? '#2E7BB8' : '#D9453B'; barL = x.capex <= budget + 1e-6 ? 'ใช้งบ ' + this.f(p, 0) + '% · เหลือ ' + this.f(budget - x.capex, 0) + ' บาท' : 'เกินงบ ' + this.f(x.capex - budget, 0) + ' บาท'; }
+        const kv = [
+          ['ปริมาณที่ลดได้ต่อปี', this.f(x.red) + ' tCO₂e', i === wRed],
+          ['เงินลงทุน', this.f(x.capex, 0) + ' บาท', i === wCap],
+          ['ประหยัดสุทธิต่อปี', this.f(x.save, 0) + ' บาท', i === wSave],
+          ['ระยะคืนทุนอย่างง่าย', x.ids.length ? pbL(x.pb) : '—', i === wPb],
+          ['ต้นทุนสุทธิต่อตัน', x.cpt === null ? '—' : this.f(x.cpt, 0) + ' บาท/t', i === wCpt],
+          [g.code + ' ปี ' + yr + ' ถ้าทำชุดนี้', orgAfter(x.red), false]
+        ].map(([k, v, w]) => ({ k, v, cls: w && ev.filter((y) => y.ids.length).length > 1 ? 'win' : '' }));
+        return { t: 'ชุด ' + keys[i] + ' · ' + RULES[i][0], rule: custom ? 'ปรับเองจากกติกา “' + RULES[i][0] + '”' : 'กติกา: ' + RULES[i][1], custom, isBest: i === best, cls: i === best ? 'best' : '',
+          chips: x.ids.map((id) => ({ k: byId[id].k, t: byId[id].name, lc: byId[id].isOpt ? '' : 'm' })), empty: x.ids.length === 0,
+          red: this.f(x.red), barW: barW.toFixed(1), barC, barL, kv,
+          hasOverlap: x.overlap > 0.005, overlapL: 'บวกทีละรายการได้ ' + this.f(x.red + x.overlap) + ' t แต่ทำพร้อมกันได้ ' + this.f(x.red) + ' t เพราะบางรายการลดไฟส่วนเดียวกัน',
+          reset: () => { const ns = { ...SETS }; delete ns[keys[i]]; setMX({ sets: ns }); },
+          canSave: !isGen, save: () => { const nk = 'ABCDEFG'.split('').find((z) => !PL[z]); if (!nk) { this.setState({ flash: 'โครงการนี้มีแผนครบ 6 แผนแล้ว · ลบแผนเดิมก่อน' }); return; } this.setState({ sim: { ...s.sim, [ps.id]: { ...SM, plans: { ...PL, [nk]: { name: 'จากเทียบชุด ' + keys[i] + ' · ' + x.ids.map((id) => byId[id].k).join(' '), opts: x.ids.filter((id) => byId[id].isOpt), on: x.ids.filter((id) => !byId[id].isOpt) } }, cur: nk, cmpP: [...SM.cmpP, nk] } }, flash: 'บันทึกชุด ' + keys[i] + ' เป็นแผน ' + nk + ' ในโครงการ ' + ps.id + ' แล้ว (ต้นแบบ) · ดูได้ที่แผนจำลอง ขั้นที่ 4' }); }
+        };
+      });
+      const fmtReq = req === null || req === undefined ? '—' : this.f(req);
+      let verdict = '', vBg = '#F1FAF7', vFg = '#0B5F55';
+      if (start === 'goal') {
+        if (req === null || req === undefined) { verdict = 'ยังคำนวณเป้าไม่ได้ · ' + (g0.conv || 'เลือกเป้าแบบอื่น'); vBg = '#FFF8EE'; vFg = '#8A4B08'; }
+        else if (!(req > 0)) { verdict = 'เป้าเป็น 0 · ใส่จำนวนตันที่ต้องลดต่อปีมากกว่า 0 ระบบจึงจัดชุดตั้งต้นให้ได้'; vBg = '#FFF8EE'; vFg = '#8A4B08'; }
+        else if (best >= 0 && meets(ev[best])) verdict = 'ชุด ' + keys[best] + ' ถึงเป้า ' + fmtReq + ' t/ปี ด้วยเงินลงทุนน้อยที่สุด (' + this.f(ev[best].capex, 0) + ' บาท) · มาตรการ ' + ev[best].ids.map((id) => byId[id].k).join(' ');
+        else { const all = evalIds(C.map((x) => x.id)); verdict = 'ยังไม่มีชุดไหนถึงเป้า ' + fmtReq + ' t/ปี · ทำทุกรายการในโครงการนี้ได้สูงสุด ' + this.f(all.red) + ' t/ปี' + (all.red < req ? ' จึงต้องเพิ่มมาตรการจากส่วนอื่นอีก ' + this.f(req - all.red) + ' t/ปี' : ' · ลองเลือกเพิ่มในชุดใดชุดหนึ่ง'); vBg = '#FFF8EE'; vFg = '#8A4B08'; }
+      } else {
+        if (best >= 0 && meets(ev[best])) verdict = 'ในงบ ' + this.f(budget, 0) + ' บาท ชุด ' + keys[best] + ' ลดได้มากที่สุด ' + this.f(ev[best].red) + ' t/ปี · ใช้งบ ' + this.f(ev[best].capex, 0) + ' บาท · มาตรการ ' + ev[best].ids.map((id) => byId[id].k).join(' ');
+        else { verdict = 'ยังไม่มีชุดที่อยู่ในงบ ' + this.f(budget, 0) + ' บาท · ลองเพิ่มงบหรือเลือกมาตรการที่ไม่ต้องลงทุน'; vBg = '#FFF8EE'; vFg = '#8A4B08'; }
+      }
+      const sig = ev.map((x) => x.ids.slice().sort().join(','));
+      if (sig[0] && sig[0] === sig[1] && sig[1] === sig[2]) verdict += ' · ทั้ง 3 กติกาได้ชุดเดียวกันที่ค่านี้ ลอง' + (start === 'budget' ? 'ปรับงบ' : 'ปรับเป้า') + ' หรือสลับเลือกเองเพื่อเทียบ';
+      const noFin = C.filter((x) => x.noFin);
+      const BQ = [[50000, '50,000'], [100000, '100,000'], [200000, '200,000']];
+      out.mx = {
+        ok: true, deny: false, pj: ps.id, pjs: P.filter((p) => c.canSee(p.org)).map((p) => ({ v: p.id, l: p.id + ' · ' + p.name })), onPj: (e) => this.setState({ projSel: e.target.value }),
+        isGoal: start === 'goal', isBudget: start === 'budget', isOwn: start === 'goal' && tsrc === 'own',
+        starts: [['goal', 'เป้าหมายการลด', 'กำหนดว่าต้องลดกี่ตันต่อปี แล้วหาชุดที่ถึงเป้าโดยใช้เงินน้อยที่สุด'], ['budget', 'งบประมาณ', 'กำหนดเงินที่ลงทุนได้ แล้วหาชุดที่ลดได้มากที่สุดภายในงบ']].map(([k, t, d]) => ({ t, d, on: start === k ? 'true' : 'false', pick: () => setMX({ start: k, sets: {} }) })),
+        tsrc: [['proj', 'เป้าโครงการ ' + ps.id + ' · ' + this.f(ps.goalT) + ' t/ปี'], ['org', 'ส่วนที่ขาดจากเป้า ' + g.code + ' ปี ' + yr + (orgReq === null ? ' · รอข้อมูล' : ' · ' + this.f(orgReq) + ' t/ปี')], ['own', 'กำหนดเอง']].map(([k, l]) => ({ l, on: tsrc === k ? 'true' : 'false', pick: () => setMX({ tsrc: k, sets: {} }) })),
+        own: String(own), onOwn: (e) => setMX({ own: e.target.value, sets: {} }),
+        budget: String(budget), onBudget: (e) => setMX({ budget: e.target.value, sets: {} }),
+        bq: [...BQ.map(([v, l]) => ({ l: l + ' บาท', on: budget === v ? 'true' : 'false', pick: () => setMX({ budget: v, sets: {} }) })), ...(pjBudget ? [{ l: 'งบโครงการ ' + this.f(pjBudget, 0) + ' บาท', on: budget === pjBudget ? 'true' : 'false', pick: () => setMX({ budget: pjBudget, sets: {} }) }] : [])],
+        reqL: start === 'goal' ? (tsrc === 'proj' ? 'ค่าตั้งต้นมาจากเป้าของโครงการ ' + ps.id + ' (ข้อมูลโครงการ)' : tsrc === 'org' ? (orgReq === null ? 'คำนวณจาก ' + g.code + ' ปี ' + yr + ' ไม่ได้' + (g.type === 'int' ? ' เพราะปีนั้นยังไม่มีจำนวนพนักงาน จึงแปลงเป้าต่อคนเป็นตันไม่ได้' : '') + ' · เปลี่ยนเป้าหรือปีได้ที่แผนจำลอง ขั้นที่ 4 หรือเลือก “กำหนดเอง”' : 'ค่าตั้งต้นมาจาก ' + g.code + ': ถ้าไม่ทำอะไรปี ' + yr + ' = ' + this.f(g0.bau) + ' tCO₂e ลบเป้าปี ' + yr + ' = ' + (g.type === 'int' ? this.f(g0.tv, 4) + ' tCO₂e/คน × ' + g.div[yr] + ' คน = ' + this.f(g0.tv * g.div[yr]) : this.f(g0.tv)) + ' tCO₂e · เปลี่ยนเป้าหรือปีได้ที่แผนจำลอง ขั้นที่ 4') : 'ค่าที่คุณกำหนดเอง') : 'ค่าตั้งต้นมาจาก' + (MX.budget !== undefined && MX.budget !== '' ? 'งบที่คุณกำหนด' : (pjBudget ? 'งบประมาณของโครงการ ' + ps.id + ' (ข้อมูลโครงการ)' : 'ค่าตัวอย่าง')) + ' · นับเฉพาะเงินลงทุนครั้งแรก',
+        reqV: start === 'goal' ? fmtReq : this.f(budget, 0), reqU: start === 'goal' ? 'tCO₂e/ปี ที่ต้องลด' : 'บาท งบลงทุน',
+        cols: keys.map((k, i) => ({ l: 'ชุด ' + k, cls: i === best ? 'on' : '' })),
+        rows: C.map((x) => ({ k: x.k, lc: x.isOpt ? '' : 'm', name: x.name, kind: x.kind, red: this.f(x.red), capex: x.noFin ? 'ไม่มีข้อมูล' : this.f(x.capex, 0), save: x.noFin ? '—' : this.f(x.save, 0), pb: x.noFin ? '—' : pbL(x.capex <= 0 ? 0 : (x.save > 0 ? x.capex / x.save : null)),
+          cks: keys.map((k, i) => { const on = idsOf[i].includes(x.id); return { on, cls: i === best ? 'on' : '', aria: (on ? 'เอา ' : 'ใส่ ') + x.k + ' ' + (on ? 'ออกจาก' : 'ใน') + 'ชุด ' + k, tog: () => setIds(i, on ? idsOf[i].filter((y) => y !== x.id) : (single ? [x.id] : [...idsOf[i], x.id])) }; }) })),
+        hasNoFin: noFin.length > 0 || pendOpts.length > 0, noFinL: (pendOpts.length ? 'ทางเลือกที่ยังไม่นำมาจัดชุด: ' + pendOpts.join(' · ') + '. ' : '') + noFin.map((x) => x.k + ' (' + x.id + ')').join(', ') + ' ยังไม่มีข้อมูลการเงิน · นับปริมาณที่ลดได้ได้ แต่เงินลงทุนและเงินประหยัดคิดเป็น 0',
+        sets, verdict, vBg, vFg,
+        foot: 'ตัวเลขทางเลือกจำลองมาจากแผนจำลองของโครงการ ' + ps.id + ' (' + roomL + ') · แก้ค่าตั้งต้นได้ที่แผนจำลอง ขั้นที่ 2 · มาตรการที่ดำเนินการแล้วรวมอยู่ในค่าจริงแล้ว จึงไม่นำมาเลือก · ต้นทุนสุทธิต่อตัน = (เงินลงทุน ÷ อายุ + ค่าใช้จ่ายต่อปี − เงินประหยัดต่อปี) ÷ ปริมาณที่ลดได้ต่อปี'
+      };
+      if (!c.canSee(ps.org)) {
+        const vis = P.filter((p) => c.canSee(p.org));
+        out.mx = { ok: false, deny: true, pj: ps.id, pjs: [{ v: ps.id, l: ps.id + ' · ไม่มีสิทธิ์ดู' }, ...vis.map((p) => ({ v: p.id, l: p.id + ' · ' + p.name }))], onPj: (e) => this.setState({ projSel: e.target.value }),
+          denyL: 'คุณไม่มีสิทธิ์ดูข้อมูลของ ' + ps.id + ' (' + ps.org + ') · เลือกโครงการขององค์กรที่คุณดูแลได้', hasVis: vis.length > 0, visL: vis.length ? 'เปิด ' + vis[0].id + ' · ' + vis[0].name : '', goVis: () => vis.length && this.setState({ projSel: vis[0].id }),
+          verdict: '', sets: [], rows: [], cols: [], starts: [], tsrc: [], bq: [] };
+      }
+    }
+    {
+    // ภาพอธิบาย มาตรการ vs โครงการ · ใช้ข้อมูลจริงของโครงการแรกที่ผู้ใช้มีสิทธิ์ดู
+    const pVis = s.projects.filter((p) => c.canSee(p.org)); const pj = pVis.find((p) => p.id === s.projSel) || pVis[0];
+    const apOf = (m) => c.AG[m.id].appr || 0; const gcode = 'GS-001';
+    const lab = (m) => { const a = c.AG[m.id]; const ap = a.appr || 0, pe = a.pend || 0; return ap > 0 ? 'อนุมัติแล้ว ' + this.f(ap) + ' t' + (pe > 0 ? ' · รอตรวจ ' + this.f(pe) + ' t' : '') : (pe > 0 ? 'รอตรวจ ' + this.f(pe) + ' t · ยังไม่นับจนกว่าจะอนุมัติ' : (m.work === 'วางแผน' ? 'วางแผน · ยังไม่มีผล' : 'ยังไม่มีผลที่คำนวณได้')); };
+    const vis = c.ms.filter((m) => c.canSee(m.org));
+    const ins = pj ? vis.filter((m) => m.proj === pj.id) : [];
+    const solo = vis.filter((m) => !m.proj).sort((a, b) => (apOf(b) + (c.AG[b.id].pend || 0)) - (apOf(a) + (c.AG[a.id].pend || 0)))[0];
+    const inG = vis.filter((m) => m.goals.includes(gcode));
+    const gin = inG.filter((m) => m.proj).reduce((a, m) => a + apOf(m), 0), gout = inG.filter((m) => !m.proj).reduce((a, m) => a + apOf(m), 0);
+    const budget = pj ? ((pj.pOnly || []).find(([k]) => k.indexOf('งบประมาณ') === 0) || [])[1] : '';
+    out.mpx = {
+      show: !s.mpHide && !!pj, hidden: !!s.mpHide && !!pj, hide: () => this.setState({ mpHide: true }), open: () => this.setState({ mpHide: false }),
+      pid: pj ? pj.id : '', pname: pj ? pj.name : '',
+      chips: pj ? [['งบ', budget || '—'], ['ช่วงเวลา', pj.period], ['เป้าโครงการ', this.f(pj.goalT) + ' t'], ['งานคืบหน้า', pj.progress + '%']].map(([k, v]) => ({ k, v })) : [],
+      ins: ins.map((m) => ({ id: m.id, name: m.name.length > 34 ? m.name.slice(0, 33) + '…' : m.name, v: lab(m) })),
+      hasSolo: !!solo, solo: solo ? { id: solo.id, name: solo.name, v: lab(solo) } : { id: '', name: '', v: '' },
+      gcode, gsum: this.f(gin + gout), gin: this.f(gin), gout: this.f(gout)
+    };
+    }
     // plan comparison
     sm.planChk = pk.map((k) => { const on = SM.cmpP.includes(k); return { l: 'แผน ' + k + ' · ' + PL[k].name, on, tog: () => setSM({ cmpP: on ? SM.cmpP.filter((x) => x !== k) : [...SM.cmpP, k] }) }; });
     const cmpK = pk.filter((k) => SM.cmpP.includes(k));
