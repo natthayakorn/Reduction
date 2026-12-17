@@ -1396,7 +1396,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <sc-if value="{{ dm.r9 }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #F7F7F7; color: #374151">คุณเป็นผู้สร้างมาตรการนี้ จึงตรวจเดือนที่ต้องตรวจของมาตรการนี้เองไม่ได้ ผู้ดูแลคนอื่นต้องเป็นผู้ตรวจ</div></sc-if>
                 <sc-if value="{{ dm.noRows }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">หลังเริ่มใช้งาน ผู้ใช้บันทึกข้อมูลการปล่อยตามปกติทุกเดือน ไม่ต้องกรอกอะไรเพิ่มในมาตรการ</p></sc-if>
                 <div class="lgtw"><table class="lgtb">
-                  <thead><tr><th>เดือน</th><th>กิจกรรม</th><th style="text-align: right">ควรใช้ถ้าไม่ทำ <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.baseAdj }}" data-tip="{{ gl.baseAdj }}">i</button></th><th style="text-align: right">ใช้จริง <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.act }}" data-tip="{{ gl.act }}">i</button></th><th style="text-align: right">ลดได้ (kgCO₂e) <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.er }}" data-tip="{{ gl.er }}">i</button></th><th>สถานะ</th></tr></thead>
+                  <thead><tr><th>เดือน</th><th>กิจกรรม</th><th style="text-align: right">ค่าเทียบ <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.baseAdj }}" data-tip="{{ gl.baseAdj }}">i</button></th><th style="text-align: right">ใช้จริง <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.act }}" data-tip="{{ gl.act }}">i</button></th><th style="text-align: right">ลดได้ (kgCO₂e) <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.er }}" data-tip="{{ gl.er }}">i</button></th><th>สถานะ</th></tr></thead>
                   <tbody><sc-for list="{{ dm.mrows }}" as="r" hint-placeholder-count="5"><tr>
                     <td style="white-space: nowrap"><button class="lglink" onClick="{{ r.open }}" style="padding: 0; font-weight: 600">{{ r.ymL }}</button><div style="font-size: 12px; color: #5B6577">ดูการคำนวณ</div></td>
                     <td><sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="1"><div style="white-space: nowrap; font-size: 13px">{{ p.at }} <span style="color: #5B6577">· {{ p.dir }}</span></div></sc-for><sc-if value="{{ r.noParts }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px">{{ r.atL }}</span></sc-if></td>
@@ -2720,7 +2720,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
     <div class="lgov" style="z-index: 120"><div class="lgback" onClick="{{ nra.close }}"></div><div class="lgdlg" role="dialog" aria-modal="true" aria-label="{{ nra.title }}" style="width: min(560px, calc(100vw - 32px))">
       <div class="lgdh"><strong>{{ nra.title }}</strong><button class="lgx" onClick="{{ nra.close }}" aria-label="ปิด">✕</button></div>
       <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
-        <span class="mut" style="font-size: 13px">ใช้เมื่อมีเหตุการณ์พิเศษ เช่น เพิ่มเครื่องจักรใหม่บนมิเตอร์เดียวกัน · ระบบบวกค่านี้เข้ากับค่า “ควรใช้ถ้าไม่ทำ” ของเดือนนี้ก่อนคำนวณผล</span>
+        <span class="mut" style="font-size: 13px">ใช้เมื่อมีเหตุการณ์พิเศษ เช่น เพิ่มเครื่องจักรใหม่บนมิเตอร์เดียวกัน · ระบบบวกค่านี้เข้ากับค่าเทียบของเดือนนี้ก่อนคำนวณผล</span>
         <label class="lgff"><span>กิจกรรม</span><span class="lgsw"><select class="lgin" value="{{ nra.at }}" onChange="{{ nra.onAt }}"><sc-for list="{{ nra.ats }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></span></label>
         <label class="lgff"><span>ปริมาณที่ปรับ ({{ nra.unit }}) <span style="color: #D9453B">*</span></span><input class="lgin" type="number" value="{{ nra.qty }}" onInput="{{ nra.onQty }}" placeholder="+ เพิ่มค่าฐาน / − ลดค่าฐาน"></label>
         <label class="lgff"><span>เหตุผล <span style="color: #D9453B">*</span></span><textarea class="lgin" rows="3" value="{{ nra.note }}" onInput="{{ nra.onNote }}" style="height: auto; padding: 10px" placeholder="เช่น ติดตั้งเครื่องปรับอากาศเพิ่ม 2 เครื่อง ตั้งแต่ 5 ส.ค."></textarea></label>
@@ -3906,7 +3906,7 @@ class Component extends DCLogic {
       base: 'ปริมาณที่คาดว่าจะใช้ถ้าไม่ได้ทำมาตรการ อ้างอิงจาก 12 เดือนก่อนเริ่ม · เทียบเดือนต่อเดือน เช่น ม.ค. ปีนี้เทียบกับ ม.ค. ของช่วงก่อนทำ · ผู้ดูแลอนุมัติครั้งเดียว',
       baseAdj: 'ปริมาณที่เดือนนั้นควรใช้ ถ้าไม่ได้ทำมาตรการ คือค่าฐานที่ปรับตามตัวแปร เช่น 1,725 × 220 ÷ 260 (ค่าฐาน × ชั่วโมงทำงานเดือนนี้ ÷ ชั่วโมงทำงานเดือนฐาน) หรือสมการถดถอย และบวกค่าปรับพิเศษที่อนุมัติแล้วถ้ามี',
       act: 'ใช้จริงในเดือนนั้น จากข้อมูลการปล่อยรายเดือนที่อนุมัติแล้ว',
-      er: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · ลดได้ = (ควรใช้ถ้าไม่ทำ − ใช้จริง) × ตัวคูณการปล่อย · ติดลบแปลว่าเดือนนั้นใช้มากกว่าค่าฐาน',
+      er: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · ลดได้ = (ค่าเทียบ − ใช้จริง) × ตัวคูณการปล่อย · ติดลบแปลว่าเดือนนั้นใช้มากกว่าค่าฐาน',
       ef: 'ตัวคูณการปล่อย คือค่าที่แปลงปริมาณ เช่น kWh หรือลิตร เป็น kgCO₂e ระบบใช้ฉบับเดียวกับที่ข้อมูลเดือนนั้นใช้ และไม่คำนวณเดือนที่ปิดงวดแล้วใหม่เมื่อมีฉบับใหม่',
       red: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · นับในเป้าหมายทุกเดือนที่สถานะ “คำนวณแล้ว” · ไม่รวมเดือนที่ขายเป็นคาร์บอนเครดิตแล้ว',
       redCard: 'เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงที่อนุมัติแล้ว · รวมทุกเดือนที่คำนวณได้ในช่วงที่เลือก ไม่รวมเดือนที่รอข้อมูลและเดือนที่ขายเป็นคาร์บอนเครดิตแล้ว',
@@ -3928,9 +3928,9 @@ class Component extends DCLogic {
   }
   TYPES() {
     return {
-      A: { k: 'A', l: 'ลดปริมาณการใช้', s: 'กิจกรรมเดิม ใช้น้อยลง', ex: 'หลอด LED, แอร์ประหยัดไฟ, ขับขี่ประหยัด, ประหยัดน้ำ', f: 'ลดได้ = (ควรใช้ถ้าไม่ทำ − ใช้จริง) × ตัวคูณการปล่อย', links: 'ผูกกิจกรรม 1 รายการ' },
+      A: { k: 'A', l: 'ลดปริมาณการใช้', s: 'กิจกรรมเดิม ใช้น้อยลง', ex: 'หลอด LED, แอร์ประหยัดไฟ, ขับขี่ประหยัด, ประหยัดน้ำ', f: 'ลดได้ = (ค่าเทียบ − ใช้จริง) × ตัวคูณการปล่อย', links: 'ผูกกิจกรรม 1 รายการ' },
       B: { k: 'B', l: 'เปลี่ยนแหล่งพลังงาน', s: 'ย้ายปริมาณไปกิจกรรมที่ปล่อยน้อยกว่า', ex: 'รถน้ำมัน → รถไฟฟ้า, เตาดีเซล → ไฟฟ้า', f: 'ลดได้ = ส่วนที่ลดของกิจกรรมเดิม − การปล่อยของกิจกรรมใหม่', links: 'ผูก 2 กิจกรรม: เดิม (ลด) + ใหม่ (เพิ่ม)' },
-      C: { k: 'C', l: 'เลิกกิจกรรม', s: 'หยุดกิจกรรมนั้นทั้งหมด', ex: 'ขายรถ, เลิกใช้เครื่องจักร', f: 'ลดได้ = ควรใช้ถ้าไม่ทำ × ตัวคูณการปล่อย (ใช้จริง = 0)', links: 'ผูกกิจกรรม 1 รายการ' },
+      C: { k: 'C', l: 'เลิกกิจกรรม', s: 'หยุดกิจกรรมนั้นทั้งหมด', ex: 'ขายรถ, เลิกใช้เครื่องจักร', f: 'ลดได้ = ค่าเทียบ × ตัวคูณการปล่อย (ใช้จริง = 0)', links: 'ผูกกิจกรรม 1 รายการ' },
       solar: { k: 'solar', l: 'ผลิตไฟฟ้าโซลาร์ใช้เอง', s: 'ไม่ต้องใช้ค่าฐาน', ex: 'Solar rooftop', f: 'ลดได้ = kWh ที่ผลิตใช้เอง × ตัวคูณไฟฟ้าจากระบบสายส่ง', links: 'ผูกกิจกรรมโซลาร์เซลล์ 1 รายการ' },
       R: { k: 'R', l: 'ลดการรั่วของสารทำความเย็น', s: 'เติมสารทำความเย็นน้อยลง', ex: 'ซ่อมรอยรั่ว, บำรุงรักษาแอร์', f: 'ลดได้ = (กก. ที่เติมในเดือนเดียวกันช่วงฐาน − กก. ที่เติมจริง) × ค่า GWP ของสารที่เลือก', links: 'ผูกกิจกรรมสารทำความเย็น 1 รายการ' },
       E: { k: 'E', l: 'ประมาณทางวิศวกรรม (ไม่มีมิเตอร์)', s: 'กรอกค่าประมาณรายเดือนพร้อมหลักฐาน · คุณภาพข้อมูลต่ำกว่าวิธีวัดจริง', ex: 'ตั้งเวลาปิดปั๊มน้ำ, หุ้มฉนวนท่อ', f: 'ลดได้ = ปริมาณที่ประมาณว่าลดได้ต่อเดือน × ตัวคูณการปล่อย', links: 'ผูกกิจกรรม 1 รายการ · ใช้ยื่น T-VER ไม่ได้' },
@@ -4698,7 +4698,7 @@ class Component extends DCLogic {
             if (p.vr && p.fac !== null && p.fac !== undefined) steps.push({ k: 'ปรับตาม' + p.vr.name + ' (อัตราส่วน)', v: this.f(p.base, 2) + ' × ' + this.f(p.x, 0) + ' ÷ ' + this.f(p.xb, 0) + ' = ' + this.f(p.base * p.fac, 2) + ' ' + U });
           }
           if (p.nr) steps.push({ k: 'ค่าปรับพิเศษ', v: (p.nr > 0 ? '+' : '') + this.f(p.nr, 2) + ' ' + U });
-          steps.push({ k: p.vrs && p.vrs.length && !p.nr ? 'ควรใช้ถ้าไม่ทำ (ปรับตาม' + p.vrs.map((v) => v.name).join(' และ ') + ')' : 'ควรใช้ถ้าไม่ทำ', v: this.f(p.adj, 2) + ' ' + U });
+          steps.push({ k: p.vrs && p.vrs.length && !p.nr ? 'ค่าเทียบ (ปรับตาม' + p.vrs.map((v) => v.name).join(' และ ') + ')' : 'ค่าเทียบ', v: this.f(p.adj, 2) + ' ' + U });
           if (p.mAdj && p.mAdj.length) { steps.push({ k: 'มิเตอร์ (ไฟที่ซื้อเข้า) ' + this.mL(x.ym), v: this.f(p.meter, 2) + ' ' + U }); p.mAdj.forEach((l) => steps.push({ k: l.k, v: (l.q >= 0 ? '+' : '−') + this.f(Math.abs(l.q), 2) + ' ' + U })); }
           steps.push({ k: (p.mAdj && p.mAdj.length ? 'ใช้จริงหลังปรับ ' : 'ใช้จริง ') + this.mL(x.ym), v: this.f(p.act, 2) + ' ' + U + (p.emV > 1 ? ' (ข้อมูลฉบับแก้ไขครั้งที่ ' + p.emV + ')' : '') });
           steps.push({ k: 'ใช้ลดลง', v: this.f(p.adj, 2) + ' − ' + this.f(p.act, 2) + ' = ' + this.f(p.saved, 2) + ' ' + U });
