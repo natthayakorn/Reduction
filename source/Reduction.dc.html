@@ -506,7 +506,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <section class="legacy lgpage rx" aria-label="ภาพรวมการลดก๊าซเรือนกระจก">
           <div class="lgbody">
             <div class="ph">
-              <div class="pht"><h1><sc-if value="{{ tm.d1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d1.cls }}" style="background: {{ tm.d1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d1.n }}">{{ tm.d1.n }}</span></sc-if>ภาพรวมการลดก๊าซเรือนกระจก</h1><span class="sub">ปี 2026 (ม.ค.–ต.ค.) · อัปเดตล่าสุด {{ db.upd }} · ตัวเลขทั้งหมดคำนวณจากข้อมูลในเมนูการปล่อย GHGs</span></div>
+              <div class="pht"><h1><span data-tour-a="d1" hidden></span><sc-if value="{{ tm.d1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d1.cls }}" style="background: {{ tm.d1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d1.n }}">{{ tm.d1.n }}</span></sc-if>ภาพรวมการลดก๊าซเรือนกระจก</h1><span class="sub">ปี 2026 (ม.ค.–ต.ค.) · อัปเดตล่าสุด {{ db.upd }} · ตัวเลขทั้งหมดคำนวณจากข้อมูลในเมนูการปล่อย GHGs</span></div>
               <label class="lgf" data-tour="dash-org" style="flex: 0 1 260px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ db.org }}" onChange="{{ db.onOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><sc-for list="{{ db.orgs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
               <button class="lgbtn2" data-tour="dash-export" onClick="{{ db.exp }}">ส่งออก</button>
             </div>
@@ -530,7 +530,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </div>
 
             <div class="lgcard c8" style="gap: 14px; padding: 22px 24px" data-tour="dash-trend" aria-label="แนวโน้มการปล่อยรายเดือน">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.d2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d2.cls }}" style="background: {{ tm.d2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d2.n }}">{{ tm.d2.n }}</span></sc-if>การปล่อยรายเดือน 2026 เทียบปีฐาน 2025</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="d2" hidden></span><sc-if value="{{ tm.d2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d2.cls }}" style="background: {{ tm.d2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d2.n }}">{{ tm.d2.n }}</span></sc-if>การปล่อยรายเดือน 2026 เทียบปีฐาน 2025</span>
                   <sc-for list="{{ db.leg }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: {{ l.h }}; border-radius: 2px; background: {{ l.c }}"></span>{{ l.l }}</span></sc-for></div>
                 <div style="display: flex; gap: 8px; padding-top: 14px">
                   <div style="position: relative; width: 40px; height: 220px; flex: 0 0 auto"><span style="position: absolute; left: 0; top: -22px; font-size: 11px; color: #5B5B5B">tCO₂e</span><sc-for list="{{ db.yt }}" as="y" hint-placeholder-count="3"><span style="position: absolute; right: 0; top: {{ y.t }}px; transform: translateY(-50%); font-size: 11px; color: #5B5B5B">{{ y.l }}</span></sc-for></div>
@@ -547,7 +547,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span>{{ db.trend }}</span></div>
               </div>
               <div class="lgcard c4" data-tour="dash-goals" style="gap: 12px; padding: 22px 24px" aria-label="ความคืบหน้าตามเป้าหมาย">
-                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.d3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d3.cls }}" style="background: {{ tm.d3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d3.n }}">{{ tm.d3.n }}</span></sc-if>ความคืบหน้าตามเป้าหมาย</span><button class="lglink" onClick="{{ db.goGoals }}" style="padding: 0">ดูทั้งหมด ›</button></div>
+                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><span data-tour-a="d3" hidden></span><sc-if value="{{ tm.d3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d3.cls }}" style="background: {{ tm.d3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d3.n }}">{{ tm.d3.n }}</span></sc-if>ความคืบหน้าตามเป้าหมาย</span><button class="lglink" onClick="{{ db.goGoals }}" style="padding: 0">ดูทั้งหมด ›</button></div>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                   <sc-for list="{{ ovGRows }}" as="g" hint-placeholder-count="4"><button onClick="{{ g.go }}" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer">
                     <span style="display: flex; gap: 8px; align-items: center; width: 100%"><span style="flex: 1; min-width: 0; font-size: 14px; line-height: 1.4"><strong style="font-weight: 600">{{ g.code }}</strong> · {{ g.name }}</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ g.stBg }}; color: {{ g.stFg }}; white-space: nowrap">{{ g.stL }}</span></span>
@@ -557,7 +557,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div>
 
             <div class="lgcard c12" style="gap: 16px; padding: 22px 24px" data-tour="dash-pipe" aria-label="สถานะของมาตรการ">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 220px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.d4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d4.cls }}" style="background: {{ tm.d4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d4.n }}">{{ tm.d4.n }}</span></sc-if>สถานะของมาตรการ <button type="button" class="itip" aria-label="คำอธิบาย: {{ gl.status }}" data-tip="{{ gl.status }}">i</button></span><span style="font-size: 13px; color: #5B6577">ทั้งหมด {{ db.pipeN }} มาตรการ · กดสถานะเพื่อดูรายการ</span></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 220px; display: flex; gap: 8px; align-items: center"><span data-tour-a="d4" hidden></span><sc-if value="{{ tm.d4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d4.cls }}" style="background: {{ tm.d4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d4.n }}">{{ tm.d4.n }}</span></sc-if>สถานะของมาตรการ <button type="button" class="itip" aria-label="คำอธิบาย: {{ gl.status }}" data-tip="{{ gl.status }}">i</button></span><span style="font-size: 13px; color: #5B6577">ทั้งหมด {{ db.pipeN }} มาตรการ · กดสถานะเพื่อดูรายการ</span></div>
               <div class="stbar" role="img" aria-label="{{ db.pipeBarL }}"><sc-for list="{{ db.pipe }}" as="x" hint-placeholder-count="5"><span style="width: {{ x.w }}%; background: {{ x.c }}"></span></sc-for></div>
               <div class="sttiles">
                 <sc-for list="{{ db.pipe }}" as="x" hint-placeholder-count="5"><button class="sttile" onClick="{{ x.go }}" style="opacity: {{ x.op }}">
@@ -583,7 +583,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </div>
 
             <div class="lgcard c4" data-tour="dash-todo" style="gap: 12px; padding: 22px 24px" aria-label="สิ่งที่ต้องทำ">
-                <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.d6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d6.cls }}" style="background: {{ tm.d6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d6.n }}">{{ tm.d6.n }}</span></sc-if>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
+                <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><span data-tour-a="d6" hidden></span><sc-if value="{{ tm.d6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d6.cls }}" style="background: {{ tm.d6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d6.n }}">{{ tm.d6.n }}</span></sc-if>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
                 <sc-if value="{{ noTodo }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ไม่มีงานค้าง</p></sc-if>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                   <sc-for list="{{ todo }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.open }}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer"><span aria-hidden="true" style="flex: 0 0 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #F4B13E"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">{{ t.k }}</span><span style="font-size: 12px; color: #5B5B5B">{{ t.d }}</span></span><span aria-hidden="true" style="color: #9E9E9E">›</span></button></sc-for>
@@ -600,7 +600,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div>
               </div>
             <div class="lgcard c4" data-tour="dash-proj" style="gap: 12px; padding: 22px 24px" aria-label="โครงการ">
-                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></sc-if>โครงการ</span><button class="lglink" onClick="{{ db.goProj }}" style="padding: 0">ดูทั้งหมด ›</button></div>
+                <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><span data-tour-a="d5" hidden></span><sc-if value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></sc-if>โครงการ</span><button class="lglink" onClick="{{ db.goProj }}" style="padding: 0">ดูทั้งหมด ›</button></div>
                 <sc-if value="{{ db.noProj }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีโครงการ</p></sc-if>
                 <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                   <sc-for list="{{ db.projs }}" as="p" hint-placeholder-count="2"><button onClick="{{ p.go }}" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer">
@@ -620,8 +620,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
           <div class="lgbody">
             <sc-if value="{{ ovGoals }}" hint-placeholder-val="{{ true }}">
               <div class="ph">
-                <div class="pht"><h1><sc-if value="{{ tm.g1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g1.cls }}" style="background: {{ tm.g1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g1.n }}">{{ tm.g1.n }}</span></sc-if>เป้าหมาย</h1><span class="sub">เป้าหมายการลดขององค์กร {{ ovGN }} รายการ · กดการ์ดเพื่อดูเส้นทางสู่เป้าและมาตรการที่เกี่ยวข้อง</span></div>
-                <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ tm.g3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g3.cls }}" style="background: {{ tm.g3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g3.n }}">{{ tm.g3.n }}</span></sc-if><button class="lgbtn" onClick="{{ openGForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>เพิ่มเป้าหมาย</button></sc-if>
+                <div class="pht"><h1><span data-tour-a="g1" hidden></span><sc-if value="{{ tm.g1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g1.cls }}" style="background: {{ tm.g1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g1.n }}">{{ tm.g1.n }}</span></sc-if>เป้าหมาย</h1><span class="sub">เป้าหมายการลดขององค์กร {{ ovGN }} รายการ · กดการ์ดเพื่อดูเส้นทางสู่เป้าและมาตรการที่เกี่ยวข้อง</span></div>
+                <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><span data-tour-a="g3" hidden></span><sc-if value="{{ tm.g3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g3.cls }}" style="background: {{ tm.g3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g3.n }}">{{ tm.g3.n }}</span></sc-if><button class="lgbtn" onClick="{{ openGForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>เพิ่มเป้าหมาย</button></sc-if>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 16px">
                 <sc-for list="{{ ovGRows }}" as="g" hint-placeholder-count="4"><button class="ocard" onClick="{{ g.go }}">
@@ -632,7 +632,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <sc-if value="{{ g.hasSold }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #3F2F8F">{{ g.soldL }}</span></sc-if>
                 </button></sc-for>
               </div>
-              <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F7F8FA; border-radius: 10px; font-size: 13px; color: #5B6577; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span><sc-if value="{{ tm.g2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g2.cls }}" style="background: {{ tm.g2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g2.n }}">{{ tm.g2.n }}</span></sc-if> สถานะ “ตามแผน / ช้ากว่าแผน” เทียบค่าจริงกับเส้นตรงจากปีฐานถึงปีเป้าหมาย · ค่าฐานและค่าจริงมาจากข้อมูลกิจกรรมใน CarbonCal</span></div>
+              <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F7F8FA; border-radius: 10px; font-size: 13px; color: #5B6577; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span><span data-tour-a="g2" hidden></span><sc-if value="{{ tm.g2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g2.cls }}" style="background: {{ tm.g2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g2.n }}">{{ tm.g2.n }}</span></sc-if> สถานะ “ตามแผน / ช้ากว่าแผน” เทียบค่าจริงกับเส้นตรงจากปีฐานถึงปีเป้าหมาย · ค่าฐานและค่าจริงมาจากข้อมูลกิจกรรมใน CarbonCal</span></div>
             </sc-if>
 
             <sc-if value="{{ ovDash }}" hint-placeholder-val="{{ false }}">
@@ -640,7 +640,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <button class="back" onClick="{{ ovBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>เป้าหมายทั้งหมด</button>
                 <div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end">
                   <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
-                    <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><sc-if value="{{ tm.o1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o1.cls }}" style="background: {{ tm.o1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o1.n }}">{{ tm.o1.n }}</span></sc-if><span class="idc">{{ ovGoalV }}</span><span class="pill" style="background: {{ ov.stBg }}; color: {{ ov.stFg }}">{{ ov.stL }}</span><span style="font-size: 13px; color: #5B6577">{{ ov.scopes }}</span></span>
+                    <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span data-tour-a="o1" hidden></span><sc-if value="{{ tm.o1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o1.cls }}" style="background: {{ tm.o1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o1.n }}">{{ tm.o1.n }}</span></sc-if><span class="idc">{{ ovGoalV }}</span><span class="pill" style="background: {{ ov.stBg }}; color: {{ ov.stFg }}">{{ ov.stL }}</span><span style="font-size: 13px; color: #5B6577">{{ ov.scopes }}</span></span>
                     <h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4">{{ ov.name }}</h1>
                   </div>
                   <label class="lgf" style="flex: 0 1 300px"><span class="lgl">เปลี่ยนเป้าหมาย</span><select class="lgsel" value="{{ ovGoalV }}" onChange="{{ onOvGoal }}"><sc-for list="{{ ovGoalOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
@@ -667,7 +667,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
               <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
                 <div class="lgcard" style="flex: 2 1 min(620px, 100%); gap: 14px; padding: 22px 24px" aria-label="เส้นทางสู่เป้าหมาย">
-                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.o2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o2.cls }}" style="background: {{ tm.o2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o2.n }}">{{ tm.o2.n }}</span></sc-if>เส้นทางสู่เป้าหมาย</span><span style="font-size: 13px; color: #5B5B5B">เส้นทึบ = ค่าจริง · เส้นประ = ค่าคาดการณ์</span></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o2" hidden></span><sc-if value="{{ tm.o2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o2.cls }}" style="background: {{ tm.o2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o2.n }}">{{ tm.o2.n }}</span></sc-if>เส้นทางสู่เป้าหมาย</span><span style="font-size: 13px; color: #5B5B5B">เส้นทึบ = ค่าจริง · เส้นประ = ค่าคาดการณ์</span></div>
                   <sc-if value="{{ tj.notOk }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 0; text-align: center; color: #6B6B6B">{{ tj.msg }}</p></sc-if>
                   <sc-if value="{{ tj.ok }}" hint-placeholder-val="{{ true }}">
                     <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px"><sc-for list="{{ tj.leg }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; border-top: 3px {{ l.st }} {{ l.col }}"></span>{{ l.l }}</span></sc-for></div>
@@ -690,7 +690,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </sc-if>
                 </div>
                 <div class="lgcard" style="flex: 1 1 300px; gap: 12px; padding: 22px 24px" aria-label="สิ่งที่ต้องทำ">
-                  <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.o3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o3.cls }}" style="background: {{ tm.o3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o3.n }}">{{ tm.o3.n }}</span></sc-if>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
+                  <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><span data-tour-a="o3" hidden></span><sc-if value="{{ tm.o3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o3.cls }}" style="background: {{ tm.o3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o3.n }}">{{ tm.o3.n }}</span></sc-if>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
                   <span style="font-size: 13px; color: #5B5B5B">ตามบทบาท: {{ roleLabel }}</span>
                   <sc-if value="{{ noTodo }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 18px 0; color: #6B6B6B; font-size: 14px">ไม่มีงานค้าง</p></sc-if>
                   <sc-if value="{{ hasTodo }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
@@ -705,7 +705,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
               <div class="lggrid2" style="gap: 16px">
                 <div class="lgcard" style="gap: 14px; padding: 22px 24px" aria-label="ที่มาของการปล่อย">
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 200px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.o4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o4.cls }}" style="background: {{ tm.o4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o4.n }}">{{ tm.o4.n }}</span></sc-if>ที่มาของการปล่อย ม.ค.–ต.ค. 2026</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 200px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o4" hidden></span><sc-if value="{{ tm.o4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o4.cls }}" style="background: {{ tm.o4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o4.n }}">{{ tm.o4.n }}</span></sc-if>ที่มาของการปล่อย ม.ค.–ต.ค. 2026</span>
                     <span class="lgselu"><select value="{{ ovSrcV }}" onChange="{{ onOvSrc }}" aria-label="มุมมอง"><option value="scope">แยกตามขอบเขต</option><option value="org">แยกตามองค์กรย่อย</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -22px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></span></div>
                   <sc-if value="{{ ovSrcScope }}" hint-placeholder-val="{{ true }}">
                     <span style="font-size: 13px; color: #5B5B5B">รวม {{ scopeTot }} tCO₂e (ม.ค.–ต.ค.) · ดูว่าควรลดที่ส่วนไหนก่อน</span>
@@ -722,7 +722,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </sc-if>
                 </div>
                 <div class="lgcard" style="gap: 14px; padding: 22px 24px" aria-label="โครงการที่ช่วยเป้าหมายนี้">
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 200px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.o5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o5.cls }}" style="background: {{ tm.o5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o5.n }}">{{ tm.o5.n }}</span></sc-if>โครงการที่ช่วยเป้าหมายนี้</span><button class="lglink" onClick="{{ ov.goProj }}" style="padding: 0">ดูทุกโครงการ ›</button></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 200px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o5" hidden></span><sc-if value="{{ tm.o5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o5.cls }}" style="background: {{ tm.o5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o5.n }}">{{ tm.o5.n }}</span></sc-if>โครงการที่ช่วยเป้าหมายนี้</span><button class="lglink" onClick="{{ ov.goProj }}" style="padding: 0">ดูทุกโครงการ ›</button></div>
                   <sc-if value="{{ ov.noProj }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 16px; background: #F7F7F7; border-radius: 4px"><span style="flex: 1 1 200px; font-size: 14px; color: #5B5B5B">ยังไม่มีโครงการที่เชื่อมกับเป้าหมายนี้</span><sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ openPForm }}">สร้างโครงการ</button></sc-if></div></sc-if>
                   <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                     <sc-for list="{{ ov.projs }}" as="p" hint-placeholder-count="2"><button onClick="{{ p.go }}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer">
@@ -736,7 +736,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div>
 
               <div class="lgcard" style="gap: 14px; padding: 22px 24px" aria-label="มาตรการภายใต้เป้าหมาย">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.o6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o6.cls }}" style="background: {{ tm.o6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o6.n }}">{{ tm.o6.n }}</span></sc-if>มาตรการภายใต้เป้าหมายนี้</span><span style="font-size: 13px; color: #5B5B5B">นับเฉพาะรอบที่อนุมัติแล้ว · ข้อมูลที่ใช้ร่วมกันนับครั้งเดียว</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o6" hidden></span><sc-if value="{{ tm.o6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o6.cls }}" style="background: {{ tm.o6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o6.n }}">{{ tm.o6.n }}</span></sc-if>มาตรการภายใต้เป้าหมายนี้</span><span style="font-size: 13px; color: #5B5B5B">นับเฉพาะรอบที่อนุมัติแล้ว · ข้อมูลที่ใช้ร่วมกันนับครั้งเดียว</span></div>
                 <sc-if value="{{ noTLinked }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีมาตรการเชื่อมกับเป้าหมายนี้ หรือคุณไม่มีสิทธิ์ดูองค์กรของมาตรการนั้น</p></sc-if>
                 <sc-if value="{{ ov.hasLinked }}" hint-placeholder-val="{{ true }}">
                   <div class="lgtw"><table class="lgtb">
@@ -762,7 +762,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <section class="legacy lgpage rx" aria-label="มาตรการลด" data-tour="meas-page">
           <div class="lgbody">
             <div class="ph">
-              <div class="pht"><h1><sc-if value="{{ tm.m1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m1.cls }}" style="background: {{ tm.m1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m1.n }}">{{ tm.m1.n }}</span></sc-if>มาตรการลด</h1><span class="sub">มาตรการผูกกับกิจกรรมที่มีอยู่แล้ว ระบบดึงข้อมูลการปล่อยก่อน/หลังมาคำนวณผลลดทุกเดือนให้เอง ไม่ต้องกรอกตัวเลขการปล่อยซ้ำ</span></div>
+              <div class="pht"><h1><span data-tour-a="m1" hidden></span><sc-if value="{{ tm.m1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m1.cls }}" style="background: {{ tm.m1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m1.n }}">{{ tm.m1.n }}</span></sc-if>มาตรการลด</h1><span class="sub">มาตรการผูกกับกิจกรรมที่มีอยู่แล้ว ระบบดึงข้อมูลการปล่อยก่อน/หลังมาคำนวณผลลดทุกเดือนให้เอง ไม่ต้องกรอกตัวเลขการปล่อยซ้ำ</span></div>
               <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" data-tour="meas-add" onClick="{{ openWzNew }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>เพิ่มมาตรการ</button></sc-if>
             </div>
             <details class="howbox">
@@ -776,7 +776,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </ol>
             </details>
             <div class="lgcard" style="padding: 18px 20px; gap: 16px">
-              <div role="group" aria-label="กรองตามสถานะ" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><sc-if value="{{ tm.m2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m2.cls }}" style="background: {{ tm.m2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m2.n }}">{{ tm.m2.n }}</span></sc-if><sc-for list="{{ mTabs }}" as="t" hint-placeholder-count="6"><button class="chip" aria-pressed="{{ t.on }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
+              <div role="group" aria-label="กรองตามสถานะ" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"><span data-tour-a="m2" hidden></span><sc-if value="{{ tm.m2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m2.cls }}" style="background: {{ tm.m2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m2.n }}">{{ tm.m2.n }}</span></sc-if><sc-for list="{{ mTabs }}" as="t" hint-placeholder-count="6"><button class="chip" aria-pressed="{{ t.on }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
               <div style="display: flex; flex-wrap: wrap; gap: 16px 12px; align-items: center">
                 <label class="lgsearch" aria-label="ค้นหามาตรการ" style="flex: 1 1 260px; width: auto; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ fmQ }}" onInput="{{ onFmQ }}" placeholder="ค้นหารหัส ชื่อ หรือกิจกรรม"></label>
                 <label class="lgf" style="flex: 0 1 230px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ fmOrg }}" onChange="{{ onFmOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
@@ -785,12 +785,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <sc-if value="{{ fmGoalOn }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ clrGoal }}">ล้างตัวกรอง {{ fmGoalL }} ✕</button></sc-if>
               </div>
             </div>
-            <div class="lgsum" style="gap: 10px 32px"><sc-if value="{{ tm.m3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m3.cls }}" style="background: {{ tm.m3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m3.n }}">{{ tm.m3.n }}</span></sc-if>
+            <div class="lgsum" style="gap: 10px 32px"><span data-tour-a="m3" hidden></span><sc-if value="{{ tm.m3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m3.cls }}" style="background: {{ tm.m3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m3.n }}">{{ tm.m3.n }}</span></sc-if>
               <sc-for list="{{ mSum }}" as="k" hint-placeholder-count="5"><span><strong>{{ k.k }} :</strong> <span style="color: {{ k.col }}; font-weight: 600">{{ k.v }}</span> {{ k.u }}</span></sc-for>
             </div>
             <sc-if value="{{ noMRows }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 28px; color: #6B6B6B">{{ fmEmpty }}</p></sc-if>
             <sc-if value="{{ pager.show }}" hint-placeholder-val="{{ true }}">
-              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><sc-if value="{{ tm.m4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m4.cls }}" style="background: {{ tm.m4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m4.n }}">{{ tm.m4.n }}</span></sc-if>กดรหัสมาตรการเพื่อเปิดผลรายเดือนค่าฐานและกิจกรรมที่ผูก</div>
+              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="m4" hidden></span><sc-if value="{{ tm.m4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.m4.cls }}" style="background: {{ tm.m4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.m4.n }}">{{ tm.m4.n }}</span></sc-if>กดรหัสมาตรการเพื่อเปิดผลรายเดือนค่าฐานและกิจกรรมที่ผูก</div>
               <div class="lgtw" data-tour="meas-table"><table class="lgtb">
                 <thead><tr>
                   <th>ID</th>
@@ -875,12 +875,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <sc-if value="{{ dmNo }}" hint-placeholder-val="{{ false }}"><section class="card"><p style="margin: 0">คุณไม่มีสิทธิ์ดูมาตรการขององค์กรนี้</p></section></sc-if>
         <sc-if value="{{ dmOk }}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-direction: column; gap: 16px">
-            <div style="display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.x1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x1.cls }}" style="background: {{ tm.x1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x1.n }}">{{ tm.x1.n }}</span></sc-if><button class="back" onClick="{{ dm.back }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>มาตรการทั้งหมด</button></div>
+            <div style="display: flex; gap: 8px; align-items: center"><span data-tour-a="x1" hidden></span><sc-if value="{{ tm.x1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x1.cls }}" style="background: {{ tm.x1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x1.n }}">{{ tm.x1.n }}</span></sc-if><button class="back" onClick="{{ dm.back }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>มาตรการทั้งหมด</button></div>
             <section class="card">
               <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start">
                 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px">
                   <span style="font-size: 12px; color: #5B5B5B">{{ dm.id }} · {{ dm.org }} · {{ dm.type }}</span>
-                  <h1 style="margin: 0; font-size: 22px; line-height: 1.4; display: flex; gap: 10px; align-items: center"><sc-if value="{{ tm.x2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x2.cls }}" style="background: {{ tm.x2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x2.n }}">{{ tm.x2.n }}</span></sc-if>{{ dm.name }}</h1>
+                  <h1 style="margin: 0; font-size: 22px; line-height: 1.4; display: flex; gap: 10px; align-items: center"><span data-tour-a="x2" hidden></span><sc-if value="{{ tm.x2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x2.cls }}" style="background: {{ tm.x2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x2.n }}">{{ tm.x2.n }}</span></sc-if>{{ dm.name }}</h1>
                   <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #5B5B5B">
                     <span class="bdg" style="background: {{ dm.blB.bg }}; color: {{ dm.blB.fg }}">{{ dm.blB.t }}</span>
                     <sc-if value="{{ dm.hasRev }}" hint-placeholder-val="{{ true }}"><span class="bdg" style="background: {{ dm.rev.bg }}; color: {{ dm.rev.fg }}">{{ dm.rev.t }}</span></sc-if>
@@ -912,13 +912,13 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <sc-if value="{{ dm.isEst }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08">ประมาณทางวิศวกรรม · คุณภาพข้อมูลต่ำกว่าวิธีวัดจริง · ใช้ยื่น T-VER ไม่ได้ · เป้าหมายเลือกได้ว่าจะนับหรือไม่</div></sc-if>
               <sc-if value="{{ dm.hasComp }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; padding: 10px 14px; background: #F7F8FA; border-radius: 8px"><strong style="font-weight: 600">ส่วนประกอบของมาตรการ</strong><sc-for list="{{ dm.comp }}" as="x" hint-placeholder-count="2"><span>{{ x.n }} · {{ x.sh }} ≈ {{ x.t }} t</span></sc-for><span style="color: #8A4B08">สัดส่วนนี้เป็นการประมาณ ไม่ได้วัดแยก · ใช้รายงานเท่านั้น</span></div></sc-if>
               <div style="border-top: 1px solid #EDEDED; padding-top: 18px; display: flex; flex-direction: column; gap: 14px">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 15px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.x3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x3.cls }}" style="background: {{ tm.x3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x3.n }}">{{ tm.x3.n }}</span></sc-if>มาตรการนี้อยู่ขั้นไหน</h2><span style="font-size: 14px; color: #374151">{{ dm.stage.hint }}</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 15px; display: flex; gap: 8px; align-items: center"><span data-tour-a="x3" hidden></span><sc-if value="{{ tm.x3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x3.cls }}" style="background: {{ tm.x3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x3.n }}">{{ tm.x3.n }}</span></sc-if>มาตรการนี้อยู่ขั้นไหน</h2><span style="font-size: 14px; color: #374151">{{ dm.stage.hint }}</span></div>
                 <ol aria-label="ขั้นของมาตรการ" style="list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start">
                   <sc-for list="{{ dm.stage.steps }}" as="p" hint-placeholder-count="5"><li aria-current="{{ p.cur }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; min-width: 0"><sc-if value="{{ p.notLast }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 13px; left: 50%; width: 100%; height: 2px; background: {{ p.lc }}"></span></sc-if><span style="position: relative; z-index: 1; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; background: {{ p.bg }}; border: 2px solid {{ p.bd }}; color: {{ p.fg }}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center"><sc-if value="{{ p.ck }}" hint-placeholder-val="{{ false }}">✓</sc-if><sc-if value="{{ p.nck }}" hint-placeholder-val="{{ true }}">{{ p.n }}</sc-if></span><span style="font-size: 13px; font-weight: {{ p.fw }}; color: {{ p.tc }}; text-align: center; line-height: 1.35; padding: 0 4px">{{ p.l }}</span></li></sc-for>
                 </ol>
               </div>
             </section>
-            <div role="tablist" aria-label="ส่วนของรายละเอียดมาตรการ" style="display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; align-items: center; border-bottom: 1px solid #E0E0E0; margin-top: 8px"><sc-if value="{{ tm.x4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x4.cls }}" style="background: {{ tm.x4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x4.n }}">{{ tm.x4.n }}</span></sc-if>
+            <div role="tablist" aria-label="ส่วนของรายละเอียดมาตรการ" style="display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; align-items: center; border-bottom: 1px solid #E0E0E0; margin-top: 8px"><span data-tour-a="x4" hidden></span><sc-if value="{{ tm.x4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.x4.cls }}" style="background: {{ tm.x4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.x4.n }}">{{ tm.x4.n }}</span></sc-if>
               <sc-for list="{{ dm.tabs }}" as="t" hint-placeholder-count="5"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="flex: 0 0 auto; height: 46px; padding: 0 16px; border: 0; border-bottom: 3px solid {{ t.bg }}; margin-bottom: -1px; background: transparent; color: {{ t.fg }}; font-weight: {{ t.fw }}; font-size: 15px; display: flex; align-items: center; gap: 8px">{{ t.l }}<sc-if value="{{ t.hasN }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; background: #EDEDED; color: #041F3F; padding: 1px 8px; border-radius: 999px">{{ t.n }}</span></sc-if></button></sc-for>
             </div>
 
@@ -1021,7 +1021,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end">
                   <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
                     <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span></span>
-                    <h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; display: flex; gap: 10px; align-items: center"><sc-if value="{{ tm.p1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p1.cls }}" style="background: {{ tm.p1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p1.n }}">{{ tm.p1.n }}</span></sc-if>{{ pd.name }}</h1>
+                    <h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; display: flex; gap: 10px; align-items: center"><span data-tour-a="p1" hidden></span><sc-if value="{{ tm.p1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p1.cls }}" style="background: {{ tm.p1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p1.n }}">{{ tm.p1.n }}</span></sc-if>{{ pd.name }}</h1>
                     <span style="font-size: 14px; color: #5B6577">{{ pd.org }} · {{ pd.period }} · ผู้รับผิดชอบ {{ pd.owner }}</span>
                   </div>
                   <label class="lgf" style="flex: 0 1 300px"><span class="lgl">เปลี่ยนโครงการ</span><select class="lgsel" value="{{ pSelV }}" onChange="{{ onPSel }}"><sc-for list="{{ pSelOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
@@ -1032,13 +1032,13 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
             <!-- ===== แดชบอร์ดโครงการ ===== -->
             <sc-if value="{{ pTabOv }}" hint-placeholder-val="{{ true }}">
-              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><sc-if value="{{ tm.p2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p2.cls }}" style="background: {{ tm.p2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p2.n }}">{{ tm.p2.n }}</span></sc-if>ตัวเลขหลักของโครงการ</div>
+              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="p2" hidden></span><sc-if value="{{ tm.p2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p2.cls }}" style="background: {{ tm.p2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p2.n }}">{{ tm.p2.n }}</span></sc-if>ตัวเลขหลักของโครงการ</div>
               <div class="lggrid4" style="gap: 16px">
                 <sc-for list="{{ pd.stats }}" as="k" hint-placeholder-count="4"><div class="lgcard" style="padding: 20px 22px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px">{{ k.k }}</span><strong style="font-size: 24px; font-weight: 600; letter-spacing: -0.2px; color: {{ k.col }}">{{ k.v }}</strong><span style="font-size: 14px; color: #5B5B5B">{{ k.u }}</span><sc-if value="{{ k.hasBar }}" hint-placeholder-val="{{ false }}"><span style="height: 6px; border-radius: 999px; background: #EDEDED; overflow: hidden; display: flex; margin-top: 6px"><span style="width: {{ k.w }}%; background: #0B9485"></span></span></sc-if></div></div></sc-for>
               </div>
               <sc-if value="{{ pd.hidden }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; background: #FFF4E5; border-radius: 4px; font-size: 13px; color: #8A4B08">{{ pd.hiddenL }}</div></sc-if>
               <div class="lgcard" style="gap: 14px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.p3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p3.cls }}" style="background: {{ tm.p3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p3.n }}">{{ tm.p3.n }}</span></sc-if>มาตรการในโครงการ <span style="font-weight: 400; font-size: 14px; color: #5B5B5B">· {{ pd.nK }}</span></span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="p3" hidden></span><sc-if value="{{ tm.p3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p3.cls }}" style="background: {{ tm.p3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p3.n }}">{{ tm.p3.n }}</span></sc-if>มาตรการในโครงการ <span style="font-weight: 400; font-size: 14px; color: #5B5B5B">· {{ pd.nK }}</span></span>
                   <sc-if value="{{ pd.canAdd }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ pd.add }}">+ เพิ่มมาตรการที่มีอยู่</button></sc-if></div>
                 <sc-if value="{{ pd.hasKids }}" hint-placeholder-val="{{ true }}">
                   <div class="lgtw"><table class="lgtb">
@@ -1055,12 +1055,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div>
               <div class="lggrid2" style="gap: 16px">
                 <div class="lgcard" style="gap: 14px; padding: 22px 24px">
-                  <span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.p4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p4.cls }}" style="background: {{ tm.p4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p4.n }}">{{ tm.p4.n }}</span></sc-if>ข้อมูลโครงการ</span>
+                  <span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="p4" hidden></span><sc-if value="{{ tm.p4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p4.cls }}" style="background: {{ tm.p4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p4.n }}">{{ tm.p4.n }}</span></sc-if>ข้อมูลโครงการ</span>
                   <dl style="margin: 0; display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 10px 16px; font-size: 14px"><sc-for list="{{ pd.info }}" as="x" hint-placeholder-count="6"><dt style="color: #5B5B5B">{{ x.k }}</dt><dd style="margin: 0">{{ x.v }}</dd></sc-for></dl>
                   <span style="font-size: 12px; color: #6B6B6B">ข้อมูลระดับโครงการ ไม่กระจายลงมาตรการ และไม่ใช้คำนวณผลลด</span>
                 </div>
                 <div class="lgcard" style="gap: 12px; padding: 22px 24px" aria-label="ผลรายรอบของมาตรการที่เลือก">
-                  <span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.p5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p5.cls }}" style="background: {{ tm.p5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p5.n }}">{{ tm.p5.n }}</span></sc-if>ผลรายเดือนและหลักฐาน</span>
+                  <span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="p5" hidden></span><sc-if value="{{ tm.p5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p5.cls }}" style="background: {{ tm.p5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p5.n }}">{{ tm.p5.n }}</span></sc-if>ผลรายเดือนและหลักฐาน</span>
                   <sc-if value="{{ pd.chNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B6B6B">เลือก “ดูผลรายเดือน” จากตารางมาตรการ</p></sc-if>
                   <sc-if value="{{ pd.chDeny }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B6B6B">ไม่มีสิทธิ์ดูผลและหลักฐานขององค์กรนี้</p></sc-if>
                   <sc-if value="{{ pd.ch.ok }}" hint-placeholder-val="{{ true }}">
@@ -1081,7 +1081,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
             <!-- ===== แผนจำลอง ===== -->
             <sc-if value="{{ pTabSim }}" hint-placeholder-val="{{ false }}">
-              <div class="lgcard" style="padding: 20px 12px 16px; gap: 10px"><div style="padding: 0 12px"><sc-if value="{{ tm.s1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s1.cls }}" style="background: {{ tm.s1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s1.n }}">{{ tm.s1.n }}</span></sc-if></div>
+              <div class="lgcard" style="padding: 20px 12px 16px; gap: 10px"><div style="padding: 0 12px"><span data-tour-a="s1" hidden></span><sc-if value="{{ tm.s1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s1.cls }}" style="background: {{ tm.s1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s1.n }}">{{ tm.s1.n }}</span></sc-if></div>
                 <ol aria-label="ขั้นตอนแผนจำลอง" style="list-style: none; margin: 0; padding: 0; display: flex">
                   <sc-for list="{{ sm.steps }}" as="x" hint-placeholder-count="4"><li style="flex: 1 1 0; position: relative; display: flex; min-width: 0">
                     <sc-if value="{{ x.line }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 13px; left: 50%; width: 100%; border-top: 1px solid #D6D6D6"></span></sc-if>
@@ -1096,7 +1096,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
               <sc-if value="{{ sm.s1 }}" hint-placeholder-val="{{ true }}">
                 <div class="lgcard" style="gap: 18px; padding: 22px 24px">
-                  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s2.cls }}" style="background: {{ tm.s2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s2.n }}">{{ tm.s2.n }}</span></sc-if>ข้อมูลฐานที่ใช้จำลอง · {{ sm.baseTitle }}</span><span style="font-size: 14px; color: #5B5B5B">{{ sm.baseSub }}</span></div>
+                  <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="s2" hidden></span><sc-if value="{{ tm.s2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s2.cls }}" style="background: {{ tm.s2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s2.n }}">{{ tm.s2.n }}</span></sc-if>ข้อมูลฐานที่ใช้จำลอง · {{ sm.baseTitle }}</span><span style="font-size: 14px; color: #5B5B5B">{{ sm.baseSub }}</span></div>
                   <div class="lggrid3"><sc-for list="{{ sm.baseKpi }}" as="k" hint-placeholder-count="3"><div class="lgcard" style="padding: 16px 18px; background: #FAFAFA"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px">{{ k.k }}</span><strong style="font-size: 24px; font-weight: 600; letter-spacing: -0.2px">{{ k.v }}</strong><span style="font-size: 13px; color: #5B5B5B">{{ k.u }}</span></div></div></sc-for></div>
                   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 16px 18px">
                     <sc-for list="{{ sm.bFields }}" as="f" hint-placeholder-count="7"><label class="lgff"><span>{{ f.l }}</span><span style="display: flex; align-items: center; gap: 8px"><input class="lgin" type="number" min="0" step="{{ f.step }}" value="{{ f.v }}" onInput="{{ f.set }}"><span style="font-size: 13px; font-weight: 400; color: #5B5B5B; white-space: nowrap">{{ f.u }}</span></span></label></sc-for>
@@ -1107,7 +1107,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </sc-if>
 
               <sc-if value="{{ sm.s2 }}" hint-placeholder-val="{{ false }}">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 320px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s3.cls }}" style="background: {{ tm.s3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s3.n }}">{{ tm.s3.n }}</span></sc-if>ลองเปลี่ยนทีละอย่าง แล้วดูว่าแบบไหนลดได้มากกว่า</span><span style="font-size: 13px; color: #5B5B5B">ติ๊ก “เทียบ” เพื่อใส่ในตารางเปรียบเทียบ · กด “ปรับค่า” เพื่อแก้ตัวเลข</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 320px; display: flex; gap: 8px; align-items: center"><span data-tour-a="s3" hidden></span><sc-if value="{{ tm.s3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s3.cls }}" style="background: {{ tm.s3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s3.n }}">{{ tm.s3.n }}</span></sc-if>ลองเปลี่ยนทีละอย่าง แล้วดูว่าแบบไหนลดได้มากกว่า</span><span style="font-size: 13px; color: #5B5B5B">ติ๊ก “เทียบ” เพื่อใส่ในตารางเปรียบเทียบ · กด “ปรับค่า” เพื่อแก้ตัวเลข</span></div>
                 <div class="lggrid3" style="gap: 16px">
                   <sc-for list="{{ sm.opts }}" as="o" hint-placeholder-count="6">
                     <div class="lgcard" style="gap: 12px; padding: 18px 20px; border-color: {{ o.bd }}">
@@ -1139,7 +1139,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <sc-if value="{{ sm.s3 }}" hint-placeholder-val="{{ false }}">
                 <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
                   <div class="lgcard" style="flex: 2 1 min(560px, 100%); gap: 16px; padding: 22px 24px">
-                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s4.cls }}" style="background: {{ tm.s4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s4.n }}">{{ tm.s4.n }}</span></sc-if>แบบไหนลดการปล่อยได้มากกว่า</span><span style="font-size: 13px; color: #5B5B5B">เรียงจากลดได้มากไปน้อย (tCO₂e/ปี) · ทุกทางเลือกคิดจากฐานเดียวกัน</span></div>
+                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="s4" hidden></span><sc-if value="{{ tm.s4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s4.cls }}" style="background: {{ tm.s4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s4.n }}">{{ tm.s4.n }}</span></sc-if>แบบไหนลดการปล่อยได้มากกว่า</span><span style="font-size: 13px; color: #5B5B5B">เรียงจากลดได้มากไปน้อย (tCO₂e/ปี) · ทุกทางเลือกคิดจากฐานเดียวกัน</span></div>
                     <div style="display: flex; flex-direction: column; gap: 10px">
                       <sc-for list="{{ sm.rank }}" as="r" hint-placeholder-count="6"><div style="display: grid; grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) 84px; gap: 12px; align-items: center; font-size: 14px"><span style="line-height: 1.35">{{ r.n }}. {{ r.t }}</span><span style="height: 18px; background: #EDEDED; border-radius: 2px; overflow: hidden; display: flex"><span style="width: {{ r.w }}%; background: {{ r.col }}"></span></span><span style="text-align: right; white-space: nowrap"><strong style="font-weight: 600">{{ r.redL }}</strong> t</span></div></sc-for>
                     </div>
@@ -1154,7 +1154,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     <sc-if value="{{ sm.noCmp }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B6B6B">ติ๊ก “เทียบ” ในขั้นที่ 2 อย่างน้อย 2 ทางเลือกเพื่อดูตารางเปรียบเทียบ</p></sc-if>
                   </div>
                   <div class="lgcard" style="flex: 1 1 300px; gap: 12px; padding: 22px 24px" aria-label="สูตรความคุ้มค่า">
-                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s5.cls }}" style="background: {{ tm.s5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s5.n }}">{{ tm.s5.n }}</span></sc-if>สูตรความคุ้มค่า</span><span style="font-size: 13px; color: #5B5B5B">เลือกสูตรที่ใช้วัดความคุ้มค่า · ไม่ฟิกสูตรเดียว</span></div>
+                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="s5" hidden></span><sc-if value="{{ tm.s5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s5.cls }}" style="background: {{ tm.s5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s5.n }}">{{ tm.s5.n }}</span></sc-if>สูตรความคุ้มค่า</span><span style="font-size: 13px; color: #5B5B5B">เลือกสูตรที่ใช้วัดความคุ้มค่า · ไม่ฟิกสูตรเดียว</span></div>
                     <div role="radiogroup" aria-label="สูตรความคุ้มค่า" style="display: flex; flex-direction: column; gap: 8px">
                       <sc-for list="{{ fxList }}" as="f" hint-placeholder-count="4"><label style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid {{ f.bd }}; border-radius: 4px; background: {{ f.bg }}; cursor: pointer"><input type="radio" name="fxSim" checked="{{ f.on }}" onChange="{{ f.pick }}" style="flex: 0 0 auto; width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{ f.t }}</span><span style="font-size: 12px; line-height: 1.6">{{ f.fx }}</span><span style="font-size: 12px; color: #6B6B6B">{{ f.hint }}</span></span></label></sc-for>
                     </div>
@@ -1167,7 +1167,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <sc-if value="{{ sm.s4 }}" hint-placeholder-val="{{ false }}">
                 <div class="lgcard" style="gap: 16px; padding: 22px 24px">
                   <div style="display: flex; flex-wrap: wrap; gap: 14px 12px; align-items: center">
-                    <span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s6.cls }}" style="background: {{ tm.s6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s6.n }}">{{ tm.s6.n }}</span></sc-if>รวมทางเลือกเป็นแผน แล้วเทียบกับเป้าหมาย</span>
+                    <span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><span data-tour-a="s6" hidden></span><sc-if value="{{ tm.s6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s6.cls }}" style="background: {{ tm.s6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s6.n }}">{{ tm.s6.n }}</span></sc-if>รวมทางเลือกเป็นแผน แล้วเทียบกับเป้าหมาย</span>
                     <label class="lgf" style="flex: 0 1 300px"><span class="lgl">เป้าหมายองค์กร</span><select value="{{ sc.goal }}" onChange="{{ sc.onGoal }}"><option value="GS-001">GS-001 · ขอบเขต 1–2 · tCO₂e</option><option value="GS-003">GS-003 · ขอบเขต 1–2 · tCO₂e/คน</option></select></label>
                     <label class="lgf" style="flex: 0 1 140px"><span class="lgl">ปีที่จำลอง</span><select value="{{ sc.year }}" onChange="{{ sc.onYear }}"><option value="2028">2028</option><option value="2030">2030</option></select></label>
                   </div>
@@ -1215,7 +1215,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     <span style="font-size: 12px; color: #6B6B6B">{{ sc.actL }}</span>
                   </div>
                   <div class="lgcard" style="gap: 14px; padding: 22px 24px" aria-label="เปรียบเทียบแผนจำลอง">
-                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.s7.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s7.cls }}" style="background: {{ tm.s7.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s7.n }}">{{ tm.s7.n }}</span></sc-if>เปรียบเทียบแผนจำลอง</span><span style="font-size: 13px; color: #5B5B5B">ติ๊กแผนที่ต้องการเทียบ</span></div>
+                    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="s7" hidden></span><sc-if value="{{ tm.s7.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s7.cls }}" style="background: {{ tm.s7.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s7.n }}">{{ tm.s7.n }}</span></sc-if>เปรียบเทียบแผนจำลอง</span><span style="font-size: 13px; color: #5B5B5B">ติ๊กแผนที่ต้องการเทียบ</span></div>
                     <div style="display: flex; gap: 16px; flex-wrap: wrap"><sc-for list="{{ sm.planChk }}" as="p" hint-placeholder-count="3"><label style="display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ p.on }}" onChange="{{ p.tog }}" style="width: 16px; height: 16px; accent-color: #0B9485">{{ p.l }}</label></sc-for></div>
                     <sc-if value="{{ sm.hasPCmp }}" hint-placeholder-val="{{ true }}">
                       <div class="lgtw"><table class="lgtb">
@@ -1240,11 +1240,11 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <sc-if value="{{ pTabTv }}" hint-placeholder-val="{{ false }}">
               <div class="lgcard" style="gap: 20px; padding: 22px 24px">
                 <div style="display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center">
-                  <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.t1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t1.cls }}" style="background: {{ tm.t1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t1.n }}">{{ tm.t1.n }}</span></sc-if>การยื่นโครงการเข้า T-VER</span><span style="font-size: 14px; color: #5B5B5B">{{ pd.tvSub }}</span></div>
+                  <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="t1" hidden></span><sc-if value="{{ tm.t1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t1.cls }}" style="background: {{ tm.t1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t1.n }}">{{ tm.t1.n }}</span></sc-if>การยื่นโครงการเข้า T-VER</span><span style="font-size: 14px; color: #5B5B5B">{{ pd.tvSub }}</span></div>
                   <sc-if value="{{ pd.tver }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ pd.tvReport }}">ร่างรายงานยื่น อบก.</button></sc-if>
                   <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><button class="{{ pd.tvBtnCls }}" onClick="{{ pd.tvToggle }}">{{ pd.tvBtnL }}</button></sc-if>
                 </div>
-                <div><sc-if value="{{ tm.t2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t2.cls }}" style="background: {{ tm.t2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t2.n }}">{{ tm.t2.n }}</span></sc-if></div>
+                <div><span data-tour-a="t2" hidden></span><sc-if value="{{ tm.t2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t2.cls }}" style="background: {{ tm.t2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t2.n }}">{{ tm.t2.n }}</span></sc-if></div>
                 <ol aria-label="ขั้นตอน T-VER" style="list-style: none; margin: 0; padding: 0; display: flex">
                   <sc-for list="{{ pd.tvSteps }}" as="x" hint-placeholder-count="5"><li style="flex: 1 1 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; min-width: 0; text-align: center">
                     <sc-if value="{{ x.line }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 13px; left: 50%; width: 100%; border-top: 1px solid #D6D6D6"></span></sc-if>
@@ -1261,9 +1261,9 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <!-- ===== รายการโครงการ ===== -->
             <sc-if value="{{ pTabList }}" hint-placeholder-val="{{ false }}">
               <div class="ph">
-                <div class="pht"><h1><sc-if value="{{ tm.l1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l1.cls }}" style="background: {{ tm.l1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l1.n }}">{{ tm.l1.n }}</span></sc-if>โครงการ</h1><span class="sub">{{ pCountL }} · โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด · เลือกได้ว่าจะยื่น T-VER หรือบันทึกในระบบ</span></div>
+                <div class="pht"><h1><span data-tour-a="l1" hidden></span><sc-if value="{{ tm.l1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l1.cls }}" style="background: {{ tm.l1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l1.n }}">{{ tm.l1.n }}</span></sc-if>โครงการ</h1><span class="sub">{{ pCountL }} · โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด · เลือกได้ว่าจะยื่น T-VER หรือบันทึกในระบบ</span></div>
                 <label class="lgsearch" aria-label="ค้นหาโครงการ" style="width: 260px; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ pQ }}" onInput="{{ onPQ }}" placeholder="ค้นหาโครงการ"></label>
-                <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ tm.l3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l3.cls }}" style="background: {{ tm.l3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l3.n }}">{{ tm.l3.n }}</span></sc-if><button class="lgbtn" onClick="{{ openPForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>สร้างโครงการ</button></sc-if>
+                <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><span data-tour-a="l3" hidden></span><sc-if value="{{ tm.l3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l3.cls }}" style="background: {{ tm.l3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l3.n }}">{{ tm.l3.n }}</span></sc-if><button class="lgbtn" onClick="{{ openPForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>สร้างโครงการ</button></sc-if>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px">
                 <sc-for list="{{ pList }}" as="p" hint-placeholder-count="2"><div class="ocard hv">
@@ -1275,7 +1275,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div></sc-for>
               </div>
               <sc-if value="{{ pNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 28px; color: #6B6B6B">ไม่พบโครงการ</p></sc-if>
-              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><sc-if value="{{ tm.l2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l2.cls }}" style="background: {{ tm.l2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l2.n }}">{{ tm.l2.n }}</span></sc-if>แต่ละการ์ดบอกการยื่น สถานะ ผลลดเทียบเป้า และจำนวนแผนจำลอง</div>
+              <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="l2" hidden></span><sc-if value="{{ tm.l2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l2.cls }}" style="background: {{ tm.l2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l2.n }}">{{ tm.l2.n }}</span></sc-if>แต่ละการ์ดบอกการยื่น สถานะ ผลลดเทียบเป้า และจำนวนแผนจำลอง</div>
             </sc-if>
           </div>
         </section>
@@ -1286,7 +1286,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <section class="legacy lgpage rx" aria-label="ความคุ้มค่า MACC">
           <div class="lgbody">
             <div class="ph">
-              <div class="pht"><h1><sc-if value="{{ tm.c1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c1.cls }}" style="background: {{ tm.c1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c1.n }}">{{ tm.c1.n }}</span></sc-if>ความคุ้มค่า (MACC) <span class="p1">ระยะถัดไป</span></h1><span class="sub">เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลด 1 ตัน · กด{{ maccPickL }}หรือแถวเพื่อไฮไลต์รายการเดียวกัน</span></div>
+              <div class="pht"><h1><span data-tour-a="c1" hidden></span><sc-if value="{{ tm.c1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c1.cls }}" style="background: {{ tm.c1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c1.n }}">{{ tm.c1.n }}</span></sc-if>ความคุ้มค่า (MACC) <span class="p1">ระยะถัดไป</span></h1><span class="sub">เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลด 1 ตัน · กด{{ maccPickL }}หรือแถวเพื่อไฮไลต์รายการเดียวกัน</span></div>
               <label class="lgf" style="flex: 0 1 340px"><span class="lgl">สูตรความคุ้มค่า</span><select class="lgsel" value="{{ maccFxV }}" onChange="{{ onMaccFx }}"><option value="mac">ต้นทุนสุทธิต่อตัน (ไม่คิดลด)</option><option value="macd">ต้นทุนสุทธิต่อตัน (คิดลด)</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
             </div>
             <div class="lgsum" style="display: block; line-height: 1.7"><strong>สูตรที่ใช้ :</strong> {{ maccFxL }}<br><strong>เกณฑ์จัดอันดับ :</strong> มีผลลดคาดการณ์บนฐานรายปีมากกว่า 0 และมีข้อมูลการเงินครบ 4 ค่า</div>
@@ -1307,7 +1307,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div></details>
               </sc-if>
               <div class="lgcard" style="gap: 16px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.c2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c2.cls }}" style="background: {{ tm.c2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c2.n }}">{{ tm.c2.n }}</span></sc-if>{{ maccTitle }}</span><span role="group" aria-label="รูปแบบกราฟ" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #EEF1F5"><sc-for list="{{ maccViews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.go }}" aria-pressed="{{ v.on }}" style="border: 0; min-height: 36px; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: {{ v.fw }}; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.l }}</button></sc-for></span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0A7A6E"></span>ได้เงินคืน (ใต้เส้น 0)</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #E0913F"></span>มีต้นทุน (เหนือเส้น 0)</span><sc-if value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ขนาดฟอง = เงินลงทุน</span></sc-if></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="c2" hidden></span><sc-if value="{{ tm.c2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c2.cls }}" style="background: {{ tm.c2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c2.n }}">{{ tm.c2.n }}</span></sc-if>{{ maccTitle }}</span><span role="group" aria-label="รูปแบบกราฟ" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #EEF1F5"><sc-for list="{{ maccViews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.go }}" aria-pressed="{{ v.on }}" style="border: 0; min-height: 36px; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: {{ v.fw }}; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.l }}</button></sc-for></span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0A7A6E"></span>ได้เงินคืน (ใต้เส้น 0)</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #E0913F"></span>มีต้นทุน (เหนือเส้น 0)</span><sc-if value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ขนาดฟอง = เงินลงทุน</span></sc-if></div>
                 <sc-if value="{{ hasMacc }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.6; padding: 10px 14px; border-radius: 8px; background: #F4F6F9">{{ maccTake }}</div></sc-if>
                 <sc-if value="{{ hasMacc }}" hint-placeholder-val="{{ true }}">
                   <sc-if value="{{ isMaccBar }}" hint-placeholder-val="{{ true }}">
@@ -1360,7 +1360,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </div>
                   </sc-if>
                 </sc-if>
-                <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><sc-if value="{{ tm.c3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c3.cls }}" style="background: {{ tm.c3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c3.n }}">{{ tm.c3.n }}</span></sc-if>ตารางข้อมูลที่ใช้คำนวณ<sc-if value="{{ hasMaccSel }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ maccJump }}" style="margin-left: 8px">ไปที่แถวในตาราง ↓</button></sc-if></div>
+                <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="c3" hidden></span><sc-if value="{{ tm.c3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c3.cls }}" style="background: {{ tm.c3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c3.n }}">{{ tm.c3.n }}</span></sc-if>ตารางข้อมูลที่ใช้คำนวณ<sc-if value="{{ hasMaccSel }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ maccJump }}" style="margin-left: 8px">ไปที่แถวในตาราง ↓</button></sc-if></div>
                 <div class="lgtw"><table class="lgtb">
                   <thead><tr><th>#</th><th>ID</th><th>มาตรการ</th><th style="text-align: right">ผลลด (tCO₂e/ปี)</th><th style="text-align: right">เงินลงทุน (บาท)</th><th style="text-align: right">อายุ (ปี)</th><th style="text-align: right">ค่าใช้จ่ายเพิ่ม/ปี</th><th style="text-align: right">ประหยัด/ปี</th><th style="text-align: right">บาท/tCO₂e</th><th style="text-align: center">สถานะงาน</th></tr></thead>
                   <tbody><sc-for list="{{ macc }}" as="m" hint-placeholder-count="5"><tr id="mr-{{ m.id }}" style="background: {{ m.rowBg }}">
@@ -1373,7 +1373,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </sc-if>
 
             <details class="lgcard" style="padding: 18px 24px; gap: 12px">
-              <summary style="cursor: pointer; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: center"><sc-if value="{{ tm.c4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c4.cls }}" style="background: {{ tm.c4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c4.n }}">{{ tm.c4.n }}</span></sc-if>ยังไม่จัดอันดับ ({{ maccUnN }} รายการ) <span style="font-weight: 400; font-size: 13px; color: #5B6577">· ดูได้แต่ข้อมูลยังไม่พอคำนวณ</span></summary>
+              <summary style="cursor: pointer; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="c4" hidden></span><sc-if value="{{ tm.c4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c4.cls }}" style="background: {{ tm.c4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c4.n }}">{{ tm.c4.n }}</span></sc-if>ยังไม่จัดอันดับ ({{ maccUnN }} รายการ) <span style="font-weight: 400; font-size: 13px; color: #5B6577">· ดูได้แต่ข้อมูลยังไม่พอคำนวณ</span></summary>
               <div class="lgtw" style="margin-top: 12px"><table class="lgtb"><thead><tr><th>ID</th><th>มาตรการ</th><th>เหตุผล</th></tr></thead>
                 <tbody><sc-for list="{{ maccUn }}" as="u" hint-placeholder-count="3"><tr><td style="white-space: nowrap">{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.why }}</td></tr></sc-for></tbody></table></div>
             </details>
@@ -1405,16 +1405,15 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <label class="lgsearch" aria-label="ค้นหา"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ emQ }}" onInput="{{ onEmQ }}" placeholder="ค้นหา"></label>
             <sc-if value="{{ noEm }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 20px; color: #6B6B6B">ไม่พบข้อมูล</p></sc-if>
             <div class="lgtw"><table class="lgtb">
-              <thead><tr><th style="width: 36px"><span class="cb"></span></th><th>ID</th><th>วันที่</th><th>องค์กรย่อย</th><th>สินทรัพย์</th><th>กลุ่มการปล่อย GHGs</th><th>แหล่งที่มา</th><th style="text-align: right">ปริมาณ</th><th>หน่วย</th><th style="text-align: right">การปล่อย (kgCO₂e)</th><th class="newcol">ใช้ในมาตรการ</th><th class="newcol"></th></tr></thead>
+              <thead><tr><th style="width: 36px"><span class="cb"></span></th><th>ID</th><th>วันที่</th><th>องค์กรย่อย</th><th>สินทรัพย์</th><th>กลุ่มการปล่อย GHGs</th><th>แหล่งที่มา</th><th style="text-align: right">ปริมาณ</th><th>หน่วย</th><th style="text-align: right">การปล่อย (kgCO₂e)</th><th class="newcol"></th></tr></thead>
               <tbody><sc-for list="{{ emRows }}" as="r" hint-placeholder-count="8"><tr>
                 <td><span class="cb"></span></td><td style="white-space: nowrap">{{ r.id }}</td><td style="white-space: nowrap">{{ r.ym }}</td><td class="ell">{{ r.org }}</td><td class="ell">{{ r.asset }}</td><td style="white-space: nowrap">{{ r.grp }}</td><td class="ell" title="{{ r.src }} · {{ r.name }}">{{ r.name }}</td>
                 <td style="text-align: right"><span class="qbox">{{ r.qty }}</span></td><td>{{ r.unit }}</td><td style="text-align: right; white-space: nowrap">{{ r.kg }}</td>
-                <td class="newcol"><sc-for list="{{ r.used }}" as="u" hint-placeholder-count="1"><button class="lnk" onClick="{{ u.go }}" style="margin-right: 6px; font-size: 13px">{{ u.id }}</button></sc-for></td>
                 <td class="newcol" style="white-space: nowrap"><sc-if value="{{ r.canStart }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.start }}" style="height: 30px; padding: 0 10px; font-size: 12px">เริ่มมาตรการลด</button></sc-if> <sc-if value="{{ r.canEdit }}" hint-placeholder-val="{{ false }}"><button class="btns" onClick="{{ r.edit }}" title="จำลองว่ามีผู้แก้ข้อมูลการปล่อยรายการนี้ภายหลัง" style="height: 30px; padding: 0 10px; font-size: 12px">จำลองแก้ค่า</button></sc-if></td>
               </tr></sc-for></tbody>
             </table></div>
             <div class="lgpager"><span>จำนวนต่อหน้า</span><span style="font-weight: 500">12 ▾</span><span>{{ emRange }}</span><button onClick="{{ emPrev }}" disabled="{{ emPrevDis }}" aria-label="หน้าก่อน">‹</button><button onClick="{{ emNext }}" disabled="{{ emNextDis }}" aria-label="หน้าถัดไป">›</button></div>
-            <p style="margin: 0; font-size: 12px; color: #6B6B6B">หน้าเดิมของ CarbonCal (จำลองหน้าตา) · คอลัมน์พื้นเขียวอ่อน “ใช้ในมาตรการ” และปุ่ม “เริ่มมาตรการลด” คือส่วนที่เพิ่มเพื่อเชื่อมกับเมนูการลดก๊าซเรือนกระจก</p>
+            <p style="margin: 0; font-size: 12px; color: #6B6B6B">หน้าเดิมของ CarbonCal (จำลองหน้าตา) · คอลัมน์พื้นเขียวอ่อน (ปุ่ม “เริ่มมาตรการลด”) คือส่วนที่เพิ่มเพื่อเชื่อมกับเมนูการลดก๊าซเรือนกระจก</p>
           </div>
         </section>
       </sc-if>
@@ -2572,7 +2571,7 @@ class Component extends DCLogic {
   }
   TOURS() {
     const S = (m, t, d, go) => ({ m, t, d, go });
-    return {
+    const TT = {
       // แหล่งข้อมูลเดียวของคู่มือแดชบอร์ด: ใช้ทั้งรายการหัวข้อในแผงคู่มือ Spotlight และหมายเลขบนหน้าจอ
       // tg = ค่า data-tour ขององค์ประกอบจริง · tour:false = หัวข้อเลือกดูอย่างเดียว · split = ใช้เมื่อการ์ดไม่ได้อยู่ติดกัน
       dash: { t: 'ภาพรวม', nav: { screen: 'dash' }, spot: true, what: 'ดูภาพรวมว่าปล่อยก๊าซเรือนกระจกเท่าไหร่ ลดได้เท่าไหร่ เข้าใกล้เป้าหมายแค่ไหน และมีงานอะไรที่ต้องติดตาม',
@@ -2591,18 +2590,17 @@ class Component extends DCLogic {
           { id: 'dash-todo', tg: ['dash-todo'], m: 'd6', t: 'ตรวจ “สิ่งที่ต้องทำ”', d: 'รายการงานที่รอคุณดำเนินการตามบทบาทของคุณ กดรายการเพื่อเปิดมาตรการนั้นได้ทันที' },
           { id: 'dash-export', tg: ['dash-export'], m: '', tour: false, t: 'ส่งออกหน้าภาพรวม', d: 'ปุ่ม “ส่งออก” ใช้เก็บหน้าภาพรวมเป็นไฟล์ตามองค์กรย่อยที่เลือก ในต้นแบบนี้ปุ่มจะแสดงข้อความแจ้งแทนการดาวน์โหลด' }
         ] },
-      goals: { t: 'เป้าหมาย · รายการ', nav: { screen: 'ov', ovTab: 'goals' }, what: 'รวมเป้าหมายการลดขององค์กร เป้าหมายใช้ค่าฐานจากกิจกรรมที่กรอกไว้ในเมนูการปล่อย GHGs',
-        steps: [S('g1', 'ดูเป้าหมายทั้งหมด', 'แต่ละการ์ดบอกขอบเขต สถานะ ความคืบหน้า ช่องว่างที่ยังต้องลด ผลลดที่อนุมัติ/รอตรวจ และจำนวนมาตรการที่เชื่อม'),
-          S('g2', 'อ่านสถานะให้ถูก', '“ตามแผน” = ค่าจริงต่ำกว่าเส้นตรงจากปีฐานถึงปีเป้าหมาย “ช้ากว่าแผน” = ยังสูงกว่าเส้นนั้น'),
-          S('g3', 'เพิ่มเป้าหมายใหม่', 'กด “เพิ่มเป้าหมาย” แล้วเลือกกิจกรรมจากเมนูการปล่อย GHGs ระบบระบุขอบเขตและคำนวณค่าฐานให้เอง'),
-          S('g1', 'เปิดรายละเอียด', 'กดการ์ดเป้าหมายใดก็ได้เพื่อดูเส้นทางสู่เป้า โครงการ และมาตรการที่เกี่ยวข้อง', { screen: 'ov', ovTab: 'dash' })] },
-      goal: { t: 'เป้าหมาย · รายละเอียด', nav: { screen: 'ov', ovTab: 'dash' }, what: 'ตอบคำถามว่าเป้าหมายนี้จะถึงไหม ต้องลดอีกเท่าไร และใครกำลังช่วยลดอยู่',
-        steps: [S('o1', 'รู้ว่ากำลังดูเป้าหมายไหน', 'หัวหน้าแสดงรหัส สถานะ ขอบเขต และชื่อเป้าหมาย เปลี่ยนเป้าหมายได้จากช่องด้านขวา กด “เป้าหมายทั้งหมด” เพื่อกลับ'),
-          S('o2', 'ดูเส้นทางสู่เป้าหมาย', 'เส้นทึบคือค่าจริง เส้นประคือค่าคาดการณ์ ถ้าเส้นค่าจริงอยู่เหนือเส้นเป้าหมาย แปลว่าต้องเร่งลด'),
-          S('o3', 'ทำงานที่ค้าง', 'รายการงานที่เกี่ยวกับบทบาทของคุณ กดเพื่อเปิดมาตรการนั้น'),
-          S('o4', 'หาจุดที่ปล่อยมาก', 'สลับดูตามขอบเขตหรือองค์กรย่อย เพื่อรู้ว่าควรลดตรงไหนก่อน'),
-          S('o5', 'ดูโครงการที่ช่วยเป้าหมายนี้', 'แต่ละโครงการแสดงผลลดเทียบเป้า กดเพื่อเปิดโครงการ ถ้ายังไม่มี สร้างได้จากปุ่มในการ์ด'),
-          S('o6', 'ตรวจมาตรการที่เชื่อม', 'ตารางมาตรการพร้อมสถานะงาน สถานะผล และผลลด กดรหัสเพื่อเปิดรายละเอียด')] },
+      goals: { t: 'เป้าหมาย · รายการ', nav: { screen: 'ov', ovTab: 'goals' }, spot: true, what: 'รวมเป้าหมายการลดขององค์กร เป้าหมายใช้ค่าฐานจากกิจกรรมที่กรอกไว้ในเมนูการปล่อย GHGs',
+        steps: [{ id: 'goals-0', tg: ['tm-g1'], m: 'g1', t: 'ดูเป้าหมายทั้งหมด', d: 'แต่ละการ์ดบอกขอบเขต สถานะ ความคืบหน้า (คาดการณ์จากข้อมูล ม.ค.–ต.ค.) ส่วนที่ต้องลดเพิ่ม และผลลดอนุมัติ / รออนุมัติ กดการ์ดเพื่อเปิดรายละเอียด' },
+          { id: 'goals-1', tg: ['tm-g2'], m: 'g2', t: 'อ่านสถานะให้ถูก', d: '“ตามแผน” = ค่าคาดการณ์ทั้งปีต่ำกว่าเส้นตรงจากปีฐานถึงปีเป้าหมาย · “ช้ากว่าแผน” = สูงกว่าเส้นนั้น · ผลที่ขายเป็นคาร์บอนเครดิตแล้วไม่นับในเป้า' },
+          { id: 'goals-2', tg: ['tm-g3'], m: 'g3', t: 'เพิ่มเป้าหมายใหม่', d: 'กด “เพิ่มเป้าหมาย” แล้วเลือกกิจกรรมจากเมนูการปล่อย GHGs ระบบระบุขอบเขตและคำนวณค่าฐานให้ เลือกได้ว่าจะนับผลที่ขายเป็นเครดิตแล้วหรือผลจากการประมาณหรือไม่' }] },
+      goal: { t: 'เป้าหมาย · รายละเอียด', nav: { screen: 'ov', ovTab: 'dash' }, spot: true, what: 'ตอบคำถามว่าเป้าหมายนี้จะถึงไหม ต้องลดอีกเท่าไร และใครกำลังช่วยลดอยู่',
+        steps: [{ id: 'goal-0', tg: ['tm-o1'], m: 'o1', t: 'รู้ว่ากำลังดูเป้าหมายไหน', d: 'รหัส สถานะ ขอบเขต และชื่อเป้าหมาย เปลี่ยนเป้าหมายได้จากช่องด้านขวา แถบด้านล่างสรุปผลลดอนุมัติ / รออนุมัติ และความคืบหน้าที่คาดการณ์จากข้อมูล ม.ค.–ต.ค.' },
+          { id: 'goal-1', tg: ['tm-o2'], m: 'o2', t: 'ดูเส้นทางสู่เป้าหมาย', d: 'เส้นประสีฟ้าคือจากปีฐานไปยังค่าคาดการณ์ทั้งปี 2026 · เส้นส้มคือเส้นทางสู่เป้า · เส้นเทาคือถ้าไม่ทำเพิ่ม · เส้นเขียวคือถ้าทำตามแผนทั้งหมด' },
+          { id: 'goal-2', tg: ['tm-o3'], m: 'o3', t: 'ทำงานที่ค้าง', d: 'งานที่รอคุณตามบทบาท เช่น ผลต้องทบทวน หรือค่าฐานรออนุมัติ กดเพื่อเปิดมาตรการนั้น' },
+          { id: 'goal-3', tg: ['tm-o4'], m: 'o4', t: 'หาจุดที่ปล่อยมาก', d: 'สลับดูตามขอบเขตหรือองค์กรย่อย ช่วง ม.ค.–ต.ค. 2026 เพื่อรู้ว่าควรลดตรงไหนก่อน' },
+          { id: 'goal-4', tg: ['tm-o5'], m: 'o5', t: 'ดูโครงการที่ช่วยเป้าหมายนี้', d: 'แต่ละโครงการแสดงผลลดที่อนุมัติเทียบเป้าของโครงการ กดเพื่อเปิดโครงการ' },
+          { id: 'goal-5', tg: ['tm-o6'], m: 'o6', t: 'ตรวจมาตรการที่เชื่อม', d: 'ตารางมาตรการพร้อมสถานะงาน สถานะ และผลลดอนุมัติ / รออนุมัติ กดรหัสเพื่อเปิดรายละเอียด' }] },
       plist: { t: 'โครงการ · รายการ', nav: { screen: 'proj', pTab: 'list' }, what: 'โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด เป็นแกนหลักของการลดในระบบ',
         steps: [S('l1', 'ดูโครงการทั้งหมด', 'แต่ละการ์ดบอกการยื่น (T-VER หรือบันทึกในระบบ) สถานะ และผลลดที่อนุมัติเทียบเป้าโครงการ'),
           S('l2', 'อ่านตัวเลขในการ์ด', 'ความคืบหน้างาน (ทำไปกี่ %) แยกจากผลลด จำนวนมาตรการ และจำนวนแผนจำลองของโครงการ'),
@@ -2622,30 +2620,30 @@ class Component extends DCLogic {
           S('s5', 'เลือกสูตรความคุ้มค่า', 'เลือกได้ 4 สูตร: ระยะคืนทุน ต้นทุนต่อตัน (ไม่คิดลด/คิดลด) และ NPV ทุกตัวเลขบนหน้าคำนวณใหม่ตามสูตรที่เลือก', { simStep: 3 }),
           S('s6', 'ขั้นที่ 4 · รวมเป็นแผน', 'เลือกแผนที่จะแก้ กดชิปทางเลือกเพื่อใส่หรือเอาออก ระบบคำนวณผลรวมจริง (ไม่บวกซ้ำส่วนที่ลดซ้อนกัน) แล้วเทียบกับเป้าหมายองค์กร', { simStep: 4 }),
           S('s7', 'เปรียบเทียบแผน', 'ติ๊กแผนอย่างน้อย 2 แผนเพื่อดูตารางเทียบผลลด เงินลงทุน ความคุ้มค่า และว่าถึงเป้าหรือยัง', { simStep: 4 })] },
-      ptv: { t: 'โครงการ · การยื่น T-VER', nav: { screen: 'proj', pTab: 'tv' }, what: 'ติดตามขั้นตอนการยื่นโครงการเข้า T-VER ซึ่งต้องผ่านผู้ทวนสอบที่ขึ้นทะเบียนกับ อบก.',
-        steps: [S('t1', 'เลือกว่าจะยื่นหรือไม่', 'ถ้ายังไม่ยื่น กด “เปลี่ยนเป็นยื่น T-VER” ถ้ายื่นแล้ว ใช้ “ร่างรายงานยื่น อบก.” เพื่อเตรียมเอกสาร'),
-          S('t2', 'ดูว่าอยู่ขั้นไหน', '5 ขั้น: แจ้งความประสงค์ → ผู้ทวนสอบตรวจคำขอ → อบก. พิจารณา → เก็บผลลดจริง → รับรองคาร์บอนเครดิต วงสีเขียวคือขั้นที่ผ่านแล้วหรือขั้นปัจจุบัน')] },
-      meas: { t: 'มาตรการลด', nav: { screen: 'meas' }, what: 'มาตรการคือสิ่งที่องค์กรทำเพื่อลด และต้องผูกกับกิจกรรมอย่างน้อย 1 รายการ ระบบเทียบข้อมูลการปล่อยก่อนและหลังทำมาตรการ ส่วนที่ลดลงคูณตัวคูณการปล่อยคือผลลด',
-        steps: [S('m1', 'เพิ่มมาตรการ', 'กด “เพิ่มมาตรการ” แล้วทำ 3 ขั้น: เลือกกิจกรรม → กรอกข้อมูลมาตรการ → ยืนยันค่าฐานหรือเริ่มจากแท่งกิจกรรมในหน้าภาพรวม ระบบเลือกกิจกรรมให้'),
-          S('m2', 'กรองตามสถานะ', 'กดชิป เช่น “ค่าฐานรออนุมัติ” หรือ “ผลรออนุมัติ” เพื่อดูเฉพาะกลุ่ม ใช้ช่องค้นหาและตัวกรององค์กร/เป้าหมายได้'),
-          S('m3', 'อ่านสรุป', 'ผลอนุมัติแล้วนับในเป้าหมาย ผลรออนุมัติยังไม่นับ เดือนที่รอข้อมูลคือเดือนที่ข้อมูลการปล่อยยังไม่อนุมัติ ระบบไม่ถือว่าเป็นศูนย์'),
-          S('m4', 'เปิดมาตรการ', 'กดรหัสเพื่อดูผลรายเดือนค่าฐานและกิจกรรมที่ผูก แถบสีบอกว่าอยู่ขั้นไหนจาก 5 ขั้น', { screen: 'mdet' })] },
-      res: { t: 'ผลการติดตาม', nav: { screen: 'res' }, what: 'ผลลดรายเดือนที่ระบบคำนวณไว้แล้วจากข้อมูลการปล่อยที่อนุมัติ ผู้ดูแลระบบเลือกหลายแถวแล้วอนุมัติครั้งเดียว ผลที่อนุมัติแล้วถูกล็อก',
-        steps: [S('', 'กรองตามสถานะผล', 'รออนุมัติ = แบบร่าง ถูกปฏิเสธ หรือต้องทบทวน · รอข้อมูล = ข้อมูลการปล่อยเดือนนั้นยังไม่อนุมัติ จึงไม่นับในยอด'),
-          S('', 'อนุมัติหลายแถว', 'ติ๊กแถวแล้วกด “อนุมัติที่เลือก” ผู้สร้างมาตรการอนุมัติผลของตัวเองไม่ได้'),
-          S('', 'ดูการคำนวณและค่าปรับพิเศษ', 'กดเดือนเพื่อดูค่าฐานที่ปรับแล้ว ปริมาณจริง ตัวคูณการปล่อย และผลลด ถ้ามีเหตุการณ์พิเศษ ให้เพิ่มค่าปรับพิเศษพร้อมเหตุผลก่อนอนุมัติ')] },
-      mdet: { t: 'รายละเอียดมาตรการ', nav: { screen: 'mdet' }, what: 'ผลลดรายเดือนของมาตรการหนึ่งรายการค่าฐานที่ใช้ กิจกรรมที่ผูก และประวัติการอนุมัติ',
-        steps: [S('x1', 'กลับไปที่รายการ', 'กด “มาตรการทั้งหมด” เพื่อกลับ'),
-          S('x2', 'สถานะและปุ่มหลัก', 'ใต้ชื่อมีสถานะค่าฐานและสถานะผล ผู้ใช้กด “ส่งอนุมัติค่าฐาน” ผู้ดูแลระบบกด “อนุมัติค่าฐาน” ได้ครั้งเดียว'),
-          S('x3', 'มาตรการนี้อยู่ขั้นไหน', '5 ขั้น: สร้างมาตรการ → ยืนยันค่าฐาน → ติดตามผลรายเดือน → อนุมัติผล → ล็อกแล้ว'),
-          S('x4', 'สลับดูส่วนต่างๆ', 'แท็บผลรายเดือน ค่าฐาน และกิจกรรมที่ผูก ข้อมูลมาตรการ และประวัติ')] },
+      ptv: { t: 'โครงการ · การยื่น T-VER', nav: { screen: 'proj', pTab: 'tv' }, spot: true, what: 'ติดตามขั้นตอนการยื่นโครงการเข้า T-VER ซึ่งต้องผ่านผู้ทวนสอบที่ขึ้นทะเบียนกับ อบก.',
+        steps: [{ id: 'ptv-0', tg: ['tm-t1'], m: 't1', t: 'เลือกว่าจะยื่นหรือไม่', d: 'ถ้ายังไม่ยื่น กด “เปลี่ยนเป็นยื่น T-VER” ถ้ายื่นแล้ว ระบบช่วยเตรียมข้อมูลผลลดรายเดือนสำหรับเอกสาร · มาตรการแบบประมาณทางวิศวกรรมใช้ยื่นไม่ได้' },
+          { id: 'ptv-1', tg: ['tm-t2'], m: 't2', t: 'ดูว่าอยู่ขั้นไหน', d: '5 ขั้น: จัดทำเอกสารโครงการ (PDD) → ตรวจสอบความใช้ได้โดย VVB → ขึ้นทะเบียนกับ อบก. → ติดตามผลและทวนสอบ → อบก. รับรองคาร์บอนเครดิต' }] },
+      meas: { t: 'มาตรการลด', nav: { screen: 'meas' }, spot: true, what: 'มาตรการคือสิ่งที่องค์กรทำเพื่อลด และต้องผูกกับกิจกรรมอย่างน้อย 1 รายการ ระบบเทียบข้อมูลการปล่อยก่อนและหลังทำมาตรการ ส่วนที่ลดลงคูณตัวคูณการปล่อยคือผลลด',
+        steps: [{ id: 'meas-0', tg: ['meas-add'], m: 'm1', t: 'เพิ่มมาตรการ', d: 'กด “เพิ่มมาตรการ” แล้วทำ 3 ขั้น: เลือกกิจกรรม → กรอกข้อมูลมาตรการ → ยืนยันค่าฐาน · 1 กิจกรรมมีได้ 1 มาตรการ' },
+          { id: 'meas-1', tg: ['tm-m2'], m: 'm2', t: 'กรองตามสถานะ', d: 'ชิป 6 สถานะเป็นชุดเดียวกับการ์ดสถานะในหน้าภาพรวม ผลรวมทุกชิปเท่ากับ “ทั้งหมด” ใช้ร่วมกับช่องค้นหาและตัวกรององค์กรย่อย / เป้าหมายได้' },
+          { id: 'meas-2', tg: ['tm-m3'], m: 'm3', t: 'อ่านสรุป', d: 'ผลอนุมัติแล้วนับในเป้าหมาย ผลรออนุมัติยังไม่นับ เดือนที่รอข้อมูลไม่ถือว่าเป็นศูนย์ ตัวเลขเปลี่ยนตามตัวกรอง' },
+          { id: 'meas-3', tg: ['meas-table'], m: 'm4', t: 'เปิดมาตรการ', d: 'กดรหัสเพื่อดูรายละเอียด แถบสีบอกขั้นของมาตรการ ป้าย “ยังไม่เริ่มใช้งาน” แสดงแยกจากสถานะ' }] },
+      res: { t: 'ผลการติดตาม', nav: { screen: 'res' }, spot: true, what: 'ผลลดรายเดือนที่ระบบคำนวณไว้แล้วจากข้อมูลการปล่อยที่อนุมัติ ผู้ดูแลระบบเลือกหลายแถวแล้วอนุมัติครั้งเดียว ผลที่อนุมัติแล้วถูกล็อก',
+        steps: [{ id: 'res-0', tg: ['res-sum'], m: '', t: 'ตัวเลขสรุป', d: 'รออนุมัติ ต้องทบทวน รอข้อมูล และอนุมัติแล้ว (นับในเป้า) นับเป็นเดือน ตัวเลข “รออนุมัติ” เท่ากับจำนวนแถวในแท็บรออนุมัติ' },
+          { id: 'res-1', tg: ['res-bulk'], m: '', t: 'อนุมัติหลายเดือน', d: 'ติ๊กแถวแล้วกด “อนุมัติที่เลือก” ทำได้เฉพาะผู้อนุมัติ และผู้สร้างมาตรการอนุมัติผลของตัวเองไม่ได้' },
+          { id: 'res-2', tg: ['res-table'], m: '', t: 'ตรวจทีละเดือน', d: 'กดเดือนเพื่อดูการคำนวณทีละขั้น เดือนต้องทบทวนแสดงค่าที่ล็อกกับค่าใหม่คู่กัน ผู้อนุมัติเลือก “ใช้ค่าใหม่” หรือ “คงค่าเดิม” พร้อมเหตุผล' }] },
+      mdet: { t: 'รายละเอียดมาตรการ', nav: { screen: 'mdet' }, spot: true, what: 'ผลลดรายเดือนของมาตรการหนึ่งรายการค่าฐานที่ใช้ กิจกรรมที่ผูก และประวัติการอนุมัติ',
+        steps: [{ id: 'mdet-0', tg: ['tm-x1'], m: 'x1', t: 'กลับไปที่รายการ', d: 'กด “มาตรการทั้งหมด” เพื่อกลับไปที่รายการ' },
+          { id: 'mdet-1', tg: ['tm-x2'], m: 'x2', t: 'ตัวเลขและปุ่มหลัก', d: 'ป้ายสถานะ ผลอนุมัติ / รออนุมัติ บรรทัดที่บอกว่าผลอนุมัติมาจากเดือนไหนบ้าง ส่วนประกอบของมาตรการ (ประมาณ) และปุ่มส่งหรืออนุมัติค่าฐานตามบทบาท' },
+          { id: 'mdet-2', tg: ['tm-x3'], m: 'x3', t: 'มาตรการนี้อยู่ขั้นไหน', d: '5 ขั้น: สร้างมาตรการ → ยืนยันค่าฐาน → ติดตามผลรายเดือน → อนุมัติผล → ล็อกแล้ว ข้อความด้านขวาบอกสิ่งที่ต้องทำต่อ' },
+          { id: 'mdet-3', tg: ['tm-x4'], m: 'x4', t: 'สลับดูส่วนต่างๆ', d: 'แท็บผลรายเดือน ค่าฐาน กิจกรรมที่ผูก ข้อมูลมาตรการ และประวัติ (เรียงใหม่ → เก่า)' }] },
       macc: { t: 'ความคุ้มค่า (MACC)', nav: { screen: 'macc' }, what: 'เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลดก๊าซ 1 ตัน เพื่อช่วยเลือกว่าควรทำอะไรก่อน',
         steps: [S('c1', 'เลือกสูตร', 'เลือกต้นทุนสุทธิต่อตันแบบไม่คิดลดหรือคิดลด สูตรที่ใช้แสดงใต้หัวหน้าเสมอ'),
           S('c2', 'อ่านกราฟ', 'แท่งใต้เส้น 0 = ได้เงินคืนมากกว่าที่ลงทุน ควรทำก่อน แท่งเหนือเส้น 0 = มีต้นทุน ความกว้างของแท่งคือปริมาณที่ลดได้ต่อปี'),
           S('c3', 'ดูตัวเลขในตาราง', 'เงินลงทุน อายุ ค่าใช้จ่ายเพิ่ม เงินประหยัด และบาทต่อตัน กดเลขลำดับเพื่อไฮไลต์แท่งเดียวกัน'),
           S('c4', 'รายการที่ยังไม่จัดอันดับ', 'มาตรการที่ข้อมูลยังไม่พอคำนวณ กดเพื่อดูเหตุผล')] },
       em: { t: 'ข้อมูลการปล่อยรายเดือน', nav: { screen: 'em' }, what: 'หน้าเดิมของ CarbonCal ที่เก็บข้อมูลการใช้พลังงานรายเดือน เป็นวัตถุดิบของผลลดและค่าฐานของเป้าหมาย',
-        steps: [S('', 'กรองข้อมูล', 'กรองตามองค์กรย่อย ประเภทข้อมูล และปี'), S('', 'คอลัมน์ “ใช้ในมาตรการ”', 'บอกว่ารายการนี้ถูกใช้คำนวณในมาตรการไหน กดเพื่อไปดู'), S('', 'เริ่มมาตรการลด', 'กด “เริ่มมาตรการลด” ที่แถวไฟฟ้าเพื่อสร้างมาตรการจากแหล่งนั้น')] },
+        steps: [S('', 'กรองข้อมูล', 'กรองตามองค์กรย่อย ประเภทข้อมูล และปี'), S('', 'เริ่มมาตรการลด', 'กด “เริ่มมาตรการลด” ที่แถวไฟฟ้าเพื่อสร้างมาตรการจากแหล่งนั้น')] },
       rep: { t: 'รายงาน', nav: { screen: 'rep' }, what: 'สรุปผลลดสำหรับใช้รายงาน แยกตามเป้าหมายและมาตรการ ใช้เฉพาะผลที่อนุมัติแล้ว',
         steps: [S('', 'วงจรรายงาน', 'ตั้งเป้า → ติดตามรายรอบ → รายงานประจำปี → ประเมินปลายรอบ'), S('', 'สรุปตามเป้าหมาย', 'ยอดรอตรวจแสดงไว้แต่ไม่รวมในรายงาน'), S('', 'รายการที่นับ', 'อ้างอิงรอบและเวอร์ชันที่อนุมัติ ตรวจย้อนกลับได้')] },
       wz: { t: 'ฟอร์มสร้างมาตรการ', nav: null, what: 'ผู้ใช้ทำเอง 3 ขั้น ที่เหลือระบบทำให้ หลังบันทึก ผู้ใช้บันทึกข้อมูลการปล่อยตามปกติทุกเดือน ไม่ต้องกรอกอะไรเพิ่มในมาตรการ',
@@ -2657,6 +2655,8 @@ class Component extends DCLogic {
       legacy: { t: 'หน้าเดิมของ CarbonCal', nav: null, what: 'หน้านี้เป็นหน้าเดิมของระบบ ต้นแบบนี้จำลองไว้เพื่อให้เห็นการเชื่อมกับเมนูการลดก๊าซเรือนกระจก',
         steps: [S('', 'กลับไปที่เมนูการลดก๊าซเรือนกระจก', 'ใช้เมนูด้านซ้าย หรือเลือกคู่มือของหน้าอื่นจากรายการด้านล่าง')] }
     };
+    ['plist', 'pov', 'psim'].forEach((k) => { const x = TT[k]; x.spot = true; x.steps = x.steps.map((s, i) => ({ ...s, id: k + '-' + i, tg: s.m ? ['tm-' + s.m] : [] })).filter((s) => s.tg.length); });
+    return TT;
   }
   vTut(c) {
     const s = c.s; const T = this.TOURS(); const key = this.tutKey(s); const tour = T[key];
@@ -2667,7 +2667,7 @@ class Component extends DCLogic {
     const list = isSpot ? topics : tour.steps;
     const i = tu.key === key ? Math.min(tu.i || 0, list.length - 1) : 0;
     const setT = (o) => this.setState({ tut: { ...tu, key, i, ...o } });
-    const st = list[i] || list[0]; const N = list.length;
+    const st = list[i] || list[0] || { t: tour.t, d: tour.what || '', m: '' }; const N = Math.max(1, list.length);
     const goStep = (k) => { const g = list[k].go; this.setState({ ...(g || {}), drawer: null, tut: { ...tu, key: g && g.screen && g.screen !== s.screen ? this.tutKey({ ...s, ...g }) : key, i: g && g.screen && g.screen !== s.screen ? 0 : k } }); };
     const oi = ORDER.indexOf(key); const nextKey = oi >= 0 && oi < ORDER.length - 1 ? ORDER[oi + 1] : null;
     const openTour = (k) => { const nv = T[k].nav; if (!nv) return; this.setState({ ...nv, drawer: null, wz: null, pForm: null, gForm: null, tut: { ...tu, open: true, key: k, i: 0 } }); };
@@ -2705,7 +2705,7 @@ class Component extends DCLogic {
   markSeen(scr) { const k = this.seenKey(scr); this._seen = { ...(this._seen || {}), [k]: true }; try { window.localStorage.setItem(k, '1'); } catch (e) { /* ไม่มี storage: จำไว้ในหน่วยความจำ */ } }
   spExpand(key, withTopicOnly) {
     const tour = this.TOURS()[key]; if (!tour || !tour.spot) return [];
-    const av = this.state.spAvail; const out = [];
+    const av = this.state.spAvKey === key ? this.state.spAvail : null; const out = [];
     tour.steps.forEach((x) => {
       if (x.tour === false && !withTopicOnly) return;
       const parts = this.state.spSplit && x.split ? x.split.map((p) => ({ ...p, grp: x.id })) : [x];
@@ -2717,16 +2717,26 @@ class Component extends DCLogic {
   spTopics(key) { return this.spExpand(key, true); }
   spIdx(list, id) { let i = list.findIndex((x) => x.id === id); if (i < 0) i = list.findIndex((x) => x.grp === id || (x.split && x.split.some((y) => y.id === id))); return i; }
   spCur() { const sp = this.state.spot; if (!sp) return null; const list = sp.mode === 'tour' ? this.spSteps(sp.key) : this.spTopics(sp.key); const i = this.spIdx(list, sp.id); return { sp, list, i, st: i >= 0 ? list[i] : null }; }
-  spEl(t) { try { const e = document.querySelector('[data-tour="' + t + '"]'); return e && e.getClientRects().length ? e : null; } catch (e) { return null; } }
+  // ตำแหน่งที่ไฮไลต์: data-tour ของการ์ดโดยตรง หรือ tm-<หมายเลขคู่มือ> = กล่องที่หมายเลขนั้นอยู่
+  SPX() { return { g1: 'ph+', l1: 'ph+', g2: 'up2', x1: 'up1', x3: 'up3', l2: 'line+', p2: 'line+' }; }
+  spEl(t) { try {
+    let e = null;
+    if (t.indexOf('tm-') === 0) { const id = t.slice(3); const a = document.querySelector('[data-tour-a="' + id + '"]'); if (!a) return null; const how = this.SPX()[id] || 'box';
+      if (how === 'box') e = a.closest('.lgcard, section.card, .ocard, .ph, .hdr, .lgsum, [role=tablist], .wzsec, .bulkbar');
+      else if (how === 'ph+') { const h = a.closest('.ph'); e = h && h.nextElementSibling; }
+      else if (how === 'line+') e = a.parentElement && a.parentElement.nextElementSibling;
+      else { e = a; for (let k = +how.slice(2); k > 0 && e; k--) e = e.parentElement; } }
+    else e = document.querySelector('[data-tour="' + t + '"]');
+    return e && e.getClientRects().length ? e : null; } catch (e) { return null; } }
   spEls(step) { return step.tg.map((t) => this.spEl(t)).filter(Boolean); }
   spScan(key) {
     // ใช้เฉพาะขั้นที่มีองค์ประกอบจริงบนหน้าจอ และแยกขั้นโครงการ/มาตรการเด่นเมื่อการ์ดไม่ได้อยู่แถวเดียวกัน
-    const tour = this.TOURS()[key]; if (!tour || !tour.spot || typeof document === 'undefined') return { spAvail: null, spSplit: false };
+    const tour = this.TOURS()[key]; if (!tour || !tour.spot || typeof document === 'undefined') return { spAvail: null, spSplit: false, spAvKey: key };
     const all = []; tour.steps.forEach((x) => { x.tg.forEach((t) => all.push(t)); (x.split || []).forEach((p) => p.tg.forEach((t) => all.push(t))); });
     const av = all.filter((t, k) => all.indexOf(t) === k && this.spEl(t));
     let split = false;
     tour.steps.forEach((x) => { if (x.split && x.tg.length > 1) { const r = x.tg.map((t) => this.spEl(t)).filter(Boolean).map((e) => e.getBoundingClientRect()); if (r.length > 1 && Math.abs(r[0].top - r[1].top) > 8) split = true; } });
-    return { spAvail: av, spSplit: split };
+    return { spAvail: av, spSplit: split, spAvKey: key };
   }
   spStart(mode, id, from) {
     const key = this.tutKey(this.state); const tour = this.TOURS()[key]; if (!tour || !tour.spot) return;
@@ -2751,11 +2761,12 @@ class Component extends DCLogic {
   }
   spAuto() {
     clearTimeout(this._spAutoT);
-    if (this.state.screen !== 'dash' || this.state.spot || this.isSeen('dash')) return;
+    const key = this.tutKey(this.state); const tour = this.TOURS()[key];
+    if (!tour || !tour.spot || this.state.spot || this.isSeen(key)) return;
     let n = 0;
     const tryIt = () => {
-      const s = this.state; if (s.screen !== 'dash' || s.spot || this.isSeen('dash') || s.wz || s.pForm || s.gForm) return;
-      if (this.spEl('dash-org') && this.spEl('dash-kpi')) this.spStart('tour', null, 'auto');
+      const s = this.state; if (this.tutKey(s) !== key || s.spot || this.isSeen(key) || s.wz || s.pForm || s.gForm || s.mrx || s.addP || s.rjx) return;
+      const st = tour.steps.find((x) => x.tour !== false); if (st && st.tg.every((g) => this.spEl(g))) this.spStart('tour', null, 'auto');
       else if (++n < 25) this._spAutoT = setTimeout(tryIt, 160);
     };
     this._spAutoT = setTimeout(tryIt, 250);
@@ -2869,7 +2880,7 @@ class Component extends DCLogic {
   componentDidUpdate(pp, ps) {
     const s = this.state; ps = ps || {};
     if (s.spot && (s.screen !== s.spot.screen || s.wz || s.pForm || s.gForm || s.pk || s.rv || s.lnk || s.addP)) { this.spClose('page'); return; }
-    if (s.screen === 'dash' && (ps.screen !== 'dash' || ps.role !== s.role)) this.spAuto();
+    const tk = this.tutKey(s) + '|' + s.role; if (tk !== this._lastTK) { this._lastTK = tk; this.spAuto(); }
     const k = s.spot ? s.spot.mode + ':' + s.spot.id + ':' + s.spSplit : ''; const pk = ps.spot ? ps.spot.mode + ':' + ps.spot.id + ':' + ps.spSplit : '';
     if (k && k !== pk) this.spGo();
     if (this._focusAfter) { const sels = this._focusAfter; this._focusAfter = null; setTimeout(() => { try { for (const q of sels) { const el = document.querySelector(q); if (el) { el.focus(); break; } } } catch (e) {} }, 30); }
@@ -4372,9 +4383,9 @@ class Component extends DCLogic {
         terms: [T('ถ้าไม่ทำเพิ่ม (BAU)', 'ปริมาณที่คาดว่าจะปล่อย ถ้าไม่ทำมาตรการอะไรเพิ่ม'), T('ค่าจริง', 'ตัวเลขจริงจากเมนูเป้าหมาย ไม่ถูกแก้ในหน้านี้'), T('ติ๊กไม่ได้', 'มาตรการที่ทำแล้วรวมอยู่ในค่าจริงแล้ว จึงไม่นับซ้ำ')],
         tip: 'ผลรวมของแผนอาจน้อยกว่าผลบวกทีละทางเลือก เพราะบางทางเลือกลดในส่วนเดียวกัน' },
       em: { t: 'ข้อมูลการปล่อยรายเดือน', what: 'หน้าเดิมของ CarbonCal ที่เก็บข้อมูลการใช้พลังงานรายเดือน ข้อมูลชุดนี้คือวัตถุดิบในการคำนวณผลลด',
-        steps: ['กรองตามองค์กร ปี กลุ่ม หรือสถานะ', 'คอลัมน์ “ใช้ในมาตรการ” บอกว่ารายการนี้ถูกใช้คำนวณที่ไหน กดเพื่อไปดู', 'กด “เริ่มมาตรการลด” เพื่อเริ่มสร้างมาตรการจากแหล่งนี้', 'ปุ่ม “จำลองแก้ค่า” ใช้ทดลองว่าถ้าข้อมูลถูกแก้ ระบบจะเตือนอย่างไร'],
+        steps: ['กรองตามองค์กร ปี กลุ่ม หรือสถานะ', 'กด “เริ่มมาตรการลด” เพื่อเริ่มสร้างมาตรการจากแหล่งนี้', 'ปุ่ม “จำลองแก้ค่า” ใช้ทดลองว่าถ้าข้อมูลถูกแก้ ระบบจะเตือนอย่างไร'],
         terms: [T('เวอร์ชัน', 'ทุกครั้งที่แก้ข้อมูล เลขเวอร์ชันจะเพิ่มขึ้น'), T('แบบร่าง', 'ข้อมูลที่ยังไม่อนุมัติ ใช้ส่งตรวจผลลดไม่ได้')],
-        tip: 'ส่วนที่เพิ่มจากหน้าเดิมมีแค่คอลัมน์ “ใช้ในมาตรการ” และปุ่มด้านขวา' },
+        tip: 'ส่วนที่เพิ่มจากหน้าเดิมมีแค่ปุ่มด้านขวา (เริ่มมาตรการลด)' },
       rep: { t: 'รายงานการลดก๊าซเรือนกระจก', what: 'สรุปผลลดสำหรับใช้รายงาน แยกตามเป้าหมายและมาตรการ',
         steps: ['ตารางแรกเป็นผลรวมแยกตามเป้าหมาย', 'ตารางที่สองบอกว่านับจากมาตรการไหน รอบไหน เวอร์ชันไหน'],
         terms: [T('อนุมัติแล้ว', 'นับรวมในรายงาน'), T('รออนุมัติ', 'แสดงแยก ไม่รวมในยอด')],
