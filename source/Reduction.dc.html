@@ -1165,8 +1165,27 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 
               <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
                 <div class="lgcard" style="flex: 2 1 min(620px, 100%); gap: 14px; padding: 22px 24px" aria-label="เส้นทางสู่เป้าหมาย">
-                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o2" hidden></span><sc-if value="{{ tm.o2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o2.cls }}" style="background: {{ tm.o2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o2.n }}">{{ tm.o2.n }}</span></sc-if>เส้นทางสู่เป้าหมาย</span><span style="font-size: 13px; color: #5B5B5B">เส้นทึบ = ค่าจริง · เส้นประ = ค่าคาดการณ์</span></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o2" hidden></span><sc-if value="{{ tm.o2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o2.cls }}" style="background: {{ tm.o2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o2.n }}">{{ tm.o2.n }}</span></sc-if>เส้นทางสู่เป้าหมาย</span></div>
+                  <sc-if value="{{ tj.ok }}" hint-placeholder-val="{{ true }}">
+                    <div style="display: flex; flex-direction: column; gap: 14px" aria-label="ความคืบหน้าสู่เป้าหมาย">
+                      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px"><strong style="font-size: 26px; font-weight: 700; color: #B26A00">ต้องลดอีก {{ tj.bar.remain }} <small style="font-size: 14px; font-weight: 500">tCO₂e</small></strong><span style="font-size: 14px; color: #3A4352">ลดแล้ว {{ tj.bar.done }} จาก {{ tj.bar.need }} tCO₂e ที่ต้องลด (<strong>{{ tj.bar.pct }}%</strong>)</span></div>
+                      <div style="position: relative; padding: 10px 0 0" role="img" aria-label="{{ tj.bar.aria }}">
+                        <div style="position: relative; height: 16px; border-radius: 999px; background: #E8ECF1; overflow: hidden"><span style="display: block; height: 100%; width: {{ tj.bar.w }}%; background: #0B9485; border-radius: 999px"></span></div>
+                        <span aria-hidden="true" style="position: absolute; left: 0; top: 4px; width: 4px; height: 28px; background: #041F3F; border-radius: 2px"></span>
+                        <span aria-hidden="true" style="position: absolute; left: {{ tj.bar.w }}%; top: 4px; width: 14px; height: 28px; margin-left: -7px; background: #FFFFFF; border: 3px solid #0B9485; border-radius: 7px; box-sizing: border-box"></span>
+                        <span aria-hidden="true" style="position: absolute; right: 0; top: 4px; width: 4px; height: 28px; background: #E0913F; border-radius: 2px"></span>
+                      </div>
+                      <div style="position: relative; height: 54px; font-size: 13px; color: #5B6577; line-height: 1.5">
+                        <span style="position: absolute; left: 0; top: 0; text-align: left"><strong style="color: #041F3F">ปีฐาน {{ tj.bar.by }}</strong><br>{{ tj.bar.base }} tCO₂e</span>
+                        <span style="position: absolute; left: {{ tj.bar.lw }}%; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap"><strong style="color: #0B7A6D">คาดการณ์ปี {{ tj.bar.ay }}</strong><br>{{ tj.bar.cur }} tCO₂e</span>
+                        <span style="position: absolute; right: 0; top: 0; text-align: right"><strong style="color: #B26A00">เป้าปี {{ tj.bar.ty }}</strong><br>{{ tj.bar.tv }} tCO₂e</span>
+                      </div>
+                      <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span>{{ tj.msg }}</span></div>
+                      <button type="button" class="lglink" onClick="{{ tjToggle }}" style="padding: 0; align-self: flex-start">{{ tjToggleL }}</button>
+                    </div>
+                  </sc-if>
                   <sc-if value="{{ tj.notOk }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 0; text-align: center; color: #6B6B6B">{{ tj.msg }}</p></sc-if>
+                  <sc-if value="{{ tjOpen }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid #E6E6E6">
                   <sc-if value="{{ tj.ok }}" hint-placeholder-val="{{ true }}">
                     <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px"><sc-for list="{{ tj.leg }}" as="l" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; border-top: 3px {{ l.st }} {{ l.col }}"></span>{{ l.l }}</span></sc-for></div>
                     <div style="display: flex; gap: 10px; padding-top: 12px">
@@ -1184,8 +1203,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                         <div style="position: relative; height: 18px"><sc-for list="{{ tj.xt }}" as="x" hint-placeholder-count="6"><span style="position: absolute; left: {{ x.left }}%; transform: translateX(-50%); font-size: 12px; color: #5B5B5B">{{ x.l }}</span></sc-for></div>
                       </div>
                     </div>
-                    <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span>{{ tj.msg }}</span></div>
                   </sc-if>
+                  </div></sc-if>
                 </div>
                 <div class="lgcard" style="flex: 1 1 300px; gap: 12px; padding: 22px 24px" aria-label="สิ่งที่ต้องทำ">
                   <div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 16px; font-weight: 600; flex: 1; display: flex; gap: 8px; align-items: center"><span data-tour-a="o3" hidden></span><sc-if value="{{ tm.o3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o3.cls }}" style="background: {{ tm.o3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o3.n }}">{{ tm.o3.n }}</span></sc-if>สิ่งที่ต้องทำ</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ ov.tdBg }}; color: {{ ov.tdFg }}">{{ todoN }} รายการ</span></div>
@@ -3830,6 +3849,7 @@ class Component extends DCLogic {
     // ----- เป้าหมายและภาพรวม -----
     const ovTab = s.ovTab === 'dash' ? 'dash' : 'goals';
     out.ovBack = () => this.setState({ ovTab: 'goals' });
+    out.tjOpen = !!s.tjOpen; out.tjToggle = () => this.setState({ tjOpen: !s.tjOpen }); out.tjToggleL = s.tjOpen ? 'ซ่อนเส้นทางโดยละเอียด ▴' : 'ดูเส้นทางโดยละเอียด (กราฟเส้น) ▾';
     out.ovTabs = [['dash', 'แดชบอร์ดเป้าหมาย'], ['goals', 'รายการเป้าหมาย']].map(([k, l]) => ({ l, ...tabBtn(ovTab === k), go: () => this.setState({ ovTab: k }) }));
     out.ovDash = ovTab === 'dash'; out.ovGoals = ovTab === 'goals';
     const tg = c.G.find((g) => g.code === s.tSel) || c.G[0];
@@ -4375,8 +4395,10 @@ class Component extends DCLogic {
     const xt = []; for (let yy = by; yy <= ty; yy++) xt.push({ left: (X(yy) / 10).toFixed(2), l: String(yy) });
     const yt = [hi, (hi + lo) / 2, lo].map((v) => ({ top: (Y(v) / 3).toFixed(2), l: this.f(v, d) }));
     const gap = planV === null ? null : planV - tv;
+    const need = g.base - tv, doneV = g.base - g.actual, remV = Math.max(0, g.actual - tv); const pctV = need > 0 ? Math.min(100, Math.max(0, doneV / need * 100)) : 0;
+    const bar = { by: String(by), ay: String(ay), ty: String(ty), base: this.f(g.base, d), cur: this.f(g.actual, d), tv: this.f(tv, d), need: this.f(need, d), done: this.f(Math.max(0, doneV), d), remain: this.f(remV, d), pct: this.f(pctV, 0), w: pctV.toFixed(1), lw: Math.min(86, Math.max(14, pctV)).toFixed(1), aria: 'ปีฐาน ' + this.f(g.base, d) + ' คาดการณ์ ' + ay + ' ' + this.f(g.actual, d) + ' เป้า ' + ty + ' ' + this.f(tv, d) + ' ลดแล้ว ' + this.f(pctV, 0) + ' เปอร์เซ็นต์ของที่ต้องลด' };
     const msg = planV === null ? 'ปี ' + ty + ' ยังไม่มีจำนวนพนักงาน จึงคำนวณค่าต่อคนไม่ได้' : (gap > 0 ? 'ถ้าทำตามแผนทั้งหมด ปี ' + ty + ' จะอยู่ที่ ' + this.f(planV, d) + ' ' + g.unit + ' ยังขาดอีก ' + this.f(gap, d) + ' จากเป้า ' + this.f(tv, d) : 'ถ้าทำตามแผนทั้งหมด จะถึงเป้าปี ' + ty);
-    return { ok: true, notOk: false, msg, gapBad: gap !== null && gap > 0, unit: g.unit, title: g.code + ' · ' + g.name,
+    return { ok: true, notOk: false, bar, msg, gapBad: gap !== null && gap > 0, unit: g.unit, title: g.code + ' · ' + g.name,
       pTarget: P([[by, g.base], [ty, tv]]), pActual: P([[by, g.base], [ay, g.actual]]), pBau: bauV === null ? 'M0 0' : P([[ay, g.actual], [ty, bauV]]), pPlan: planV === null ? 'M0 0' : P([[ay, g.actual], [ty, planV]]),
       pts, xt, yt, leg: [['ปีฐาน → คาดการณ์ทั้งปี ' + ay + ' (จากข้อมูล ' + this.perL(ay) + ')', '#2E7BB8', 'dotted'], ['เส้นทางสู่เป้าหมาย', '#E0913F', 'dashed'], ['ถ้าไม่ทำเพิ่ม', '#9E9E9E', 'dashed'], ['ถ้าทำตามแผนทั้งหมด', '#0B9485', 'dashed']].map(([l, col, st]) => ({ l, col, st })) };
   }
