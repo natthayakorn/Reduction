@@ -3370,7 +3370,7 @@ class Component extends DCLogic {
     if (m.bl.sub) hist.push({ t: m.bl.sub.at, d: 'ส่งอนุมัติค่าฐานโดย ' + m.bl.sub.by });
     if (m.bl.app) hist.push({ t: m.bl.app.at, d: 'อนุมัติค่าฐานโดย ' + m.bl.app.by });
     if (m.bl.rej) hist.push({ t: m.bl.rej.at, d: 'ตีกลับค่าฐานโดย ' + m.bl.rej.by + ' · ' + m.bl.rej.note });
-    Object.keys(m.res || {}).sort().forEach((ym) => { const r = m.res[ym]; hist.push({ t: r.at, d: (r.st === 'APPROVED' ? 'อนุมัติและล็อกผลเดือน ' : 'ปฏิเสธผลเดือน ') + this.mL(ym) + ' โดย ' + r.by + (r.lock ? ' · ' + this.f(r.lock.kg, 2) + ' kgCO₂e · EF ' + r.lock.ef : '') }); });
+    Object.keys(m.res || {}).sort().forEach((ym) => { const r = m.res[ym]; hist.push({ t: r.at, d: (r.st === 'APPROVED' ? 'อนุมัติและล็อกผลเดือน ' : 'ปฏิเสธผลเดือน ') + this.mL(ym) + ' โดย ' + r.by + (r.lock ? ' · ' + this.f(r.lock.kg, 2) + ' kgCO₂e · ตัวคูณการปล่อย ' + r.lock.ef : '') }); });
     Object.keys(m.nra || {}).forEach((ym) => { const x = m.nra[ym]; hist.push({ t: x.on || '—', d: 'เพิ่มค่าปรับพิเศษ ' + this.mL(ym) + ' ' + (x.qty > 0 ? '+' : '') + x.qty + ' · ' + x.note + ' โดย ' + x.by }); });
     Object.keys(s.emEdits).forEach((id) => { const e = s.emEdits[id]; if (a.rows.some((r) => (r.emIds || []).includes(id) || (r.lock && r.lock.emV[id]))) hist.push({ t: e.at, d: 'ข้อมูลการปล่อยเดือน ' + this.mL(c.emMap[id] ? c.emMap[id].ym : '2026-01') + ' ถูกแก้ (ครั้งที่ ' + e.v + ') โดย ' + e.by + ' · ' + e.note + ' → ผลเดือนนั้นติดป้าย “ต้องทบทวน”' }); });
     const F = m.fin; const exp = a.exp;
