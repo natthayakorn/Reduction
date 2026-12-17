@@ -430,37 +430,44 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .wf-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .wf-box>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#F7F8FA}
 @media (max-width:480px){.sttiles{grid-template-columns:minmax(0,1fr)!important}.sttile .pill2{white-space:normal}}
-.sm{position:relative;--lw:150px;--gut:34px;min-width:560px;padding-top:4px}
-.sm-hl{position:absolute;top:0;bottom:0;left:calc(var(--lw) + var(--gut) + (100% - var(--lw) - var(--gut)) * var(--i) / var(--n));width:calc((100% - var(--lw) - var(--gut)) / var(--n));background:#EEF1F5;border-radius:8px;pointer-events:none;z-index:0}
-.sm-row{position:relative;z-index:1;display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;padding:14px 0;border-top:1px solid #EEF0F3}
-.sm>.sm-row:first-of-type{border-top:0}
-.sm-name{display:flex;flex-direction:column;gap:2px;padding-right:10px;min-width:0}
-.sm-name strong{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.gb{min-width:640px;padding-top:4px}
+.gb-in{display:flex;align-items:flex-start}
+.gb-g{flex:0 0 88px;position:relative;display:flex;flex-direction:column}
+.gb-unit{position:absolute;top:0;right:8px;font-size:11px;color:#9AA3B2}
+.gb-gt{position:relative}
+.gb-gt span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:#9AA3B2;font-variant-numeric:tabular-nums}
+.gb-axs{height:46px}
+.gb-trl{height:28px;line-height:28px;font-size:13px;color:#5B6472;white-space:nowrap}
+.gb-cw{position:relative;flex:1;min-width:0}
+.gb-lines{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0}
+.gb-ln{position:absolute;left:0;right:0;border-top:1px dashed #EEF0F3}
+.gb-ln:first-child{border-top:1px solid #CBD2DA}
+.gb-cols{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.gb-col{cursor:pointer;display:flex;flex-direction:column;align-items:stretch;border-radius:8px;min-width:0}
+.gb-col[data-on="true"]{background:rgba(4,31,63,.06)}
+.gb-col:hover{background:rgba(4,31,63,.04)}
+.gb-col[data-on="true"]:hover{background:rgba(4,31,63,.06)}
+.gb-up,.gb-dn{display:flex;justify-content:center;gap:3px}
+.gb-up{align-items:flex-end}
+.gb-dn{align-items:flex-start}
+.gb-slot{position:relative;width:var(--bw);height:100%;flex:0 0 var(--bw)}
+.gb-b{position:absolute;left:0;width:100%;border:0;padding:0;border-radius:3px 3px 0 0;cursor:pointer}
+.gb-up .gb-b{bottom:0}
+.gb-dn .gb-b{top:0;background:#F2B48A;border-radius:0 0 3px 3px}
+.gb-b:focus-visible{outline:2px solid #0B9485;outline-offset:1px}
+.gb-v,.gb-nv{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none}
+.gb-v{bottom:100%;margin-bottom:3px;color:#1F6B55}
+.gb-nv{top:100%;margin-top:2px;color:#B54708}
+.gb-hide{display:none}
+.gb-b:hover .gb-hide,.gb-b:focus-visible .gb-hide{display:block;z-index:3;background:#fff;padding:0 2px;border-radius:3px}
+.gb-ax{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:0}
+.gb-m{border:0;background:transparent;font:inherit;font-size:13px;color:#041F3F;cursor:pointer;padding:2px 4px;border-radius:4px}
+.gb-m:focus-visible{outline:2px solid #0B9485}
+.gb-tt{height:28px;line-height:28px;text-align:center;font-size:12px;color:#5B6472;font-variant-numeric:tabular-nums}
 .sm-dot{display:inline-block;width:10px;height:10px;border-radius:999px;flex:0 0 auto}
-.sm-tot{font-size:13px;color:#1F6B55}
-.sm-plot{position:relative;display:grid;grid-template-columns:var(--gut) minmax(0,1fr)}
-.sm-g{position:absolute;left:var(--gut);right:0;border-top:1px dashed #EEF0F3;pointer-events:none}
-.sm-g0{border-top:1px solid #CBD2DA}
-.sm-gut{position:relative}
-.sm-gut span{position:absolute;right:6px;transform:translateY(-50%);font-size:11px;color:#9AA3B2;font-variant-numeric:tabular-nums}
-.sm-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
-.sm-c{border:0;background:transparent;padding:0;font:inherit;color:#041F3F;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;border-radius:6px}
-.sm-c:hover{background:rgba(4,31,63,.04)}
-.sm-c:focus-visible{outline:2px solid #0B9485;outline-offset:1px}
-.sm-up{display:flex;align-items:flex-end;justify-content:center;width:100%}
-.sm-dn{display:flex;flex-direction:column;align-items:center;width:100%}
-.sm-bar{position:relative;display:block;width:44%;max-width:28px;border-radius:3px 3px 0 0}
-.sm-v{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;font-weight:700;color:#1F6B55;white-space:nowrap}
-.sm-nb{background:#F2B48A;border-radius:0 0 3px 3px}
-.sm-nv{font-size:12px;font-weight:700;color:#B54708;white-space:nowrap;margin-top:2px}
-.sm-ax,.sm-tr{padding:6px 0;border-top:0}
-.sm-ax{border-top:1px solid #CBD2DA}
-.sm-m{padding:4px 0}
-.sm-trl{font-size:13px;color:#5B6472}
-.sm-tv{text-align:center;font-size:12px;color:#5B6472;font-variant-numeric:tabular-nums}
-.sm-cp{display:flex;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0}
+.sm-cp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:48px;padding:8px 0;margin-top:8px;border-top:1px solid #EEF0F3}
 .sm-cpt{font-size:14px;color:#3A4352;display:flex;align-items:center;gap:6px}
-@media (max-width:767px){.sm{--lw:0px}.sm-row{grid-template-columns:minmax(0,1fr);gap:8px}.sm-cp{display:flex}.sm-ax .sm-name:empty{display:none}.sm-name,.sm-cp{position:sticky;left:0;width:calc(100vw - 72px);max-width:100%;flex-wrap:wrap}.sm-name{z-index:2}}
+@media (max-width:767px){.gb .sm-cp{position:sticky;left:0;width:calc(100vw - 160px);max-width:100%}}
 @media (max-width:1100px){.mchart{flex-direction:column}.mc-det{flex:1 1 auto;border-left:0;border-top:1px solid #E3E6EB}}
 @media (max-width:700px){.scg2{grid-template-columns:minmax(0,1fr)}.sc2{padding:16px}.mc-main{padding:16px}.mc-det{padding:16px}}
 
@@ -707,34 +714,21 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div>
                 <sc-if value="{{ db.hasLeg }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #3A4352"><sc-for list="{{ db.vLeg }}" as="l" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 4px"><sc-if value="{{ l.two }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.a }}"></span></sc-if><sc-if value="{{ l.b }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.b }}"></span></sc-if><span style="margin-left: 2px">{{ l.l }}</span></span></sc-for></div></sc-if>
                 <sc-if value="{{ db.isBA }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; background: #F4F6F8; font-size: 13px; color: #3A4352; line-height: 1.6"><span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; flex: 0 0 auto"><span style="width: 7px; height: 22px; background: #F2C3BB; border-radius: 1px"></span><span style="width: 7px; height: 16px; background: #D45A48; border-radius: 1px"></span></span><span>ในแต่ละเดือน <strong>แท่งซ้าย (สีอ่อน)</strong> = ถ้าไม่ทำมาตรการ · <strong>แท่งขวา (สีเข้ม)</strong> = ปล่อยจริงหลังมีมาตรการ · ส่วนต่างของสองแท่งคือที่ลดได้</span></div></sc-if>
-<sc-if value="{{ db.isRedV }}" hint-placeholder-val="{{ false }}"><div class="mc-scroll"><div class="sm" style="--n: {{ db.sm2.n }}; --i: {{ db.sm2.i }}" role="group" aria-label="ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต">
-                  <span class="sm-hl" aria-hidden="true"></span>
-                  <sc-for list="{{ db.sm2.a }}" as="r" hint-placeholder-count="2">
-                      <sc-if value="{{ r.isChart }}" hint-placeholder-val="{{ true }}"><div class="sm-row">
-                        <span class="sm-name"><strong><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.l }}</strong><span class="sm-tot">{{ r.tL }}</span></span>
-                        <span class="sm-plot" style="height: {{ r.plotH }}">
-                          <span class="sm-g" style="top: {{ r.g1 }}"></span><span class="sm-g" style="top: {{ r.g2 }}"></span><span class="sm-g sm-g0" style="top: {{ r.g0 }}"></span>
-                          <span class="sm-gut"><span style="top: {{ r.g1 }}">{{ r.t1 }}</span><span style="top: {{ r.g2 }}">{{ r.t2 }}</span></span>
-                          <span class="sm-cols">
-                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="10"><button class="sm-c" aria-pressed="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}"><span class="sm-up" style="height: {{ c.upH }}"><sc-if value="{{ c.hasPos }}" hint-placeholder-val="{{ false }}"><span class="sm-bar" style="height: {{ c.posH }}; background: {{ r.col }}"><span class="sm-v">{{ c.posL }}</span></span></sc-if></span><span class="sm-dn" style="height: {{ c.dnH }}"><sc-if value="{{ c.hasNeg }}" hint-placeholder-val="{{ false }}"><span class="sm-bar sm-nb" style="height: {{ c.negBarH }}"></span><span class="sm-nv">{{ c.negL }}</span></sc-if></span></button></sc-for>
-                      </span>
-                        </span></div></sc-if>
-                      <sc-if value="{{ r.isCompact }}" hint-placeholder-val="{{ false }}"><div class="sm-row sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><sc-if value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></sc-if></div></sc-if>
-                    </sc-for>
-                  <sc-if value="{{ db.sm2.hasAxis }}" hint-placeholder-val="{{ true }}"><div class="sm-row sm-ax"><span class="sm-name"></span><span class="sm-plot sm-plain"><span class="sm-gut"></span><span class="sm-cols"><sc-for list="{{ db.sm2.axis }}" as="m" hint-placeholder-count="10"><button class="sm-c sm-m" aria-pressed="{{ m.on }}" aria-label="{{ m.aria }}" onClick="{{ m.pick }}"><span class="mc-l" style="font-weight: {{ m.fw }}">{{ m.l }}</span><sc-if value="{{ m.pend }}" hint-placeholder-val="{{ false }}"><span class="mc-p">{{ m.pendL }}</span></sc-if></button></sc-for></span></span></div>
-                  <div class="sm-row sm-tr"><span class="sm-name"><span class="sm-trl">รวมทั้งเดือน</span></span><span class="sm-plot sm-plain"><span class="sm-gut"></span><span class="sm-cols"><sc-for list="{{ db.sm2.axis }}" as="m" hint-placeholder-count="10"><span class="sm-tv">{{ m.tot }}</span></sc-for></span></span></div></sc-if>
-                  <sc-for list="{{ db.sm2.b }}" as="r" hint-placeholder-count="2">
-                      <sc-if value="{{ r.isChart }}" hint-placeholder-val="{{ true }}"><div class="sm-row">
-                        <span class="sm-name"><strong><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.l }}</strong><span class="sm-tot">{{ r.tL }}</span></span>
-                        <span class="sm-plot" style="height: {{ r.plotH }}">
-                          <span class="sm-g" style="top: {{ r.g1 }}"></span><span class="sm-g" style="top: {{ r.g2 }}"></span><span class="sm-g sm-g0" style="top: {{ r.g0 }}"></span>
-                          <span class="sm-gut"><span style="top: {{ r.g1 }}">{{ r.t1 }}</span><span style="top: {{ r.g2 }}">{{ r.t2 }}</span></span>
-                          <span class="sm-cols">
-                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="10"><button class="sm-c" aria-pressed="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}"><span class="sm-up" style="height: {{ c.upH }}"><sc-if value="{{ c.hasPos }}" hint-placeholder-val="{{ false }}"><span class="sm-bar" style="height: {{ c.posH }}; background: {{ r.col }}"><span class="sm-v">{{ c.posL }}</span></span></sc-if></span><span class="sm-dn" style="height: {{ c.dnH }}"><sc-if value="{{ c.hasNeg }}" hint-placeholder-val="{{ false }}"><span class="sm-bar sm-nb" style="height: {{ c.negBarH }}"></span><span class="sm-nv">{{ c.negL }}</span></sc-if></span></button></sc-for>
-                      </span>
-                        </span></div></sc-if>
-                      <sc-if value="{{ r.isCompact }}" hint-placeholder-val="{{ false }}"><div class="sm-row sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><sc-if value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></sc-if></div></sc-if>
-                    </sc-for>
+<sc-if value="{{ db.isRedV }}" hint-placeholder-val="{{ false }}"><div class="mc-scroll"><div class="gb" style="--n: {{ db.gb.n }}; --bw: {{ db.gb.bw }}" role="group" aria-label="ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต">
+                  <div class="gb-in">
+                    <div class="gb-g"><span class="gb-unit">tCO₂e</span><div class="gb-gt" style="height: {{ db.gb.plotH }}"><sc-for list="{{ db.gb.ticks }}" as="y" hint-placeholder-count="5"><span style="top: {{ y.top }}">{{ y.l }}</span></sc-for></div><span class="gb-axs"></span><span class="gb-trl">รวมทั้งเดือน</span></div>
+                    <div class="gb-cw">
+                      <div class="gb-lines" style="height: {{ db.gb.plotH }}"><sc-for list="{{ db.gb.ticks }}" as="y" hint-placeholder-count="5"><i class="gb-ln" style="top: {{ y.top }}"></i></sc-for></div>
+                      <div class="gb-cols"><sc-for list="{{ db.gb.cols }}" as="c" hint-placeholder-count="10">
+                        <div class="gb-col" data-on="{{ c.on }}" onClick="{{ c.pick }}">
+                          <div class="gb-up" style="height: {{ db.gb.upH }}"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="2"><span class="gb-slot"><sc-if value="{{ b.hasPos }}" hint-placeholder-val="{{ false }}"><button class="gb-b" style="height: {{ b.hp }}; background: {{ b.col }}" title="{{ b.aria }}" aria-label="{{ b.aria }}"><span class="{{ b.vc }}" style="margin-bottom: {{ b.lift }}; margin-left: {{ b.dx }}">{{ b.posL }}</span></button></sc-if></span></sc-for></div>
+                          <sc-if value="{{ db.gb.hasNeg }}" hint-placeholder-val="{{ false }}"><div class="gb-dn" style="height: {{ db.gb.dnH }}"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="2"><span class="gb-slot"><sc-if value="{{ b.hasNeg }}" hint-placeholder-val="{{ false }}"><button class="gb-b gb-nb" style="height: {{ b.hn }}" title="{{ b.aria }}" aria-label="{{ b.aria }}"><span class="{{ b.nc }}" style="margin-top: {{ b.lift }}; margin-left: {{ b.dx }}">{{ b.negL }}</span></button></sc-if></span></sc-for></div></sc-if>
+                          <div class="gb-ax"><button class="gb-m" aria-label="{{ c.mAria }}" style="font-weight: {{ c.fw }}">{{ c.l }}</button><sc-if value="{{ c.pend }}" hint-placeholder-val="{{ false }}"><span class="mc-p">{{ c.pendL }}</span></sc-if></div>
+                          <div class="gb-tt">{{ c.tot }}</div>
+                        </div></sc-for></div>
+                    </div>
+                  </div>
+                  <sc-for list="{{ db.gb.noM }}" as="r" hint-placeholder-count="1"><div class="sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><sc-if value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></sc-if></div></sc-for>
                 </div></div></sc-if>
                 <sc-if value="{{ db.notRedV }}" hint-placeholder-val="{{ true }}">
                 <div class="mc-scroll"><div class="mc-plot">
@@ -3154,30 +3148,39 @@ class Component extends DCLogic {
     const tAll = { act: sum(SCC.map(([k]) => tot[k].act)), base: sum(SCC.map(([k]) => tot[k].base)), red: sum(SCC.map(([k]) => tot[k].red)), prev: sum(SCC.map(([k]) => tot[k].prev)) };
     const bestI = mT.reduce((b, r, i) => (r.red > mT[b].red ? i : b), 0);
     const scT = (k) => (SMo.hasM[k] ? T(tot[k].red) + ' t' : 'ยังไม่มีมาตรการ');
-    // ===== มุมมอง “ลดได้เท่าไร” แบบกราฟย่อยแยกขอบเขต (ทุกแถวใช้สเกลเดียวกัน)
-    const NM = SMo.months.length; const PHp = 100, HUp = PHp + 20; const fmt2 = (v) => String(+v.toFixed(2)); const hasV = (k, i) => SMo.hasM[k] && Math.abs(mT[i][k].red) >= 0.005;
-    const maxPos = Math.max(0, ...SCC.flatMap(([k]) => SMo.months.map((_, i) => (SMo.hasM[k] ? mT[i][k].red : 0)))); const minNeg = Math.min(0, ...SCC.flatMap(([k]) => SMo.months.map((_, i) => (SMo.hasM[k] ? mT[i][k].red : 0))));
-    const LAD = [0.1, 0.2, 0.4, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500]; const sTop = LAD.find((x) => x >= maxPos - 1e-9) || Math.ceil(maxPos);
-    const negPx = minNeg < -0.0049 ? Math.ceil(-minNeg / sTop * PHp) + 16 : 0; const plotH = HUp + negPx;
-    const firstI = (k) => { for (let i = 0; i < NM; i++) if (hasV(k, i)) return i; return -1; };
-    const smRow = (k, l, col, ngc) => { const x = scC.find((z) => z.k === k) || {}; const has = SMo.hasM[k]; const base = { k, l, col, isChart: has, isCompact: !has };
-      if (!has) return { ...base, nameL: l + ' · ยังไม่มีมาตรการ · ลดได้ 0.00 t', mk: x.mk, canMk: !!x.canMk };
-      return { ...base, tL: 'ลดได้ ' + T(tot[k].red) + ' t', plotH: plotH + 'px', g1: '20px', g2: (20 + PHp / 2) + 'px', g0: HUp + 'px', t1: fmt2(sTop), t2: fmt2(sTop / 2),
-        cells: SMo.months.map((mm, i) => { const v = mT[i][k].red; const has2 = hasV(k, i); const pos = has2 && v > 0; const neg = has2 && v < 0; const ml = this.TM()[+mm - 1] + ' ' + ay;
-          return { on: i === selI ? 'true' : 'false', aria: l + ' · ' + ml + ': ' + (has2 ? (v > 0 ? 'ลดได้ ' + this.f(v, 2) + ' ตัน' : 'เพิ่มขึ้นสุทธิ ' + this.f(-v, 2) + ' ตัน') : 'ยังไม่มีค่า'), pick: () => this.setState({ dbSel: mm }),
-            upH: HUp + 'px', hasPos: pos, posH: pos ? Math.max(2, v / sTop * PHp).toFixed(1) + 'px' : '0px', posL: pos ? '−' + this.f(v, 2) : '', dnH: negPx + 'px', hasNeg: neg, negBarH: neg ? Math.max(2, -v / sTop * PHp).toFixed(1) + 'px' : '0px', negL: neg ? '+' + this.f(-v, 2) : '' }; }) }; };
-    const smAll = SCC.map(([k, l, , col]) => smRow(k, l, col));
-    let lastChart = -1; smAll.forEach((r, i) => { if (r.isChart) lastChart = i; });
-    const smA = smAll.slice(0, lastChart + 1), smB = smAll.slice(lastChart + 1);
-    const smAxis = SMo.months.map((mm, i) => ({ l: this.TM()[+mm - 1], on: i === selI ? 'true' : 'false', fw: i === selI ? '700' : '400', pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n, pick: () => this.setState({ dbSel: mm }), aria: this.TM()[+mm - 1] + ' ' + ay + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }));
-    const redSum = (() => { const parts = SCC.map(([k, l]) => ({ k, l, f: firstI(k) })).sort((a, b) => (a.f < 0) - (b.f < 0) || a.f - b.f || a.k.localeCompare(b.k)).map((x) => (x.f < 0 ? x.l + ' ยังไม่มีมาตรการ' : x.l + (x.f === 0 ? ' ลดได้ต่อเนื่องตั้งแต่ ' : ' เริ่มลดได้ตั้งแต่ ') + this.TM()[+SMo.months[x.f] - 1])).join(' · ');
-      return per + ' ลดได้รวม ' + T(tAll.red) + ' t' + (parts ? ' · ' + parts : '') + (tAll.red ? ' · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+SMo.months[bestI] - 1] + ' (' + this.f(mT[bestI].red, 2) + ' t)' : ''); })();
-    const sm2 = { n: String(NM), i: String(selI), a: smA, b: smB, hasB: smB.length > 0, hasAxis: lastChart >= 0, axis: smAxis, plotH: plotH + 'px', ax: smAxis, totRowAria: 'รวมทั้งเดือน' };
+    // ===== มุมมอง “ลดได้เท่าไร” แบบกราฟแท่งกลุ่ม (แต่ละเดือนมีแท่งของแต่ละขอบเขตเคียงกัน)
+    const NM = SMo.months.length; const fmt2 = (v) => String(+v.toFixed(2)); const TMn = this.TM();
+    const actS = SCC.filter(([k]) => SMo.hasM[k]);
+    const gv = (k, i) => (SMo.hasM[k] && Math.abs(mT[i][k].red) >= 0.005 ? mT[i][k].red : 0);
+    const gAll = actS.flatMap(([k]) => SMo.months.map((_, i) => gv(k, i)));
+    const gMax = Math.max(0, ...gAll), gMin = Math.min(0, ...gAll);
+    const GST = [0.05, 0.1, 0.25, 0.5, 1, 2, 2.5, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000];
+    const gStep = GST.find((s) => Math.ceil(gMax * 1.06 / s - 1e-9) <= 4) || Math.ceil(gMax / 4);
+    const gN = Math.max(1, Math.ceil(gMax * 1.06 / gStep - 1e-9)); const sTop = gN * gStep;
+    const TOPP = 30, PHp = 190, ppu = PHp / sTop, UPH = TOPP + PHp;
+    const negU = gMin < -0.0049 ? Math.ceil(-gMin / gStep - 1e-9) * gStep : 0; const negPx = negU ? Math.round(negU * ppu) + 18 : 0; const plotH = UPH + negPx;
+    const gTicks = Array.from({ length: gN + 1 }, (_, j) => ({ l: fmt2(j * gStep), top: (UPH - j * gStep * ppu).toFixed(1) + 'px', zero: j === 0 }));
+    const firstI = (k) => { for (let i = 0; i < NM; i++) if (gv(k, i) !== 0) return i; return -1; };
+    const bw = actS.length > 2 ? 14 : 17;
+    const gCols = SMo.months.map((mm, i) => { const ml = TMn[+mm - 1] + ' ' + ay; const sel = i === selI; let prevH = null, prevN = null;
+      const hs = actS.map(([k]) => { const v = gv(k, i); return v ? Math.max(2, Math.abs(v) * ppu) : 0; }); const sg = actS.map(([k]) => Math.sign(gv(k, i)));
+      const bars = actS.map(([k, l, , col], j) => { const v = gv(k, i); const pos = v > 0, neg = v < 0; const hh = hs[j];
+        const aria = l + ' · ' + ml + ' · ' + (v === 0 ? 'ยังไม่มีค่า' : v > 0 ? 'ลดได้ ' + this.f(v, 2) + ' t' : 'เพิ่มขึ้นสุทธิ ' + this.f(-v, 2) + ' t');
+        const nb = (x) => (x >= 0 && x < hs.length && sg[x] === sg[j] && hs[x] > 0 ? hs[x] : 0); const hl = j > 0 ? nb(j - 1) : 0, hr = nb(j + 1); let lift = 0, hide = false, dx = 0;
+        if (v) { const near = (h) => h > 0 && Math.abs(h - hh) < 15; const tall = (h) => h - hh >= 15;
+          if ((near(hl) && j > 0 && hl > 0) ) { lift = 14; hide = !sel; } else if (near(hr)) { hide = false; }
+          if (tall(hl) && tall(hr)) { lift = Math.max(hl, hr) - hh + 17; hide = !sel; } else if (tall(hr)) dx = -3; else if (tall(hl)) dx = 3; }
+        return { col, aria, has: v !== 0, hasPos: pos, hasNeg: neg, hp: pos ? hh.toFixed(1) + 'px' : '0px', hn: neg ? hh.toFixed(1) + 'px' : '0px', posL: pos ? '−' + this.f(v, 2) : '', negL: neg ? '+' + this.f(-v, 2) : '', lift: lift + 'px', dx: dx + 'px', vc: hide ? 'gb-v gb-hide' : 'gb-v', nc: hide ? 'gb-nv gb-hide' : 'gb-nv' }; });
+      return { on: sel ? 'true' : 'false', fw: sel ? '700' : '400', l: TMn[+mm - 1], bars, pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n, pick: () => this.setState({ dbSel: mm }), mAria: ml + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }; });
+    const gNoM = SCC.filter(([k]) => !SMo.hasM[k]).map(([k, l, , col]) => { const x = scC.find((z) => z.k === k) || {}; return { col, nameL: l + ' · ยังไม่มีมาตรการ · ลดได้ 0.00 t', mk: x.mk, canMk: !!x.canMk }; });
+    const gb = { n: String(NM), bw: bw + 'px', plotH: plotH + 'px', upH: UPH + 'px', dnH: negPx + 'px', hasNeg: negPx > 0, ticks: gTicks, cols: gCols, noM: gNoM, hasNoM: gNoM.length > 0, any: actS.length > 0 };
+    const redSum = (() => { const parts = SCC.map(([k, l]) => ({ k, l, f: firstI(k) })).sort((a, b) => (a.f < 0) - (b.f < 0) || a.f - b.f || a.k.localeCompare(b.k)).map((x) => (x.f < 0 ? x.l + ' ยังไม่มีมาตรการ' : x.l + (x.f === 0 ? ' ลดได้ต่อเนื่องตั้งแต่ ' : ' เริ่มลดได้ตั้งแต่ ') + TMn[+SMo.months[x.f] - 1])).join(' · ');
+      return per + ' ลดได้รวม ' + T(tAll.red) + ' t' + (parts ? ' · ' + parts : '') + (tAll.red ? ' · เดือนที่ลดได้มากที่สุดคือ ' + TMn[+SMo.months[bestI] - 1] + ' (' + this.f(mT[bestI].red, 2) + ' t)' : ''); })();
     const VW = { ba: ['การปล่อยรายเดือน แยกตามขอบเขต', 'ก่อนมีมาตรการ (ถ้าไม่ทำ) เทียบกับหลังมีมาตรการ (ปล่อยจริง)', per + ' ถ้าไม่ทำมาตรการจะปล่อย ' + T(tAll.base) + ' t · หลังมีมาตรการปล่อยจริง ' + T(tAll.act) + ' t · ลดได้ ' + T(tAll.red) + ' t (' + this.f(tAll.base ? tAll.red / tAll.base * 100 : 0, 1) + '%) · ขอบเขตที่ 1 ' + scT('Scope 1') + ' · ขอบเขตที่ 2 ' + scT('Scope 2') + ' · ขอบเขตที่ 3 ' + scT('Scope 3')],
       red: ['ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต', 'ส่วนต่างระหว่างถ้าไม่ทำมาตรการกับปล่อยจริง', redSum],
       yoy: ['การปล่อยรายเดือน ' + ay + ' เทียบปี ' + (ay - 1), 'การเปลี่ยนแปลงจากทุกสาเหตุ ไม่ใช่จากมาตรการอย่างเดียว', per + ' ปล่อยรวม ' + T(tAll.act) + ' t ' + (tAll.act <= tAll.prev ? 'ลดลง ' : 'เพิ่มขึ้น ') + this.f(Math.abs(tAll.prev ? (tAll.act - tAll.prev) / tAll.prev * 100 : 0), 1) + '% จาก ' + perP + ' (' + T(tAll.prev) + ' t) · ' + (tAll.act <= tAll.prev ? 'ลดลง' : 'เปลี่ยนแปลง') + 'จากทุกสาเหตุ ไม่ใช่จากมาตรการอย่างเดียว'] };
     const vLeg0 = view === 'ba' ? SCC.map(([, l, , col, lt]) => ({ a: lt, b: col, l, two: true })) : (view === 'red' ? [...SCC.map(([, l, , col]) => ({ a: col, b: col, l, two: false })), { a: '', b: '', l: 'ตัวเลขบนแท่ง = ลดได้รวมทั้งเดือน', two: false, txt: true }] : [{ a: '#CBD2DA', b: '#CBD2DA', l: 'ปี ' + (ay - 1), two: false }, ...SCC.map(([, l, , col]) => ({ a: col, b: col, l: l + ' (' + ay + ')', two: false }))]);
-    const vLeg = view === 'red' ? [] : vLeg0;
+    const vLeg = view === 'red' ? actS.map(([k, l, , col]) => ({ a: col, b: col, l: l + ' · ลดได้ ' + T(tot[k].red) + ' t', two: false })) : vLeg0;
     const views = [['ba', 'ก่อน–หลังมีมาตรการ'], ['red', 'ลดได้เท่าไร'], ['yoy', 'เทียบปีก่อน']].map(([k, l]) => ({ l, on: view === k ? 'true' : 'false', go: () => this.setState({ dbView: k }) }));
     // แผงรายละเอียดเดือน
     const sr0 = mT[selI]; const smm = SMo.months[selI];
@@ -3201,7 +3204,7 @@ class Component extends DCLogic {
       tabs: [['all', 'ทุกขอบเขต'], ['Scope 1', 'ขอบเขตที่ 1'], ['Scope 2', 'ขอบเขตที่ 2'], ['Scope 3', 'ขอบเขตที่ 3']].map(([k, l]) => ({ l, on: wfS === k ? 'true' : 'false', go: () => this.setState({ wfS: k }) })),
       boxes: [['มาจากมาตรการ', this.f(wY, 2) + ' t', drop > 0 ? '(' + this.f(wY / drop * 100, 1) + '% ของที่ลดลง)' : '', '#1F6B55'], ['มาจากปัจจัยอื่น', this.f(-wO, 2) + ' t', drop > 0 ? '(' + this.f(-wO / drop * 100, 1) + '%)' : '', '#334155'], [drop >= 0 ? 'การปล่อยลดลงรวม' : 'การปล่อยเพิ่มขึ้นรวม', this.f(Math.abs(drop), 2) + ' t', wB ? '(' + this.f(Math.abs(drop) / wB * 100, 1) + '%)' : '', '#334155']].map(([k, v, u, col]) => ({ k, v, u, col })),
       check: { b: wB, y: wY, o: wO, a: wA } };
-        return { SMo, scC, cross, views, view, VW, vLeg, sm2, chart, ticks, H, negH, det, wf, tot };
+        return { SMo, scC, cross, views, view, VW, vLeg, gb, chart, ticks, H, negH, det, wf, tot };
     })();
     return { db: {
       org, onOrg: (e) => this.setState({ dbOrg: e.target.value }), per,
@@ -3209,7 +3212,7 @@ class Component extends DCLogic {
       onFrom: (e) => { const v = +e.target.value; this.setState({ dbFrom: v, dbTo: Math.max(v, mT) }); }, onTo: (e) => { const v = +e.target.value; this.setState({ dbTo: v, dbFrom: Math.min(v, mF) }); },
       rgAll: mF === 1 && mT === nM, rgReset: () => this.setState({ dbFrom: 1, dbTo: nM }), orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
       upd: this.now(), exp: () => this.setState({ flash: 'ต้นแบบ: ปุ่มส่งออกจะดาวน์โหลดหน้าภาพรวมนี้เป็น PDF/Excel เหมือนหน้าแดชบอร์ดเดิม' }),
-      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, isRedV: OV.view === 'red', notRedV: OV.view !== 'red', hasLeg: OV.vLeg.length > 0, sm2: OV.sm2, vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
+      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, isRedV: OV.view === 'red', notRedV: OV.view !== 'red', hasLeg: OV.vLeg.length > 0, gb: OV.gb, vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
       leg: [['ขอบเขตที่ 1', '#3D3BE8', '12px'], ['ขอบเขตที่ 2', '#E5534B', '12px'], ['ขอบเขตที่ 3', '#F4B13E', '12px'], ['รวมปี 2025', '#D6D6D6', '12px']].map(([l, cc, h]) => ({ l, c: cc, h })),
       yt: [mx, mx / 2, 0].map((v) => ({ l: this.f(v, 1), t: ((mx - v) / mx * H).toFixed(1) })),
       mon: mv.map((x) => ({ l: this.TM()[+x.mm - 1], hb: (x.prev / mx * H).toFixed(1), ht: (x.t / mx * H).toFixed(1), h1: x.t ? (x.s1 / x.t * 100).toFixed(1) : '0', h2: x.t ? (x.s2 / x.t * 100).toFixed(1) : '0', h3: x.t ? (x.s3 / x.t * 100).toFixed(1) : '0', tip: this.TM()[+x.mm - 1] + ' 2026: ' + this.f(x.t) + ' tCO₂e\nปี 2025: ' + this.f(x.prev) + ' tCO₂e' })),
