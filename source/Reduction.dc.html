@@ -1100,7 +1100,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t"><span data-tour-a="d5" hidden></span><sc-if value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></sc-if>โครงการที่กำลังดำเนินการ</h2></div><button class="lglink dch-l" onClick="{{ db.goProj }}">ดูทั้งหมด ({{ db.projN }}) ›</button></div>
               <sc-if value="{{ db.noProj }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5B6577; font-size: 14px">ยังไม่มีโครงการที่กำลังดำเนินการ</p></sc-if>
               <div class="dpj"><sc-for list="{{ db.projs }}" as="p" hint-placeholder-count="3"><button type="button" class="dpj-c" onClick="{{ p.go }}">
-                <span class="dpj-h"><span class="dpj-id">{{ p.id }}</span><span class="dpj-tv" style="background: {{ p.tvBg }}; color: {{ p.tvFg }}">{{ p.tvL }}</span></span>
+                <span class="dpj-h"><span class="dpj-id">{{ p.id }}</span></span>
                 <span class="dpj-n">{{ p.nm }}</span>
                 <sc-if value="{{ p.hasGoal }}" hint-placeholder-val="{{ true }}"><span class="dpj-v"><span>ลดได้ <strong>{{ p.appr }}</strong> / {{ p.goalT }} t</span><span class="dpj-p">{{ p.gw }}%</span></span><span class="dpj-b"><span style="width: {{ p.gw }}%"></span></span></sc-if>
                 <sc-if value="{{ p.noGoal }}" hint-placeholder-val="{{ false }}"><span class="dpj-v"><span>{{ p.planL }}</span></span></sc-if>
@@ -1224,7 +1224,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <sc-if value="{{ ov.noProj }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 16px; background: #F7F7F7; border-radius: 4px"><span style="flex: 1 1 200px; font-size: 14px; color: #5B5B5B">ยังไม่มีโครงการที่เชื่อมกับเป้าหมายนี้</span><sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ openPForm }}">สร้างโครงการ</button></sc-if></div></sc-if>
                   <div style="display: flex; flex-direction: column; border-top: 1px solid #F0F0F0">
                     <sc-for list="{{ ov.projs }}" as="p" hint-placeholder-count="2"><button onClick="{{ p.go }}" style="display: flex; flex-direction: column; gap: 6px; padding: 14px 2px; border: 0; border-bottom: 1px solid #F0F0F0; background: transparent; text-align: left; font: inherit; color: #041F3F; cursor: pointer">
-                      <span style="display: flex; gap: 8px; align-items: center; width: 100%"><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500">{{ p.id }} · {{ p.name }}</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ p.tvBg }}; color: {{ p.tvFg }}; white-space: nowrap">{{ p.tvL }}</span></span>
+                      <span style="display: flex; gap: 8px; align-items: center; width: 100%"><span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 500">{{ p.id }} · {{ p.name }}</span></span>
                       <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 12px; color: #5B5B5B"><span>ลดได้ เทียบเป้าโครงการ</span><span style="white-space: nowrap"><strong style="color: #0B7A6D">{{ p.appr }}</strong> / {{ p.goalT }} tCO₂e ({{ p.gw }}%)</span></span>
                       <span style="height: 6px; width: 100%; border-radius: 999px; background: #EDEDED; overflow: hidden; display: flex"><span style="width: {{ p.gw }}%; background: #0B9485"></span></span>
                       <span style="font-size: 12px; color: #5B5B5B">ความคืบหน้างาน {{ p.prog }}% · แผนจำลอง {{ p.nPlans }} แผน</span>
@@ -1234,7 +1234,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </div>
 
               <div class="lgcard" style="gap: 14px; padding: 22px 24px" aria-label="มาตรการภายใต้เป้าหมาย">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o6" hidden></span><sc-if value="{{ tm.o6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o6.cls }}" style="background: {{ tm.o6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o6.n }}">{{ tm.o6.n }}</span></sc-if>มาตรการภายใต้เป้าหมายนี้</span><span style="font-size: 13px; color: #5B5B5B">นับเดือนที่คำนวณแล้วและปิดงวดแล้ว · ข้อมูลที่ใช้ร่วมกันนับครั้งเดียว</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><span data-tour-a="o6" hidden></span><sc-if value="{{ tm.o6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.o6.cls }}" style="background: {{ tm.o6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.o6.n }}">{{ tm.o6.n }}</span></sc-if>มาตรการภายใต้เป้าหมายนี้</span><span style="font-size: 13px; color: #5B5B5B">นับเดือนที่คำนวณแล้ว · ข้อมูลที่ใช้ร่วมกันนับครั้งเดียว</span></div>
                 <sc-if value="{{ noTLinked }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #6B6B6B; font-size: 14px">ยังไม่มีมาตรการเชื่อมกับเป้าหมายนี้ หรือคุณไม่มีสิทธิ์ดูองค์กรของมาตรการนั้น</p></sc-if>
                 <sc-if value="{{ ov.hasLinked }}" hint-placeholder-val="{{ true }}">
                   <div class="lgtw"><table class="lgtb">
@@ -1270,7 +1270,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <li><strong>2. กรอกข้อมูลมาตรการ</strong><span>ชื่อ วิธีลด วันเริ่มใช้งาน ผู้รับผิดชอบ</span></li>
                 <li><strong>3. ยืนยันค่าฐาน (ก่อนทำมาตรการ)</strong><span>ปริมาณ 12 เดือนก่อนเริ่มใช้งาน ผู้ดูแลอนุมัติครั้งเดียว</span></li>
                 <li><strong>4. ระบบคำนวณทุกเดือน</strong><span>(ค่าฐาน − ใช้จริง) × ตัวคูณการปล่อยจากข้อมูลการปล่อยที่อนุมัติแล้ว</span></li>
-                <li><strong>5. ผู้ดูแลปิดงวด</strong><span>รายไตรมาสหรือรายปี ระบบล็อกค่า แล้วนำไปแสดงคู่กับเป้าหมายและรายงาน โดยไม่แก้ตัวเลขการปล่อยเดิม</span></li>
+                <li><strong>5. ผลแสดงคู่กับเป้าหมาย</strong><span>ระบบนำปริมาณที่ลดได้ไปแสดงคู่กับเป้าหมายและรายงาน โดยไม่แก้ตัวเลขการปล่อยเดิม</span></li>
               </ol>
             </details>
             <div class="lgcard" style="padding: 18px 20px; gap: 16px">
@@ -1305,7 +1305,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <td style="min-width: 230px"><span style="display: block">{{ r.name }}</span><span style="font-size: 12px; color: #5B6577">{{ r.type }} · {{ r.org }}</span></td>
                   <td style="min-width: 120px"><span style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ r.ats }}" as="x" hint-placeholder-count="1"><span class="atchip" title="{{ x.full }}"><strong>{{ x.t }}</strong> {{ x.d }}</span></sc-for></span></td>
                   <td style="white-space: nowrap">{{ r.start }}</td>
-                  <td style="min-width: 150px" title="{{ r.stage.hint }}"><div aria-hidden="true" style="display: flex; gap: 3px; width: 120px"><sc-for list="{{ r.stage.steps }}" as="p" hint-placeholder-count="5"><span style="flex: 1; height: 6px; border-radius: 999px; background: {{ p.sg }}"></span></sc-for></div><div style="font-size: 12px; margin-top: 6px">{{ r.stage.n }}/5 · {{ r.stage.l }}</div></td>
+                  <td style="min-width: 150px" title="{{ r.stage.hint }}"><div aria-hidden="true" style="display: flex; gap: 3px; width: 120px"><sc-for list="{{ r.stage.steps }}" as="p" hint-placeholder-count="5"><span style="flex: 1; height: 6px; border-radius: 999px; background: {{ p.sg }}"></span></sc-for></div><div style="font-size: 12px; margin-top: 6px">{{ r.stage.n }}/3 · {{ r.stage.l }}</div></td>
                   <td style="text-align: center"><sc-if value="{{ r.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ r.rev.bg }}; color: {{ r.rev.fg }}; white-space: nowrap">{{ r.rev.t }}</span></sc-if><sc-if value="{{ r.ns }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">ยังไม่เริ่มใช้งาน</span></sc-if><sc-if value="{{ r.noRev }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B6B6B">—</span></sc-if></td>
                   <td style="text-align: right">{{ r.red }}</td><td style="text-align: right">{{ r.exp }}</td>
                 </tr></sc-for></tbody>
@@ -1318,58 +1318,6 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <button onClick="{{ pager.next }}" disabled="{{ pager.noNext }}" aria-label="หน้าถัดไป">›</button>
               </div>
             </sc-if>
-          </div>
-        </section>
-      </sc-if>
-
-      <!-- ================= RESULTS (ผลรายเดือน · ผู้ดูแลปิดงวด) ================= -->
-      <sc-if value="{{ isRes }}" hint-placeholder-val="{{ false }}">
-        <section class="legacy lgpage rx" aria-label="ตรวจและปิดงวด">
-          <div class="lgbody">
-            <div class="ph">
-              <div class="pht"><h1>ตรวจและปิดงวด</h1><span class="sub">ระบบคำนวณปริมาณที่ลดได้ให้ทุกเดือน · ตรวจเดือนที่ข้อมูลเปลี่ยน แล้วปิดงวดเพื่อล็อกค่า</span></div>
-            </div>
-            <div class="rflow" data-tour="res-sum" role="group" aria-label="สถานะของตัวเลขรายเดือน">
-              <sc-for list="{{ rs.flow }}" as="f" hint-placeholder-count="4"><button type="button" class="rflow-s {{ f.cls }}" onClick="{{ f.go }}" aria-pressed="{{ f.on }}">
-                <span class="rflow-h"><span class="rflow-n">{{ f.i }}</span><span class="rflow-l">{{ f.l }}</span><sc-if value="{{ f.hot }}" hint-placeholder-val="{{ false }}"><span class="rflow-hot">ต้องทำ</span></sc-if></span>
-                <span class="rflow-v"><strong>{{ f.n }}</strong> เดือน</span>
-                <span class="rflow-d">{{ f.d }}</span>
-              </button></sc-for>
-            </div>
-            <p class="rsumL">ลดได้รวม <strong>{{ rs.totV }}</strong> tCO₂e · {{ rs.totPer }} · ปิดงวดล่าสุด {{ rs.lastL }}</p>
-            <sc-if value="{{ rs.notAdmin }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #F7F7F7; color: #374151">คุณกำลังดูในบทบาท {{ rs.roleL }} · การปิดงวดและการตรวจเดือนที่ต้องตรวจทำได้เฉพาะผู้ดูแล (สลับผู้ใช้ได้ที่มุมขวาบน)</div></sc-if>
-            <section class="lgcard" data-tour="res-close" aria-label="ปิดงวด" style="padding: 18px 20px; gap: 12px">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 16px; margin: 0">ปิดงวด <button type="button" class="itip" aria-label="คำอธิบาย: {{ gl.close }}" data-tip="{{ gl.close }}">i</button></h2><span class="mut" style="font-size: 13px">ผู้ดูแลกดครั้งเดียวต่อไตรมาสหรือต่อปี ระบบล็อกทุกเดือนในงวด</span></div>
-              <div class="lgtw"><table class="lgtb"><thead><tr><th>งวด</th><th>สถานะ</th><th>รายละเอียด</th><th style="text-align: right"></th></tr></thead>
-                <tbody><sc-for list="{{ rs.per }}" as="d" hint-placeholder-count="3"><tr><td style="white-space: nowrap; font-weight: 600">{{ d.label }}</td><td><span class="bdg" style="background: {{ d.st.bg }}; color: {{ d.st.fg }}">{{ d.st.t }}</span></td><td style="font-size: 13px; color: #3A4352; min-width: 220px">{{ d.det }}</td><td style="text-align: right"><sc-if value="{{ d.can }}" hint-placeholder-val="{{ false }}"><button class="lgbtn" onClick="{{ d.ask }}" style="background: #0B9485; height: 34px; white-space: nowrap">ปิดงวด</button></sc-if></td></tr></sc-for></tbody></table></div>
-              <details><summary style="cursor: pointer; font-size: 14px; font-weight: 600">ประวัติการปิดงวด</summary>
-                <div class="lgtw" style="margin-top: 8px"><table class="lgtb"><thead><tr><th>งวด</th><th>ผู้ปิด</th><th>วันที่</th><th style="text-align: right">เดือนที่ล็อก</th><th style="text-align: right">ลดได้ (t)</th><th>ตัวคูณการปล่อยที่ใช้</th></tr></thead>
-                <tbody><sc-for list="{{ rs.hist }}" as="h" hint-placeholder-count="1"><tr><td style="white-space: nowrap">{{ h.label }}<sc-if value="{{ h.legacy }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #5B6577">ย้ายจากเดือนที่เคยอนุมัติรายเดือน</div></sc-if></td><td>{{ h.by }}</td><td style="white-space: nowrap">{{ h.at }}</td><td style="text-align: right">{{ h.n }}</td><td style="text-align: right">{{ h.kg }}</td><td style="font-size: 13px; min-width: 200px">{{ h.ef }}</td></tr></sc-for></tbody></table></div>
-              </details>
-            </section>
-            <div class="lgcard" style="padding: 18px 20px; gap: 14px">
-              <h2 class="h3" style="margin: 0; font-size: 16px">ตัวเลขรายเดือน <span style="font-size: 13px; font-weight: 400; color: #5B6577">· กดเดือนเพื่อดูการคำนวณ</span></h2><div role="group" aria-label="กรองตามสถานะ" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ rs.tabs }}" as="t" hint-placeholder-count="4"><button class="chip" aria-pressed="{{ t.on }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
-              <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-                <label class="lgf" style="flex: 0 1 230px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ rs.org }}" onChange="{{ rs.onOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
-                <label class="lgf" style="flex: 0 1 360px"><span class="lgl">มาตรการ</span><select class="lgsel" value="{{ rs.mid }}" onChange="{{ rs.onMid }}"><option value="all">ทุกมาตรการ</option><sc-for list="{{ rs.mids }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
-              </div>
-            </div>
-            <sc-if value="{{ rs.none }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; text-align: center; padding: 28px; color: #6B6B6B">{{ rs.emptyL }}</p></sc-if>
-            <div class="lgtw" data-tour="res-table"><table class="lgtb">
-              <thead><tr>
-                <th>เดือน</th><th>มาตรการ</th><th>กิจกรรม</th><th style="text-align: right">ค่าฐาน (ปรับแล้ว) <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.baseAdj }}" data-tip="{{ gl.baseAdj }}">i</button></th><th style="text-align: right">ใช้จริง <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.act }}" data-tip="{{ gl.act }}">i</button></th><th style="text-align: right">ลดได้ (kgCO₂e) <button type="button" class="itip r" aria-label="คำอธิบาย: {{ gl.er }}" data-tip="{{ gl.er }}">i</button></th><th>สถานะ</th>
-              </tr></thead>
-              <tbody><sc-for list="{{ rs.rows }}" as="r" hint-placeholder-count="6"><tr>
-                <td style="white-space: nowrap"><button class="lglink" onClick="{{ r.open }}" style="padding: 0; font-weight: 600">{{ r.ymL }}</button><div style="font-size: 12px; color: #5B6577">ดูการคำนวณ</div></td>
-                <td style="min-width: 200px"><button class="lglink" onClick="{{ r.openM }}" style="padding: 0; text-align: left; color: #041F3F">{{ r.mname }}</button><div style="font-size: 12px; color: #5B6577">{{ r.mid }} · {{ r.org }}</div></td>
-                <td><sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="1"><div style="white-space: nowrap; font-size: 13px">{{ p.at }} <span style="color: #5B6577">· {{ p.dir }}</span></div></sc-for><sc-if value="{{ r.noParts }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px">{{ r.atL }}</span></sc-if></td>
-                <td style="text-align: right"><sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="1"><div style="white-space: nowrap">{{ p.base }}</div></sc-for></td>
-                <td style="text-align: right"><sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="1"><div style="white-space: nowrap">{{ p.act }}</div></sc-for></td>
-                                <td style="text-align: right; font-weight: 600; color: {{ r.kgCol }}; white-space: nowrap">{{ r.kg }}<sc-if value="{{ r.neg }}" hint-placeholder-val="{{ false }}"><span title="ปริมาณที่ลดได้ติดลบ" style="margin-left: 4px">⚠</span></sc-if><sc-if value="{{ r.nr }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 400; color: #5B6577">ค่าที่ล็อกไว้</div><div style="font-size: 13px; color: #9B1C1C">ค่าใหม่ {{ r.nrNew }}</div></sc-if></td>
-                <td style="min-width: 190px"><span class="bdg" style="background: {{ r.st.bg }}; color: {{ r.st.fg }}">{{ r.st.t }}</span><sc-if value="{{ r.sold }}" hint-placeholder-val="{{ false }}"> <span class="bdg" style="background: #F1EEFB; color: #3F2F8F">ขายเป็นเครดิต</span></sc-if><sc-if value="{{ r.nra }}" hint-placeholder-val="{{ false }}"> <span class="bdg" style="background: {{ r.nraBg }}; color: {{ r.nraFg }}">{{ r.nraL }}</span></sc-if><div style="font-size: 12px; color: #5B6577; margin-top: 4px; line-height: 1.5">{{ r.why }}</div><sc-if value="{{ r.canNR }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap"><sc-if value="{{ r.nrCanNew }}" hint-placeholder-val="{{ false }}"><button class="lgbtn2" onClick="{{ r.useNew }}" style="height: 30px; padding: 0 10px; font-size: 12px">ใช้ค่าใหม่</button></sc-if><button class="lgbtn2" onClick="{{ r.keepOld }}" style="height: 30px; padding: 0 10px; font-size: 12px">คงค่าเดิม</button></div></sc-if><sc-if value="{{ r.canAck }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px"><button class="lgbtn2" onClick="{{ r.ack }}" style="height: 30px; padding: 0 10px; font-size: 12px">ยืนยันค่านี้</button></div></sc-if></td>
-              </tr></sc-for></tbody>
-            </table></div>
-            <sc-if value="{{ rs.pg.show }}" hint-placeholder-val="{{ false }}"><div class="lgpager"><span>{{ rs.pg.l }}</span><button onClick="{{ rs.pg.prev }}" disabled="{{ rs.pg.noPrev }}" aria-label="หน้าก่อน">‹</button><button onClick="{{ rs.pg.next }}" disabled="{{ rs.pg.noNext }}" aria-label="หน้าถัดไป">›</button></div></sc-if>
           </div>
         </section>
       </sc-if>
@@ -1404,7 +1352,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div>
               </div>
               <sc-if value="{{ dm.hasBlMsg }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FFF4E5; color: #8A4B08">{{ dm.blMsg }}</div></sc-if>
-              <sc-if value="{{ dm.changed }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616; border: 1px solid #F3B8B8"><strong>ต้องตรวจ</strong> — {{ dm.changedL }} · ค่าที่ล็อกไว้ไม่ถูกเขียนทับ และระบบแจ้งเตือนผู้รับผิดชอบแล้ว</div></sc-if>
+              <sc-if value="{{ dm.changed }}" hint-placeholder-val="{{ false }}"><div role="alert" class="note" style="background: #FDECEC; color: #7A1616; border: 1px solid #F3B8B8"><strong>ต้องตรวจ</strong> — {{ dm.changedL }} · ผู้ดูแลตรวจแล้วกดยืนยันในแถวของแต่ละเดือน และระบบแจ้งเตือนผู้รับผิดชอบแล้ว</div></sc-if>
               <sc-if value="{{ dm.neg }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #FDECEC; color: #7A1616">มีเดือนที่ปริมาณที่ลดได้ติดลบ ระบบเก็บค่าตามจริง ไม่ปัดเป็นศูนย์</div></sc-if>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px">
                 <div class="kpi" style="background: #F8FAFC; border-color: #EDEDED; box-shadow: none"><div class="kv2"><span class="kl">ปริมาณที่ลดได้ <button type="button" class="itip" aria-label="คำอธิบาย: {{ gl.red }}" data-tip="{{ gl.red }}">i</button></span><span class="kn" style="color: #0B7A6D">{{ dm.red }}</span><span class="ku">tCO₂e สะสม</span></div></div>
@@ -1437,7 +1385,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     <sc-for list="{{ dm.chart }}" as="b" hint-placeholder-count="6"><div class="lgtip" data-tip="{{ b.tip }}" style="flex: 1; min-width: 0; max-width: 64px; height: 100%; display: flex; align-items: flex-end; justify-content: center"><span style="width: 70%; height: {{ b.h }}px; background: {{ b.col }}; border: 1.5px dashed {{ b.bd }}; box-sizing: border-box; border-radius: 3px 3px 0 0"></span></div></sc-for>
                   </div>
                   <div style="display: flex; gap: 10px; padding: 0 6px"><sc-for list="{{ dm.chart }}" as="b" hint-placeholder-count="6"><span style="flex: 1; min-width: 0; max-width: 64px; text-align: center; font-size: 12px">{{ b.l }}</span></sc-for></div>
-                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #3A4352"><span><span class="lgsw2" style="background: #0B9485"></span>ปิดงวดแล้ว</span><span><span class="lgsw2" style="background: #7FA7D9"></span>คำนวณแล้ว</span><span><span class="lgsw2" style="background: #E5534B"></span>ต้องตรวจ</span><span><span class="lgsw2" style="background: transparent; border: 1.5px dashed #F4B13E"></span>รอข้อมูล (ไม่นับ)</span></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #3A4352"><span><span class="lgsw2" style="background: #7FA7D9"></span>คำนวณแล้ว</span><span><span class="lgsw2" style="background: #E5534B"></span>ต้องตรวจ</span><span><span class="lgsw2" style="background: transparent; border: 1.5px dashed #F4B13E"></span>รอข้อมูล (ไม่นับ)</span></div>
                 </sc-if>
                 <sc-if value="{{ dm.r9 }}" hint-placeholder-val="{{ false }}"><div class="note" style="background: #F7F7F7; color: #374151">คุณเป็นผู้สร้างมาตรการนี้ จึงตรวจเดือนที่ต้องตรวจของมาตรการนี้เองไม่ได้ ผู้ดูแลคนอื่นต้องเป็นผู้ตรวจ</div></sc-if>
                 <sc-if value="{{ dm.noRows }}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0">หลังเริ่มใช้งาน ผู้ใช้บันทึกข้อมูลการปล่อยตามปกติทุกเดือน ไม่ต้องกรอกอะไรเพิ่มในมาตรการ</p></sc-if>
@@ -1523,7 +1471,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div class="hdr-top"><button class="back" onClick="{{ pBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>โครงการทั้งหมด</button><label class="lgf phs"><span class="lgl">เปลี่ยนโครงการ</span><select class="lgsel" value="{{ pSelV }}" onChange="{{ onPSel }}"><sc-for list="{{ pSelOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label></div>
                 <div class="hdr-main">
                   <h1 class="hdr-h1"><span data-tour-a="p1" hidden></span><sc-if value="{{ tm.p1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p1.cls }}" style="background: {{ tm.p1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p1.n }}">{{ tm.p1.n }}</span></sc-if>{{ pd.name }}</h1>
-                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><sc-if value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></sc-if></span>
+                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><sc-if value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></sc-if></span>
                   <span class="hdr-meta"><span>{{ pd.org }}</span><i></i><span>{{ pd.period }}</span><i></i><span>ผู้รับผิดชอบ {{ pd.owner }}</span></span>
                 </div>
                 <div class="stabs" role="tablist" aria-label="ส่วนของโครงการ"><sc-for list="{{ pTabs }}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
@@ -1841,43 +1789,6 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div class="xlnk"><span><strong>แผนจำลอง</strong> คือขั้นตอนวางแผนของโครงการนี้ทีละขั้น · <strong>เทียบชุดมาตรการ</strong> ใช้ลองจัดมาตรการเป็น 3 ชุดแล้วดูว่าชุดไหนถึงเป้าหรืออยู่ในงบ</span><button class="lglink" onClick="{{ goMix }}">เปิดเทียบชุดมาตรการ ›</button></div>
             </sc-if>
 
-            <!-- ===== การยื่น T-VER ===== -->
-            <sc-if value="{{ pTabEv }}" hint-placeholder-val="{{ false }}">
-              <div class="lgcard" style="gap: 14px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1 1 260px">หลักฐานที่ต้องเก็บ · {{ evx.ty }}</h2><span style="font-size: 13px; color: #5B6577">{{ evx.sum }}</span></div>
-                <div class="evl"><sc-for list="{{ evx.items }}" as="x" hint-placeholder-count="3"><div class="evi">
-                  <span class="evc" style="background: {{ x.bg }}; color: {{ x.fg }}" aria-hidden="true">✓</span>
-                  <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 14px; font-weight: 600">{{ x.n }}</strong><span style="font-size: 13px; color: #5B6577">เก็บ{{ x.f }} · {{ x.st }}</span><sc-if value="{{ x.has }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 18px; font-size: 13px"><sc-for list="{{ x.files }}" as="f" hint-placeholder-count="1"><li>{{ f.x }}</li></sc-for></ul></sc-if></div>
-                  <sc-if value="{{ x.canAdd }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ x.add }}" style="height: 36px">แนบไฟล์</button></sc-if>
-                </div></sc-for></div>
-                <span style="font-size: 14px; font-weight: 600">หลักฐานจากมาตรการในโครงการ</span>
-                <sc-if value="{{ evx.noM }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ยังไม่มีมาตรการในโครงการนี้</span></sc-if>
-                <ul style="margin: 0; padding-left: 18px; font-size: 13px"><sc-for list="{{ evx.fromM }}" as="e" hint-placeholder-count="1"><li>{{ e.e }} <span style="color: #5B6577">({{ e.m }})</span></li></sc-for></ul>
-                <span style="font-size: 12px; color: #5B6577">ต้นแบบ: ปุ่มแนบไฟล์จำลองชื่อไฟล์ ไม่ได้อัปโหลดจริง</span>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ pTabTv }}" hint-placeholder-val="{{ false }}">
-              <div class="lgcard" style="gap: 20px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center">
-                  <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="t1" hidden></span><sc-if value="{{ tm.t1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t1.cls }}" style="background: {{ tm.t1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t1.n }}">{{ tm.t1.n }}</span></sc-if>การยื่นโครงการเข้า T-VER</span><span style="font-size: 14px; color: #5B5B5B">{{ pd.tvSub }}</span></div>
-                  <sc-if value="{{ pd.tver }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ pd.tvReport }}">ร่างรายงานยื่น อบก.</button></sc-if>
-                  <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><button class="{{ pd.tvBtnCls }}" onClick="{{ pd.tvToggle }}">{{ pd.tvBtnL }}</button></sc-if>
-                </div>
-                <div><span data-tour-a="t2" hidden></span><sc-if value="{{ tm.t2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.t2.cls }}" style="background: {{ tm.t2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.t2.n }}">{{ tm.t2.n }}</span></sc-if></div>
-                <ol aria-label="ขั้นตอน T-VER" style="list-style: none; margin: 0; padding: 0; display: flex">
-                  <sc-for list="{{ pd.tvSteps }}" as="x" hint-placeholder-count="5"><li style="flex: 1 1 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 6px; min-width: 0; text-align: center">
-                    <sc-if value="{{ x.line }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; top: 13px; left: 50%; width: 100%; border-top: 1px solid #D6D6D6"></span></sc-if>
-                    <span style="position: relative; width: 26px; height: 26px; border-radius: 999px; background: {{ x.nb }}; color: #FFFFFF; font-size: 13px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #FFFFFF">{{ x.n }}</span>
-                    <span style="font-size: 14px; font-weight: {{ x.fw }}; line-height: 1.4">{{ x.t }}</span>
-                    <span style="font-size: 12px; color: #5B5B5B; line-height: 1.4">{{ x.w }}</span>
-                    <span style="font-size: 12px; padding: 2px 10px; border-radius: 999px; background: {{ x.pb }}; color: {{ x.pf }}; white-space: nowrap">{{ x.stL }}</span>
-                  </li></sc-for>
-                </ol>
-                <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span><strong>หมายเหตุ:</strong> {{ pd.tvNote }}</span></div>
-              </div>
-            </sc-if>
-
             <!-- ===== รายการโครงการ ===== -->
             <sc-if value="{{ pTabList }}" hint-placeholder-val="{{ false }}">
               <div class="ph">
@@ -1892,7 +1803,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <thead><tr><th scope="col" style="width: 30%">โครงการ</th><th scope="col" style="width: 15%">สถานะ</th><th scope="col" style="width: 19%">ประเภท</th><th scope="col" style="width: 17%">ลดได้ เทียบเป้าโครงการ</th><th scope="col" style="width: 11%">มาตรการ</th><th scope="col" style="width: 8%"><span class="vh">เปิด</span></th></tr></thead>
                 <tbody><sc-for list="{{ pList }}" as="p" hint-placeholder-count="3"><tr>
                   <td class="pn"><button class="pnb" onClick="{{ p.go }}">{{ p.name }}</button><span class="ps"><span class="pid">{{ p.id }}</span><span>{{ p.org }}</span><i></i><span>{{ p.period }}</span></span></td>
-                  <td class="pst"><span class="pstl" style="color: {{ p.stFg }}"><span class="pdot" style="background: {{ p.stFg }}"></span>{{ p.stL }}</span><span class="psub">{{ p.tvL }}</span></td>
+                  <td class="pst"><span class="pstl" style="color: {{ p.stFg }}"><span class="pdot" style="background: {{ p.stFg }}"></span>{{ p.stL }}</span></td>
                   <td class="pty" data-tour="{{ p.tourT }}"><span class="ptyi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.tyIc }}"></path></svg></span><span class="ptyt"><span>{{ p.tyL }}</span><span class="psub">{{ p.moL }}</span></span></td>
                   <td class="pg"><sc-if value="{{ p.hasGoal }}" hint-placeholder-val="{{ true }}"><span class="pgv"><span><strong>{{ p.appr }}</strong> / {{ p.goalT }} t</span><span class="pgp">{{ p.gw }}%</span></span><span class="pgb"><span style="width: {{ p.gw }}%"></span></span></sc-if><sc-if value="{{ p.noGoal }}" hint-placeholder-val="{{ false }}"><span class="pgv"><span><strong>{{ p.appr }}</strong> t</span></span><span class="psub">ยังไม่ตั้งเป้าโครงการ</span></sc-if></td>
                   <td class="pm"><span><strong>{{ p.n }}</strong> มาตรการ</span><button class="lglink" onClick="{{ p.goSim }}">{{ p.nPlans }} แผนจำลอง ›</button></td>
@@ -1901,7 +1812,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <sc-if value="{{ pViewCards }}" hint-placeholder-val="{{ false }}">
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px">
                 <sc-for list="{{ pList }}" as="p" hint-placeholder-count="2"><div class="ocard hv">
-                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ p.id }}</span><span class="pill" style="background: {{ p.tvBg }}; color: {{ p.tvFg }}">{{ p.tvL }}</span><span class="pill" style="background: {{ p.stBg }}; color: {{ p.stFg }}">{{ p.stL }}</span></span>
+                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ p.id }}</span><span class="pill" style="background: {{ p.stBg }}; color: {{ p.stFg }}">{{ p.stL }}</span></span>
                   <span style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center" data-tour="{{ p.tourT }}"><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.tyIc }}"></path></svg>{{ p.tyL }}</span><span class="mob">{{ p.moL }}</span></span>
                   <span style="display: flex; flex-direction: column; gap: 4px"><button onClick="{{ p.go }}" style="border: 0; background: transparent; padding: 0; text-align: left; font: inherit; font-size: 17px; font-weight: 600; color: #041F3F; cursor: pointer; line-height: 1.45">{{ p.name }}</button><span style="font-size: 13px; color: #5B6577">{{ p.org }} · {{ p.period }}</span></span>
                   <span style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; font-size: 13px; color: #5B6577"><span>ลดได้ เทียบเป้าโครงการ</span><span><strong style="color: #041F3F; font-weight: 600">{{ p.appr }}</strong> / {{ p.goalT }} tCO₂e ({{ p.gw }}%)</span></span><span style="height: 8px; border-radius: 999px; background: #EEF0F3; overflow: hidden; display: flex"><span style="width: {{ p.gw }}%; background: #0B9485; border-radius: 999px"></span></span></span>
@@ -1924,7 +1835,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div class="hdr-top"><button class="back" onClick="{{ pBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>โครงการทั้งหมด</button><label class="lgf phs"><span class="lgl">เปลี่ยนโครงการ</span><select class="lgsel" value="{{ pSelV }}" onChange="{{ onPSel }}"><sc-for list="{{ pSelOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label></div>
                 <div class="hdr-main">
                   <h1 class="hdr-h1">{{ pd.name }}</h1>
-                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><sc-if value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></sc-if></span>
+                  <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><sc-if value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></sc-if></span>
                   <span class="hdr-meta"><span>{{ pd.org }}</span><i></i><span>{{ pd.period }}</span><i></i><span>ผู้รับผิดชอบ {{ pd.owner }}</span></span>
                 </div>
                 <div class="stabs" role="tablist" aria-label="ส่วนของโครงการ"><sc-for list="{{ pTabs }}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}">{{ t.l }}</button></sc-for></div>
@@ -1959,8 +1870,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </div>
                 </div>
                 <div class="mpx-k">
-                  <div><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span><strong>สิ่งที่ทำจริงหนึ่งอย่าง</strong> ผูกกับกิจกรรมที่มีอยู่แล้ว เช่น มิเตอร์ไฟอาคาร A</span><ul><li>มีค่าฐาน 12 เดือน และผลรายเดือนที่ผู้ดูแลอนุมัติและล็อก</li><li>นับเข้าเป้าองค์กรที่ระดับนี้ระดับเดียว</li><li>อยู่ได้โดยไม่ต้องมีโครงการ · เฟส 1</li></ul></div>
-                  <div><span class="tg tg-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>โครงการ</span><span><strong>แผนงานที่รวมหลายมาตรการ</strong> มีงบ ช่วงเวลา ผู้รับผิดชอบ และเป้าของตัวเอง</span><ul><li>ปริมาณที่ลดได้ของโครงการ = ผลรวมของมาตรการในโครงการ ไม่คำนวณเอง</li><li>งานคืบหน้า % ไม่ใช่ปริมาณที่ลดได้ · งบไม่กระจายลงมาตรการ</li><li>ใช้จำลอง เทียบชุดมาตรการ และยื่น T-VER · ระยะถัดไป</li></ul></div>
+                  <div><span class="tg tg-m"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>มาตรการ</span><span><strong>สิ่งที่ทำจริงหนึ่งอย่าง</strong> ผูกกับกิจกรรมที่มีอยู่แล้ว เช่น มิเตอร์ไฟอาคาร A</span><ul><li>มีค่าฐาน 12 เดือน และผลรายเดือนที่ระบบคำนวณให้ทุกเดือน</li><li>นับเข้าเป้าองค์กรที่ระดับนี้ระดับเดียว</li><li>อยู่ได้โดยไม่ต้องมีโครงการ · เฟส 1</li></ul></div>
+                  <div><span class="tg tg-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z"></path></svg>โครงการ</span><span><strong>แผนงานที่รวมหลายมาตรการ</strong> มีงบ ช่วงเวลา ผู้รับผิดชอบ และเป้าของตัวเอง</span><ul><li>ปริมาณที่ลดได้ของโครงการ = ผลรวมของมาตรการในโครงการ ไม่คำนวณเอง</li><li>งานคืบหน้า % ไม่ใช่ปริมาณที่ลดได้ · งบไม่กระจายลงมาตรการ</li><li>ใช้จำลองและเทียบชุดมาตรการ</li></ul></div>
                 </div>
               </section>
             </sc-if>
@@ -2022,106 +1933,6 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <span style="font-size: 12.5px; color: #5B6577; line-height: 1.6">{{ mx.foot }}</span>
             </div>
             </sc-if>
-          </div>
-        </section>
-      </sc-if>
-
-      <!-- ================= MACC (ระยะถัดไป) ================= -->
-      <sc-if value="{{ isMacc }}" hint-placeholder-val="{{ false }}">
-        <section class="legacy lgpage rx" aria-label="ความคุ้มค่า MACC">
-          <div class="lgbody">
-            <div class="ph">
-              <div class="pht"><h1><span data-tour-a="c1" hidden></span><sc-if value="{{ tm.c1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c1.cls }}" style="background: {{ tm.c1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c1.n }}">{{ tm.c1.n }}</span></sc-if>ความคุ้มค่า (MACC) <span class="p1">ระยะถัดไป</span></h1><span class="sub">เรียงจากคุ้มที่สุดไปแพงที่สุด ต่อการลด 1 ตัน</span></div>
-              <label class="lgf" style="flex: 0 1 340px"><span class="lgl">สูตรความคุ้มค่า</span><select class="lgsel" value="{{ maccFxV }}" onChange="{{ onMaccFx }}"><option value="mac">ต้นทุนสุทธิต่อตัน (ไม่คิดลด)</option><option value="macd">ต้นทุนสุทธิต่อตัน (คิดลด)</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
-            </div>
-            <div class="lgsum" style="display: block; line-height: 1.7"><strong>สูตรที่ใช้ :</strong> {{ maccFxL }}<br><strong>เกณฑ์จัดอันดับ :</strong> คาดว่าจะลดได้ต่อปีมากกว่า 0 และมีข้อมูลการเงินครบ 4 ค่า</div>
-
-            <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
-              <sc-if value="{{ isMaccBar }}" hint-placeholder-val="{{ true }}">
-              <details class="rdh"><summary>วิธีอ่านกราฟนี้</summary><div class="lggrid3" style="gap: 12px; margin-top: 10px">
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #0B9485; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↓</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">แท่งอยู่ใต้เส้น 0</strong><span style="color: #5B5B5B">ได้เงินคืนมากกว่าที่ลงทุน · ควรทำก่อน</span></span></div></div>
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #F4B13E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↑</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">แท่งอยู่เหนือเส้น 0</strong><span style="color: #5B5B5B">มีต้นทุนสุทธิต่อตันที่ลด · ยิ่งสูงยิ่งแพง</span></span></div></div>
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #041F3F; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↔</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ความกว้างของแท่ง</strong><span style="color: #5B5B5B">ปริมาณที่ลดได้ต่อปี · ยิ่งกว้างยิ่งลดได้มาก</span></span></div></div>
-              </div></details>
-              </sc-if>
-              <sc-if value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}">
-              <details class="rdh"><summary>วิธีอ่านกราฟนี้</summary><div class="lggrid3" style="gap: 12px; margin-top: 10px">
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #0B9485; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↓</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ฟองอยู่ใต้เส้น 0</strong><span style="color: #5B5B5B">ได้เงินคืนมากกว่าที่ลงทุน · ช่องขวาล่าง (แรเงา) คือลดมากและได้เงินคืน ควรทำก่อน</span></span></div></div>
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #F4B13E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↑</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ฟองอยู่เหนือเส้น 0</strong><span style="color: #5B5B5B">มีต้นทุนสุทธิต่อตันที่ลด · ยิ่งสูงยิ่งแพง</span></span></div></div>
-                <div class="lgcard" style="padding: 18px 20px"><div style="display: flex; gap: 12px; align-items: flex-start"><span style="width: 32px; height: 32px; border-radius: 999px; background: #041F3F; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 600">↔</span><span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">ตำแหน่งซ้าย–ขวา และขนาดฟอง</strong><span style="color: #5B5B5B">ยิ่งขวายิ่งลดได้มากต่อปี · ยิ่งฟองใหญ่ยิ่งใช้เงินลงทุนมาก</span></span></div></div>
-              </div></details>
-              </sc-if>
-              <div class="lgcard" style="gap: 16px; padding: 22px 24px">
-                <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="c2" hidden></span><sc-if value="{{ tm.c2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c2.cls }}" style="background: {{ tm.c2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c2.n }}">{{ tm.c2.n }}</span></sc-if>{{ maccTitle }}</span><span role="group" aria-label="รูปแบบกราฟ" style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #EEF1F5"><sc-for list="{{ maccViews }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.go }}" aria-pressed="{{ v.on }}" style="border: 0; min-height: 36px; padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: {{ v.fw }}; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.l }}</button></sc-for></span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0A7A6E"></span>ได้เงินคืน (ใต้เส้น 0)</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #E0913F"></span>มีต้นทุน (เหนือเส้น 0)</span><sc-if value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ขนาดฟอง = เงินลงทุน</span></sc-if></div>
-                <sc-if value="{{ hasMacc }}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; line-height: 1.6; padding: 10px 14px; border-radius: 8px; background: #F4F6F9">{{ maccTake }}</div></sc-if>
-                <sc-if value="{{ hasMacc }}" hint-placeholder-val="{{ true }}">
-                  <sc-if value="{{ isMaccBar }}" hint-placeholder-val="{{ true }}">
-                  <div style="display: flex; gap: 8px">
-                    <div style="width: 22px; display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-90deg); white-space: nowrap; font-size: 12px; font-weight: 600; color: #374151">ต้นทุนสุทธิ (บาท ต่อ 1 tCO₂e ที่ลด)</span></div>
-                    <div style="position: relative; width: 64px; height: 336px; flex: 0 0 auto"><sc-for list="{{ maccY }}" as="y" hint-placeholder-count="5"><span style="position: absolute; right: 6px; top: {{ y.t }}px; font-size: 12px; color: {{ y.fg }}; font-weight: {{ y.fw }}; white-space: nowrap">{{ y.l }}</span></sc-for></div>
-                    <div style="flex: 1; min-width: 0; overflow-x: auto">
-                      <div style="position: relative; min-width: 560px; height: 336px; border-left: 1px solid #E6E6E6">
-                        <sc-for list="{{ maccY }}" as="y" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{ y.g }}px; height: {{ y.gh }}px; background: {{ y.gc }}"></div></sc-for>
-                        <span style="position: absolute; right: 4px; top: {{ maccZeroL }}px; font-size: 11px; font-weight: 600; color: #041F3F; background: #FFFFFF; padding: 0 4px">0 = คุ้มทุนพอดี</span>
-                        <sc-for list="{{ macc }}" as="m" hint-placeholder-count="5">
-                          <button onClick="{{ m.pick }}" aria-label="{{ m.aria }}" style="position: absolute; left: {{ m.left }}%; width: {{ m.w }}%; top: {{ m.top }}px; height: {{ m.h }}px; padding: 0; border: 0; background: transparent; min-width: 8px"><span style="display: block; width: calc(100% - 3px); height: 100%; margin-left: 1.5px; border-radius: 2px; background: {{ m.c }}; opacity: {{ m.op }}; outline: {{ m.ol }}; outline-offset: 2px"></span></button>
-                          <sc-if value="{{ m.inside }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: calc({{ m.left }}% + 10px); width: calc({{ m.w }}% - 20px); top: {{ m.it }}px; display: flex; flex-direction: column; gap: 2px; color: {{ m.tx }}; pointer-events: none; overflow: hidden"><span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ m.n }}. {{ m.name }}</span><span style="font-size: 12px; white-space: nowrap">{{ m.costL }} บาท/t · ลด {{ m.redL }} t/ปี</span></span></sc-if>
-                          <sc-if value="{{ m.outside }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: {{ m.ol2 }}%; transform: translateX({{ m.otx }}); top: {{ m.lt }}px; text-align: center; font-size: 12px; white-space: nowrap; pointer-events: none"><strong style="font-weight: 600">{{ m.n }}</strong> · {{ m.costL }}</span></sc-if>
-                        </sc-for>
-                      </div>
-                      <div style="position: relative; min-width: 560px; height: 20px; border-top: 1px solid #E6E6E6"><sc-for list="{{ maccX }}" as="x" hint-placeholder-count="3"><span style="position: absolute; left: {{ x.p }}%; transform: translateX({{ x.tx }}); font-size: 12px; color: #5B5B5B; white-space: nowrap">{{ x.l }}</span></sc-for></div>
-                      <div style="text-align: center; font-size: 12px; font-weight: 600; color: #374151">ปริมาณที่ลดได้สะสม (tCO₂e/ปี) · แท่งยิ่งกว้าง ยิ่งลดได้มาก</div>
-                    </div>
-                  </div>
-                  </sc-if>
-                  <sc-if value="{{ isMaccBub }}" hint-placeholder-val="{{ false }}">
-                  <div style="display: flex; gap: 8px">
-                    <div style="width: 22px; display: flex; align-items: center; justify-content: center"><span style="transform: rotate(-90deg); white-space: nowrap; font-size: 12px; font-weight: 600; color: #374151">ต้นทุนสุทธิ (บาท ต่อ 1 tCO₂e ที่ลด)</span></div>
-                    <div style="position: relative; width: 64px; height: 440px; flex: 0 0 auto"><sc-for list="{{ bubY }}" as="y" hint-placeholder-count="5"><span style="position: absolute; right: 6px; top: {{ y.t }}px; font-size: 12px; color: {{ y.fg }}; font-weight: {{ y.fw }}; white-space: nowrap">{{ y.l }}</span></sc-for></div>
-                    <div style="flex: 1; min-width: 0; overflow-x: auto">
-                      <div style="position: relative; min-width: 560px; height: 440px; border-left: 1px solid #E6E6E6; overflow: hidden">
-                        <div style="position: absolute; left: {{ bubQ.x }}%; right: 0; top: {{ bubQ.z }}px; bottom: 0; background: #EAF5F2"></div>
-                        <sc-for list="{{ bubY }}" as="y" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{ y.g }}px; height: {{ y.gh }}px; background: {{ y.gc }}"></div></sc-for>
-                        <div style="position: absolute; top: 0; bottom: 0; left: {{ bubQ.x }}%; border-left: 1px dashed #9AA3B2"></div>
-                        <span style="position: absolute; right: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #0A6B60">ทำทันที · ลดมาก + ได้เงินคืน</span>
-                        <span style="position: absolute; left: 8px; bottom: 8px; font-size: 12px; color: #5B6577">ทำได้เลย · คุ้มแต่ลดน้อย</span>
-                        <span style="position: absolute; left: 8px; top: 8px; font-size: 12px; color: #5B6577">ทบทวน · ลดน้อย + มีต้นทุน</span>
-                        <span style="position: absolute; right: 8px; top: 8px; font-size: 12px; color: #9A4E08">ลงทุนเชิงกลยุทธ์ · ลดมาก + มีต้นทุน</span>
-                        <sc-for list="{{ macc }}" as="m" hint-placeholder-count="5">
-                          <button onClick="{{ m.pick }}" onMouseEnter="{{ m.hin }}" onMouseLeave="{{ m.hout }}" onFocus="{{ m.hin }}" onBlur="{{ m.hout }}" aria-label="{{ m.aria }}" style="position: absolute; left: calc({{ m.bx }}% - {{ m.br }}px); top: {{ m.bt }}px; width: {{ m.bd }}px; height: {{ m.bd }}px; padding: 0; border: 2px solid #FFFFFF; border-radius: 999px; background: {{ m.c }}; opacity: {{ m.bop }}; outline: {{ m.ol }}; outline-offset: 2px; color: {{ m.tx }}; font-size: 15px; font-weight: 600">{{ m.n }}</button>
-                        </sc-for>
-                        <sc-for list="{{ macc }}" as="m" hint-placeholder-count="5">
-                          <sc-if value="{{ m.hov }}" hint-placeholder-val="{{ false }}"><div role="tooltip" style="position: absolute; z-index: 5; left: {{ m.tipX }}%; transform: translateX({{ m.tipTx }}); top: {{ m.tipY }}px; width: 252px; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: #041F3F; color: #FFFFFF; font-size: 13px; line-height: 1.5; pointer-events: none">
-                            <div style="font-weight: 600; margin-bottom: 4px">{{ m.n }}. {{ m.name }}</div>
-                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">ลดได้</span><span>{{ m.redL }} tCO₂e/ปี</span></div>
-                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">ต้นทุนสุทธิ</span><span style="font-weight: 600">{{ m.costL }} บาท/t</span></div>
-                            <div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #C9D3E3">เงินลงทุน</span><span>{{ m.capex }} บาท</span></div>
-                          </div></sc-if>
-                        </sc-for>
-                      </div>
-                      <div style="position: relative; min-width: 560px; height: 20px; border-top: 1px solid #E6E6E6"><sc-for list="{{ bubX }}" as="x" hint-placeholder-count="4"><span style="position: absolute; left: {{ x.p }}%; transform: translateX({{ x.tx }}); font-size: 12px; color: #5B5B5B; white-space: nowrap">{{ x.l }}</span></sc-for></div>
-                      <div style="text-align: center; font-size: 12px; font-weight: 600; color: #374151">คาดว่าจะลดได้ต่อปี (tCO₂e/ปี) · ยิ่งขวายิ่งลดได้มาก · เส้นประ = ค่ากลางของคาดว่าจะลดได้ ({{ bubQ.mL }} tCO₂e) · ชี้ที่ฟองเพื่อดูชื่อมาตรการ</div>
-                    </div>
-                  </div>
-                  </sc-if>
-                </sc-if>
-                <div style="display: flex; gap: 8px; align-items: center; font-size: 13px; color: #5B6577"><span data-tour-a="c3" hidden></span><sc-if value="{{ tm.c3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c3.cls }}" style="background: {{ tm.c3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c3.n }}">{{ tm.c3.n }}</span></sc-if>ตารางข้อมูลที่ใช้คำนวณ<sc-if value="{{ hasMaccSel }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ maccJump }}" style="margin-left: 8px">ไปที่แถวในตาราง ↓</button></sc-if></div>
-                <div class="lgtw"><table class="lgtb">
-                  <thead><tr><th>#</th><th>ID</th><th>มาตรการ</th><th style="text-align: right">คาดว่าจะลดได้ (tCO₂e/ปี)</th><th style="text-align: right">เงินลงทุน (บาท)</th><th style="text-align: right">อายุ (ปี)</th><th style="text-align: right">ค่าใช้จ่ายเพิ่ม/ปี</th><th style="text-align: right">ประหยัด/ปี</th><th style="text-align: right">บาท/tCO₂e</th><th style="text-align: center">สถานะงาน</th></tr></thead>
-                  <tbody><sc-for list="{{ macc }}" as="m" hint-placeholder-count="5"><tr id="mr-{{ m.id }}" style="background: {{ m.rowBg }}">
-                    <td><button class="lglink" onClick="{{ m.pick }}" aria-label="ไฮไลต์แท่ง {{ m.n }}" style="padding: 0 4px">{{ m.n }}</button></td><td style="white-space: nowrap">{{ m.id }}</td><td style="min-width: 220px">{{ m.name }}<span style="display: block; font-size: 12px; color: #6B6B6B">โครงการ {{ m.proj }}</span></td>
-                    <td style="text-align: right">{{ m.red }}</td><td style="text-align: right">{{ m.capex }}</td><td style="text-align: right">{{ m.life }}</td><td style="text-align: right">{{ m.opex }}</td><td style="text-align: right">{{ m.save }}</td><td style="text-align: right; font-weight: 600; color: {{ m.cTx }}">{{ m.cost }}</td>
-                    <td style="text-align: center"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #EDEDED; white-space: nowrap">{{ m.work }}</span></td>
-                  </tr></sc-for></tbody>
-                </table></div>
-              </div>
-            </sc-if>
-
-            <details class="lgcard" style="padding: 18px 24px; gap: 12px">
-              <summary style="cursor: pointer; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: center"><span data-tour-a="c4" hidden></span><sc-if value="{{ tm.c4.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.c4.cls }}" style="background: {{ tm.c4.bg }}" aria-label="คู่มือขั้นที่ {{ tm.c4.n }}">{{ tm.c4.n }}</span></sc-if>ยังไม่จัดอันดับ ({{ maccUnN }} รายการ) <span style="font-weight: 400; font-size: 13px; color: #5B6577">· ดูได้แต่ข้อมูลยังไม่พอคำนวณ</span></summary>
-              <div class="lgtw" style="margin-top: 12px"><table class="lgtb"><thead><tr><th>ID</th><th>มาตรการ</th><th>เหตุผล</th></tr></thead>
-                <tbody><sc-for list="{{ maccUn }}" as="u" hint-placeholder-count="3"><tr><td style="white-space: nowrap">{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.why }}</td></tr></sc-for></tbody></table></div>
-            </details>
           </div>
         </section>
       </sc-if>
@@ -2673,19 +2484,19 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <div style="display: flex; flex-direction: column; gap: 16px">
         <section class="card">
           <h1 class="h2" style="font-size: 20px">รายงานการลดก๊าซเรือนกระจก</h1>
-          <span class="mut">รายงานนับเดือนที่คำนวณแล้วและปิดงวดแล้ว · เดือนที่ต้องตรวจแสดงจำนวนแยก · ปริมาณที่ลดได้แสดงคู่กับบัญชีการปล่อย โดยไม่แก้ตัวเลขการปล่อยเดิม และไม่นับเดือนที่ขายเป็นเครดิต T-VER แล้ว</span>
+          <span class="mut">รายงานนับเดือนที่คำนวณแล้ว · เดือนที่ต้องตรวจแสดงจำนวนแยก · ปริมาณที่ลดได้แสดงคู่กับบัญชีการปล่อย โดยไม่แก้ตัวเลขการปล่อยเดิม</span>
           <ol aria-label="รอบรายงานความคืบหน้า" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 8px">
             <sc-for list="{{ cycle }}" as="c" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 1px solid #CBD3DE; background: {{ c.bg }}; color: {{ c.fg }}"><span style="font-size: 12px; font-weight: 700">ขั้น {{ c.n }} · {{ c.st }}</span><strong style="font-size: 14px">{{ c.t }}</strong><span style="font-size: 12px; opacity: .85">{{ c.d }}</span></li></sc-for>
           </ol>
           <span class="mut" style="font-size: 12px">วงจรตั้งเป้า → รายงานประจำปี → ประเมินปลายรอบ ตามแนวทาง SBTi Corporate Net-Zero Standard V2.0</span>
         </section>
         <section class="card" aria-label="สรุปตามเป้าหมาย" style="padding: 0; gap: 0; overflow: hidden">
-          <div style="padding: 22px 26px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 16px">สรุปตามเป้าหมาย</h2><span class="mut" style="font-size: 12px">นับเดือนที่คำนวณแล้วและปิดงวดแล้ว · เดือนที่ต้องตรวจแสดงจำนวนไว้ให้เห็น</span></div>
+          <div style="padding: 22px 26px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 16px">สรุปตามเป้าหมาย</h2><span class="mut" style="font-size: 12px">นับเดือนที่คำนวณแล้ว · เดือนที่ต้องตรวจแสดงจำนวนไว้ให้เห็น</span></div>
           <div style="overflow-x: auto"><table class="tb lite"><thead><tr><th>เป้าหมาย</th><th class="num">มาตรการ</th><th class="num">ลดได้ (t)</th><th class="num">เดือนที่ต้องตรวจ</th></tr></thead>
             <tbody><sc-for list="{{ rep }}" as="g" hint-placeholder-count="3"><tr><td style="min-width: 260px"><strong style="font-weight: 600">{{ g.name }}</strong><div class="mut" style="font-size: 12px">{{ g.code }}</div></td><td class="num">{{ g.n }}</td><td class="num" style="color: #1F6B5C; font-weight: 700">{{ g.red }}</td><td class="num mut">{{ g.nNR }}</td></tr></sc-for></tbody></table></div>
         </section>
         <section class="card" aria-label="รายการที่นับ" style="padding: 0; gap: 0; overflow: hidden">
-          <div style="padding: 22px 26px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 16px">รายการที่นับในรายงาน</h2><span class="mut" style="font-size: 12px">อ้างอิงเดือนที่คำนวณแล้ว เดือนที่ปิดงวด และตัวคูณการปล่อยที่ใช้ ตรวจย้อนกลับได้</span></div>
+          <div style="padding: 22px 26px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline"><h2 class="h3" style="flex: 1 1 240px; font-size: 16px">รายการที่นับในรายงาน</h2><span class="mut" style="font-size: 12px">อ้างอิงเดือนที่คำนวณแล้วและตัวคูณการปล่อยที่ใช้ ตรวจย้อนกลับได้</span></div>
           <div style="overflow-x: auto"><table class="tb lite"><thead><tr><th>มาตรการ</th><th>องค์กร</th><th>เดือนที่นับและตัวคูณการปล่อยที่ใช้</th><th class="num">ลดได้ (t)</th></tr></thead>
             <tbody><sc-for list="{{ repM }}" as="m" hint-placeholder-count="2"><tr><td style="min-width: 240px"><strong style="font-weight: 600">{{ m.name }}</strong><div class="mut" style="font-size: 12px">{{ m.id }}</div></td><td>{{ m.org }}</td><td><span class="bdg" style="background: #EEF2F6; color: #14213D">{{ m.rounds }}</span></td><td class="num" style="color: #1F6B5C; font-weight: 700">{{ m.appr }}</td></tr></sc-for></tbody></table></div>
         </section>
@@ -2779,7 +2590,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   </sc-if>
                   <sc-if value="{{ wz.isR }}" hint-placeholder-val="{{ false }}">
                     <div class="subbox"><strong style="font-size: 14px">ชนิดสารทำความเย็น <span style="color: #D9453B">*</span></strong>
-                      <label class="lgf" style="max-width: 320px"><span class="lgl">สาร</span><select class="lgsel" value="{{ wz.gas }}" onChange="{{ wz.onGas }}"><sc-for list="{{ wz.gasOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                      
                       <span class="hint">{{ wz.gasL }} · ลดได้ = (กก. ที่เติมช่วงฐาน − กก. ที่เติมจริง) × GWP</span></div>
                   </sc-if>
                   <sc-if value="{{ wz.isE }}" hint-placeholder-val="{{ false }}">
@@ -2796,14 +2607,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <sc-if value="{{ wz.goalOk }}" hint-placeholder-val="{{ false }}"><span class="hint" style="color: #0B7A6D">✓ {{ wz.goalOkL }}</span></sc-if>
                 </div>
                 <details class="wzsec wzmore">
-                  <summary>ข้อมูลเพิ่มเติม <span class="hint">ไม่บังคับ · หลักฐาน คาดว่าจะลดได้ต่อปี และตัวเลขการเงิน</span></summary>
+                  <summary>ข้อมูลเพิ่มเติม <span class="hint">ไม่บังคับ · หลักฐาน และคาดว่าจะลดได้ต่อปี</span></summary>
                   <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 14px">
                     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end"><label class="lgff" style="flex: 1 1 280px"><span>ไฟล์หลักฐาน</span><input class="lgin" value="{{ wz.evIn }}" onInput="{{ wz.onEvIn }}" placeholder="เช่น ใบส่งมอบงานติดตั้ง.pdf"></label><button class="lgbtn2" onClick="{{ wz.addEv }}">แนบไฟล์</button></div>
                     <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ wz.evid }}" as="e" hint-placeholder-count="1"><span class="atchip">{{ e.n }} <button class="lglink" onClick="{{ e.rm }}" aria-label="ลบ {{ e.n }}" style="padding: 0 0 0 4px">✕</button></span></sc-for></div>
                     <div class="lgfg">
                       <label class="lgff"><span>ค่าประมาณคาดว่าจะลดได้ (tCO₂e/ปี)</span><input class="lgin" type="number" value="{{ wz.exAnte }}" onInput="{{ wz.onExAnte }}" placeholder="ใช้วางแผน"></label>
-                      <label class="lgff"><span>เงินลงทุน (บาท)</span><input class="lgin" type="number" value="{{ wz.capex }}" onInput="{{ wz.onCapex }}"></label>
-                      <label class="lgff"><span>ค่าใช้จ่ายที่ประหยัดได้ (บาท/ปี)</span><input class="lgin" type="number" value="{{ wz.save }}" onInput="{{ wz.onSave }}"></label>
                     </div>
                   </div>
                 </details>
@@ -2845,7 +2654,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                         </tr></sc-for></tbody></table></div>
                     </sc-if>
                     <details class="subbox" open="{{ wz.hasVr }}">
-                      <summary style="cursor: pointer; font-weight: 600; font-size: 14px">ปรับค่าฐานตามตัวแปร <span class="hint" style="font-weight: 400">ไม่บังคับ · เลือกได้ไม่เกิน 3 ตัว · เลือกแล้ว {{ wz.vrN }}</span></summary>
+                      <summary style="cursor: pointer; font-weight: 600; font-size: 14px">ปรับค่าฐานตามตัวแปร <span class="hint" style="font-weight: 400">ไม่บังคับ · เลือกได้ 1 ตัว · เลือกแล้ว {{ wz.vrN }}</span></summary>
                       <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px">
                         <div role="group" aria-label="ตัวแปร" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ wz.vrPick }}" as="v" hint-placeholder-count="4"><button type="button" class="vrchip" aria-pressed="{{ v.on }}" disabled="{{ v.dis }}" onClick="{{ v.tog }}" style="border-color: {{ v.bd }}; background: {{ v.bg }}">{{ v.mark }} {{ v.l }} <span style="font-size: 12px; color: #5B6577">{{ v.u }}</span></button></sc-for></div>
                         <sc-if value="{{ wz.hasVr }}" hint-placeholder-val="{{ false }}"><label class="lgff" style="max-width: 420px"><span>วิธีปรับ</span><span class="lgsw"><select class="lgin" value="{{ wz.vm }}" onChange="{{ wz.onVm }}"><option value="ratio" disabled="{{ wz.vmMany }}">อัตราส่วน (ตัวแปรเดียว)</option><option value="ols">สมการถดถอย (OLS) จาก 12 เดือนฐาน</option></select></span></label></sc-if>
@@ -2863,7 +2672,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <aside class="wzside" aria-label="สรุปมาตรการ">
               <strong style="font-size: 15px">สรุป</strong>
               <dl class="wzsum"><sc-for list="{{ wz.sum }}" as="x" hint-placeholder-count="6"><div><dt>{{ x.k }}</dt><dd style="color: {{ x.c }}">{{ x.v }}</dd></div></sc-for></dl>
-              <div class="wznext"><strong>หลังบันทึก</strong><span>ผู้ดูแลอนุมัติค่าฐานครั้งเดียว จากนั้นระบบคำนวณปริมาณที่ลดได้ทุกเดือนให้เอง และผู้ดูแลปิดงวดรายไตรมาสหรือรายปีในหน้า “ผลรายเดือน”</span></div>
+              <div class="wznext"><strong>หลังบันทึก</strong><span>ผู้ดูแลอนุมัติค่าฐานครั้งเดียว จากนั้นระบบคำนวณปริมาณที่ลดได้ทุกเดือนให้เอง ดูผลได้ในหน้ารายละเอียดมาตรการ</span></div>
             </aside>
           </div>
 
@@ -2974,7 +2783,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
       <div class="lgdb" style="display: flex; flex-direction: column; gap: 18px">
         <ol class="pfst" aria-label="ขั้นตอนสร้างโครงการ" data-tour-a="f0"><sc-for list="{{ pf.steps }}" as="x" hint-placeholder-count="3"><li><sc-if value="{{ x.line }}" hint-placeholder-val="{{ true }}"><span class="ln" aria-hidden="true"></span></sc-if><button onClick="{{ x.go }}" aria-current="{{ x.cur }}" disabled="{{ x.dis }}"><span class="nb" style="background: {{ x.nb }}">{{ x.n }}</span><span style="font-size: 14px; font-weight: {{ x.fw }}">{{ x.t }}</span><span style="font-size: 12px; color: #5B6577; text-align: center; line-height: 1.4">{{ x.sum }}</span></button></li></sc-for></ol>
         <sc-if value="{{ pf.s1 }}" hint-placeholder-val="{{ true }}">
-          <div><strong style="font-size: 15px">ขั้นที่ 1 · ลดเรื่องอะไร</strong><p style="margin: 4px 0 0; font-size: 13px; color: #5B6577">ประเภทโครงการกำหนดกิจกรรมที่ผูกได้ คลังทางเลือกการลด ตัวชี้วัดเฉพาะเรื่อง และหลักฐานที่ต้องเก็บ · ตัวเลขคือการปล่อยจริง 12 เดือนล่าสุดของกิจกรรมที่เกี่ยวข้อง</p></div>
+          <div><strong style="font-size: 15px">ขั้นที่ 1 · ลดเรื่องอะไร</strong><p style="margin: 4px 0 0; font-size: 13px; color: #5B6577">ประเภทโครงการกำหนดกิจกรรมที่ผูกได้ คลังทางเลือกการลด และตัวชี้วัดเฉพาะเรื่อง · ตัวเลขคือการปล่อยจริง 12 เดือนล่าสุดของกิจกรรมที่เกี่ยวข้อง</p></div>
           <div class="pfcards" role="radiogroup" aria-label="ประเภทโครงการ"><sc-for list="{{ pf.tyCards }}" as="x" hint-placeholder-count="6"><button role="radio" aria-checked="{{ x.on }}" onClick="{{ x.pick }}" class="pfcard" style="border-color: {{ x.bd }}; background: {{ x.bg }}; opacity: {{ x.dim }}">
             <span style="display: flex; gap: 10px; align-items: center"><span class="pfic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ x.ic }}"></path></svg></span><strong style="font-size: 15px; flex: 1">{{ x.l }}</strong></span>
             <span style="font-size: 13px; color: #3A4352; line-height: 1.5">{{ x.d }}</span>
@@ -2995,8 +2804,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         </sc-if>
         <sc-if value="{{ pf.s3 }}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tyb">{{ pf.tyL }}</span><span class="mob">{{ pf.moL }}</span></div>
-        <sc-if value="{{ pf.tverHint }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">{{ pf.tverHintL }}</div></sc-if>
-        <span style="font-size: 14px; color: #5B5B5B">ฟอร์มเดียวสำหรับทุกโครงการ · เลือกด้านล่างว่าจะยื่น T-VER หรือบันทึกในระบบอย่างเดียว</span>
+        <span style="font-size: 14px; color: #5B5B5B">ฟอร์มเดียวสำหรับทุกโครงการ · กรอกข้อมูลโครงการด้านล่าง</span>
         <div class="lgfg">
           <label class="lgff" style="grid-column: 1 / -1"><span>ชื่อโครงการ <span style="color: #D9453B">*</span></span><input class="lgin" data-pferr="name" aria-invalid="{{ pf.miss }}" style="border-color: {{ pf.nameBd }}" value="{{ pf.name }}" onInput="{{ pf.onName }}" placeholder="เช่น ประหยัดพลังงานสำนักงานใหญ่ 2027"><sc-if value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><span class="ferr">กรอกชื่อโครงการ</span></sc-if></label>
           <label class="lgff"><span>องค์กรย่อย <span style="color: #D9453B">*</span></span><span class="lgsw"><select class="lgin" value="{{ pf.org }}" onChange="{{ pf.onOrg }}"><sc-for list="{{ pf.orgs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></span></label>
@@ -3007,13 +2815,6 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
           <label class="lgff"><span>เป้าลดของโครงการ (tCO₂e/ปี)</span><input class="lgin" type="number" min="0" step="0.1" value="{{ pf.goalT }}" onInput="{{ pf.onGoalT }}"></label>
           <label class="lgff" style="grid-column: 1 / -1"><span>เชื่อมกับเป้าหมายองค์กร</span><span class="lgsw"><select class="lgin" value="{{ pf.goal }}" onChange="{{ pf.onGoal }}"><sc-for list="{{ pf.goals }}" as="g" hint-placeholder-count="3"><option value="{{ g.v }}">{{ g.l }}</option></sc-for></select></span></label>
         </div>
-        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><legend style="font-size: 14px; font-weight: 600; margin-bottom: 8px">ยื่นโครงการเข้า T-VER หรือไม่ <span style="color: #D9453B">*</span></legend>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
-            <label style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border: 1px solid {{ pf.noBd }}; border-radius: 4px; background: {{ pf.noBg }}; cursor: pointer"><input type="radio" name="tver" checked="{{ pf.tNo }}" onChange="{{ pf.pickNo }}" style="flex: 0 0 auto; width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">ไม่ยื่น · บันทึกในระบบ</span><span style="font-size: 13px; color: #5B5B5B">ติดตามผลภายในองค์กร ไม่ต้องผ่านหน่วยงานภายนอก</span></span></label>
-            <label style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border: 1px solid {{ pf.yesBd }}; border-radius: 4px; background: {{ pf.yesBg }}; cursor: pointer"><input type="radio" name="tver" checked="{{ pf.tYes }}" onChange="{{ pf.pickYes }}" style="flex: 0 0 auto; width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 600">ยื่น T-VER</span><span style="font-size: 13px; color: #5B5B5B">ผ่านผู้ทวนสอบที่ขึ้นทะเบียนกับ อบก. · อนุมัติแล้วซื้อขายคาร์บอนเครดิตได้</span></span></label>
-          </div>
-        </fieldset>
-        <sc-if value="{{ pf.tver }}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 18px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><strong>หลังบันทึก:</strong> ① ระบบร่างรายงานแจ้งความประสงค์สำหรับยื่น อบก. ② ผู้ทวนสอบตรวจคำขอแล้วส่งต่อ อบก. ③ อบก. พิจารณาขึ้นทะเบียน ④ ผู้ทวนสอบเก็บข้อมูลปริมาณที่ลดได้จริง ⑤ รับรองคาร์บอนเครดิต</div></sc-if>
         <sc-if value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><div role="alert" class="errsum"><strong>ยังบันทึกไม่ได้ · ต้องแก้ 1 รายการ</strong><span>ชื่อโครงการ — กรอกชื่อโครงการ</span></div></sc-if>
         </sc-if>
       </div>
@@ -3068,8 +2869,6 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             <label class="lgff"><span>ปีเป้าหมาย</span><span class="lgsw"><select class="lgin" value="{{ gf.ty }}" onChange="{{ gf.onTy }}"><option value="2028">2028</option><option value="2030">2030</option><option value="2035">2035</option></select></span></label>
             <label class="lgff"><span>ลดลงจากปีฐาน (%) <span style="color: #D9453B">*</span></span><input class="lgin" data-gferr="pct" aria-invalid="{{ gf.errP }}" style="border-color: {{ gf.pctBd }}" type="number" min="0" max="100" step="1" value="{{ gf.pct }}" onInput="{{ gf.onPct }}"><sc-if value="{{ gf.errP }}" hint-placeholder-val="{{ false }}"><span class="ferr">กรอกตัวเลข 1–100</span></sc-if></label>
           </div>
-          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ gf.cSold }}" onChange="{{ gf.onCSold }}" style="width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span>นับส่วนที่ลดได้ซึ่งขายเป็นเครดิตแล้วในเป้า <span style="display: block; font-size: 12px; color: #6B6B6B">ค่าเริ่มต้น: ไม่นับ · ผลที่ขายเป็นคาร์บอนเครดิตไปแล้วเป็นของผู้ซื้อ</span></span></label>
-          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer"><input type="checkbox" checked="{{ gf.cEst }}" onChange="{{ gf.onCEst }}" style="width: 16px; height: 16px; margin-top: 3px; accent-color: #0B9485"><span>นับผลจากการประมาณทางวิศวกรรมในเป้า <span style="display: block; font-size: 12px; color: #6B6B6B">ค่าเริ่มต้น: ไม่นับ · คุณภาพข้อมูลต่ำกว่าวิธีวัดจริง</span></span></label>
           <div class="lgsum" style="gap: 8px 32px"><sc-for list="{{ gf.prev }}" as="x" hint-placeholder-count="3"><span><strong>{{ x.k }} :</strong> {{ x.v }}</span></sc-for></div>
         </div>
       </div>
@@ -3315,7 +3114,7 @@ class Component extends DCLogic {
     return [
       { k: 'eff', l: 'ประสิทธิภาพพลังงาน', d: 'ลดการใช้ไฟฟ้าและพลังงานของอาคารและอุปกรณ์', sc: 'Scope 2 (บางส่วน Scope 1)', ic: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z', ex: ['เปลี่ยนหลอด LED', 'ติดเซนเซอร์แสงสว่าง', 'เปลี่ยนปั๊มน้ำ/มอเตอร์ประสิทธิภาพสูง', 'ตั้งเวลาปิดอุปกรณ์สำนักงาน'], kpi: 'kWh ที่ลด/ปี', grp: 'พลังงาน', of: (S) => K(S) && !S.re, kind: 'elec', tver: true, rec: 'goal',
         evid: [['ค่ามิเตอร์ไฟฟ้ารายเดือน', 'รายเดือน'], ['ใบส่งมอบงานติดตั้ง', 'ครั้งเดียว'], ['รายการอุปกรณ์ก่อน–หลังเปลี่ยน', 'ครั้งเดียว']] },
-      { k: 're', l: 'พลังงานหมุนเวียน', d: 'ผลิตหรือซื้อไฟฟ้าหมุนเวียนแทนไฟจากระบบสายส่ง', sc: 'Scope 2', ic: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', ex: ['Solar rooftop', 'ซื้อไฟสะอาด UGT/REC (ระยะถัดไป · RE-SELF)', 'PPA'], kpi: 'kWh ที่ผลิต/ซื้อ · % ไฟฟ้าหมุนเวียน (GS-002)', grp: 'พลังงาน', of: (S) => K(S), kind: 'elec', tver: true, rec: 'pilot',
+      { k: 're', l: 'พลังงานหมุนเวียน', d: 'ผลิตหรือซื้อไฟฟ้าหมุนเวียนแทนไฟจากระบบสายส่ง', sc: 'Scope 2', ic: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', ex: ['Solar rooftop', 'PPA'], kpi: 'kWh ที่ผลิต/ซื้อ · % ไฟฟ้าหมุนเวียน (GS-002)', grp: 'พลังงาน', of: (S) => K(S), kind: 'elec', tver: true, rec: 'pilot',
         evid: [['ค่ามิเตอร์อินเวอร์เตอร์ (kWh ที่ผลิต)', 'รายเดือน'], ['ใบรับรองการติดตั้งระบบ', 'ครั้งเดียว'], ['ใบรับรองไฟฟ้าหมุนเวียน (ถ้าซื้อ)', 'รายปี']] },
       { k: 'veh', l: 'ยานพาหนะและเชื้อเพลิง', d: 'ลดหรือเปลี่ยนเชื้อเพลิงของรถและเครื่องจักร', sc: 'Scope 1 (มีผล Scope 2 เมื่อเป็น EV)', ic: 'M5 17h14M3 17v-5l2-5h14l2 5v5M7 17v2M17 17v2M6.5 13h.01M17.5 13h.01', ex: ['เปลี่ยนรถเป็น EV', 'ไฮบริด', 'ใช้ไบโอดีเซล B20', 'วางแผนเส้นทาง', 'อบรมขับขี่ประหยัด'], kpi: 'ลิตรที่ลด · จำนวนคันที่เปลี่ยน', grp: 'เชื้อเพลิง', of: (S) => S.group === 'เชื้อเพลิง', kind: 'fuel', tver: true, rec: 'phase',
         evid: [['ใบเสร็จน้ำมัน', 'รายเดือน'], ['เลขไมล์', 'รายเดือน'], ['ค่าไฟชาร์จ (ถ้าเป็น EV)', 'รายเดือน'], ['เอกสารซื้อหรือเช่ารถ', 'ครั้งเดียว']] },
@@ -3354,7 +3153,7 @@ class Component extends DCLogic {
         phase: { y0: 2027, y1: 2029, steps: [{ y: 2027, opt: 'ev', n: 1 }, { y: 2028, opt: 'ev', n: 2 }, { y: 2029, opt: 'ev', n: 2 }] },
         note: 'ปี 2027 ทำต่อจาก RM-06 ที่เปลี่ยนไปแล้ว 1 คัน', solarHint: 'PJ-004' },
       'PJ-004': { bases: { kwh: { l: 'ไฟฟ้าจากระบบสายส่ง ทุกองค์กรย่อย 12 เดือนล่าสุด', unit: 'kWh', qty: this.emBase().filter((r) => { const S = this.srcMap()[r.srcId]; return S && S.unit === 'kWh' && S.group === 'พลังงาน' && !S.re && r.ym > '2025-10' && r.ym <= '2026-10'; }).reduce((a, r) => a + r.qty, 0), efKey: 'grid', scope: 'Scope 2', price: 4.18 } },
-        opts: [{ id: 'pv', l: 'Solar rooftop 10 kWp (1,300 kWh/kWp/ปี)', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }, { id: 'ugt', l: 'ซื้อไฟสะอาด UGT/REC', next: true }],
+        opts: [{ id: 'pv', l: 'Solar rooftop 10 kWp (1,300 kWh/kWp/ปี)', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }],
         pilot: { site: 'สาขานำร่อง', kwp: 10, mid: 'RM-08', pct: 80, months: 3, sites: [{ n: 'สาขาโล-คาร์บ', kwp: 12, real: true, on: true }, { n: 'สาขาสมมติ ก (ค่าตัวอย่าง)', kwp: 8, on: true }, { n: 'สาขาสมมติ ข (ค่าตัวอย่าง)', kwp: 15, on: true }, { n: 'สาขาสมมติ ค (ค่าตัวอย่าง)', kwp: 10, on: true }] } },
       'PJ-005': { bases: { lf: { l: 'ขยะทั่วไปส่งฝังกลบ (300 kg/เดือน × 80%)', unit: 'kg', qty: 300 * 12 * 0.8, efKey: 'landfill', scope: 'Scope 3', price: 0 }, paper: { l: 'กระดาษ A4', unit: 'รีม', qty: 1200, efKey: 'paper', scope: 'Scope 3', price: 120 }, pet: { l: 'ขวดน้ำพลาสติกในห้องประชุม', unit: 'ขวด', qty: 6000, efKey: 'pet', scope: 'Scope 3', price: 7 } },
         opts: [{ id: 'rec', l: 'คัดแยกรีไซเคิล', capex: 8000, life: 5, rate: [{ b: 'lf', r: 0.3 }] }, { id: 'cmp', l: 'หมักเศษอาหาร', capex: 35000, life: 7, rate: [{ b: 'lf', r: 0.4 }], extra: [{ l: 'การหมักเศษอาหาร', efKey: 'compost', scope: 'Scope 3', qty: 300 * 12 * 0.8 * 0.4, unit: 'kg', price: 0 }] },
@@ -3398,7 +3197,7 @@ class Component extends DCLogic {
     ids.forEach((id) => { const S = SM[id]; const q = em.filter((r) => r.srcId === id && r.ym > '2025-10' && r.ym <= '2026-10').reduce((a, r) => a + r.qty, 0); bases[id] = { l: S.name, unit: S.unit, qty: q, efKey: 'src:' + id, scope: S.scope, price: S.unit === 'kWh' ? 4.18 : (S.unit === 'ลิตร' ? 32 : 0), org: S.org }; });
     const bk = Object.keys(bases);
     let opts = [];
-    if (ptype === 're') opts = [{ id: 'pv', l: 'Solar rooftop', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }, { id: 'ppa', l: 'PPA (สัญญาซื้อไฟหมุนเวียน)', capex: 0, life: 1, rate: bk.map((b) => ({ b, r: 0.3 })) }, { id: 'ugt', l: 'ซื้อไฟสะอาด UGT/REC', next: true }];
+    if (ptype === 're') opts = [{ id: 'pv', l: 'Solar rooftop', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }, { id: 'ppa', l: 'PPA (สัญญาซื้อไฟหมุนเวียน)', capex: 0, life: 1, rate: bk.map((b) => ({ b, r: 0.3 })) }];
     else opts = this.genLib(T.kind).map(([id, l, r, capex, ef]) => ({ id, l, capex, life: id === 'ev' ? 10 : 5, perUnit: id === 'ev', rate: bk.map((b) => ({ b, r })), extra: ef === 'ev' ? bk.map((b) => ({ l: 'ไฟชาร์จรถ EV', efKey: 'grid', scope: 'Scope 2', qtyPerL: 11 * 0.18, from: b, unit: 'kWh', price: 4.18 })) : (ef ? bk.map((b) => ({ l: this.efOf(ef).l, efKey: ef, scope: SM[b].scope, qtyFromRate: b, unit: SM[b].unit })) : []) }));
     const y0 = +((p.period || '').match(/(20\d\d)/) || [0, 2027])[1]; const y1 = Math.max(y0 + 2, +(((p.period || '').match(/(20\d\d)(?!.*20\d\d)/) || [0, y0 + 2])[1]));
     const g = { bases, opts, goal: { kind: p.goalT ? 't' : 'pct', v: p.goalT || 20 }, budget: p.budget || 100000, excl: { sel: (opts.find((o) => !o.next) || {}).id || '' } };
@@ -3516,14 +3315,14 @@ class Component extends DCLogic {
     const pdL = !pdMs.length ? '' : (pdRun ? this.TM()[pdIdx[0] - 1] + '–' + this.TM()[pdIdx[pdIdx.length - 1] - 1] : pdIdx.map((v) => this.TM()[v - 1]).join(', '));
     const kpis = [
       ['การปล่อยก๊าซเรือนกระจก', this.f(tot26), 'tCO₂e', (chg <= 0 ? '▼ ' : '▲ ') + this.f(Math.abs(chg), 1) + '% จากช่วงเดียวกันปีก่อน (ทุกสาเหตุ)', 'การปล่อยรวมทุกกิจกรรมในช่วงเดือนที่เลือก เปลี่ยนได้จากหลายสาเหตุ เช่น มาตรการ ปริมาณงาน หรือสภาพอากาศ', '#041F3F', '#556B82', 'co2', () => this.go('em'), 'ดูการปล่อยก๊าซเรือนกระจก'],
-      ['ลดได้จากมาตรการ', this.ft(sr.all), 'tCO₂e', mLs(sr.first, sr.last) + ' · ' + sr.nM + ' มาตรการ' + (pdL ? ' · รอข้อมูลการปล่อย ' + pdL : ''), 'เทียบกับกรณีไม่ได้ทำมาตรการ นับเฉพาะเดือนที่มีข้อมูลการปล่อยแล้ว · คาดว่าจะลดได้ต่อปี ' + this.f(done + plan) + ' tCO₂e/ปี (ทำแล้ว ' + this.f(done) + ' · วางแผน ' + this.f(plan) + ') เป็นค่าประมาณสำหรับวางแผน', '#0B7A6D', '#0B9485', 'ok', () => this.go('res', { rf: { tab: 'all', org: 'all', mid: 'all', page: 1 } }), 'ไปหน้าตรวจและปิดงวด'],
-      ['ค่าใช้จ่ายที่ประหยัดได้ (ประมาณ)', this.f(save, 0), 'บาท/ปี', 'จากมาตรการที่ทำแล้ว', 'ประมาณจากปริมาณที่ประหยัดได้ × ราคาต่อหน่วยที่กรอกไว้', '#041F3F', '#3F9585', 'baht', () => this.go('meas'), 'ไปหน้ามาตรการลด']
+      ['ลดได้จากมาตรการ', this.ft(sr.all), 'tCO₂e', mLs(sr.first, sr.last) + ' · ' + sr.nM + ' มาตรการ' + (pdL ? ' · รอข้อมูลการปล่อย ' + pdL : ''), 'เทียบกับกรณีไม่ได้ทำมาตรการ นับเฉพาะเดือนที่มีข้อมูลการปล่อยแล้ว · คาดว่าจะลดได้ต่อปี ' + this.f(done + plan) + ' tCO₂e/ปี (ทำแล้ว ' + this.f(done) + ' · วางแผน ' + this.f(plan) + ') เป็นค่าประมาณสำหรับวางแผน', '#0B7A6D', '#0B9485', 'ok', () => this.go('meas'), 'ไปหน้ามาตรการลด'],
+      ['คาดว่าจะลดได้ต่อปี', this.f(done + plan), 'tCO₂e/ปี', 'จากมาตรการที่ทำแล้วและวางแผนไว้', 'ตัวเลขประมาณการสำหรับวางแผน ไม่นับเป็นปริมาณที่ลดได้จริง', '#041F3F', '#3F9585', 'plan', () => this.go('meas'), 'ไปหน้ามาตรการลด']
     ].map(([k, v, un, u, tip, col, ic, ip, go, aria]) => ({ k, v, un, u, tip, col, ic, aria, icb: ({ '#556B82': '#EEF1F5', '#0B9485': '#E6F4F1', '#7D8FA6': '#EEF1F6', '#3F9585': '#E8F4F1' })[ic] || '#F1F3F6', ip: SIC[ip], go }));
     // สถานะของมาตรการ: นับจาก getMeasureStatus() ชุดเดียวกับชิปกรองและตัวเลขบนเมนู
     const MS = this.MST(); const cnt = MS.map(() => 0); let nNS = 0; ms.forEach((m) => { const st = c.AG[m.id].status; cnt[st.i]++; if (st.notStarted) nNS++; });
     const nAll = cnt.reduce((a, x) => a + x, 0) || 1;
     const pipe = MS.map(([k, l, col, d], i) => ({ l, d, n: String(cnt[i]), c: col, w: (cnt[i] / nAll * 100).toFixed(1), has: cnt[i] > 0, op: cnt[i] ? '1' : '0.55', act: i <= 2 && cnt[i] > 0, go: () => this.go('meas', { fm: { ...s.fm, tab: k, sort: 'act', dir: 1, page: 1 } }) }));
-    const pipeMon = 'ระดับเดือน (' + per + '): คำนวณแล้ว ' + sr.nCalc + ' เดือน · ปิดงวดแล้ว ' + sr.nClosed + ' เดือน · ต้องตรวจ ' + sr.nNR + ' เดือน · รอข้อมูล ' + sr.nPD + ' เดือน · ลดได้รวม ' + this.ft(sr.all) + ' tCO₂e' + (sr.nSold ? ' (ไม่รวม ' + sr.nSold + ' เดือนที่ขายเป็นเครดิต ' + this.ft(sr.sold) + ' t)' : '');
+    const pipeMon = 'ระดับเดือน (' + per + '): คำนวณแล้ว ' + sr.nCalc + ' เดือน · ต้องตรวจ ' + sr.nNR + ' เดือน · รอข้อมูล ' + sr.nPD + ' เดือน · ลดได้รวม ' + this.ft(sr.all) + ' tCO₂e' + (sr.nSold ? ' (ไม่รวม ' + sr.nSold + ' เดือนที่ขายเป็นเครดิต ' + this.ft(sr.sold) + ' t)' : '');
     const pipeNS = nNS ? 'มี ' + nNS + ' มาตรการที่ยังไม่เริ่มใช้งาน (ป้ายแยก ไม่ใช่สถานะ)' : '';
     const apprOf = (p) => this.sumResults(c.ms.filter((m) => m.proj === p.id && c.canSee(m.org)), c.AG).red;
     const pStart = (p) => { const per0 = String(p.period || ''); const m0 = per0.split(/\s*[–-]\s*/)[0].trim(); const y0 = (per0.match(/\d{4}/) || [''])[0]; return /\d{4}/.test(m0) ? m0 : (m0 + ' ' + y0).trim(); };
@@ -3686,7 +3485,7 @@ class Component extends DCLogic {
     if (s.gForm) return 'gform';
     if (s.screen === 'dash') return 'dash';
     if (s.screen === 'ov') return s.ovTab === 'dash' ? 'goal' : 'goals';
-    if (s.screen === 'proj') return ({ ov: 'pov', sim: 'psim', ev: 'pov', tv: 'ptv' })[s.pTab] || 'plist';
+    if (s.screen === 'proj') return ({ ov: 'pov', sim: 'psim' })[s.pTab] || 'plist';
     if (['meas', 'mdet', 'res', 'mix', 'macc', 'em', 'rep'].includes(s.screen)) return s.screen;
     return 'legacy';
   }
@@ -3708,7 +3507,7 @@ class Component extends DCLogic {
           { id: 'dash-at', tg: ['dash-at'], m: '', t: 'เริ่มมาตรการจากแหล่งปล่อยหลัก', d: 'เรียง 5 กิจกรรมที่ปล่อยมากที่สุดในช่วงเดือนที่เลือก กด “สร้างมาตรการ” แล้วระบบเลือกกิจกรรมให้ในฟอร์มทันที'  },
           { id: 'dash-projtop', tg: ['dash-proj', 'dash-top'], m: 'd5', t: 'ดูโครงการและมาตรการเด่น', d: 'การ์ด “โครงการ” แสดงปริมาณที่ลดได้เทียบเป้าของแต่ละโครงการ การ์ด “มาตรการที่ลดได้มากที่สุด” เรียงมาตรการตามปริมาณที่ลดได้ กดรายการเพื่อเปิดดู',
             split: [
-              { id: 'dash-proj', tg: ['dash-proj'], m: 'd5', t: 'ดูโครงการ', d: 'แต่ละโครงการแสดงปริมาณที่ลดได้เทียบเป้าของโครงการ และป้ายบอกว่ายื่น T-VER หรือบันทึกในระบบ กดรายการเพื่อเปิดโครงการ' },
+              { id: 'dash-proj', tg: ['dash-proj'], m: 'd5', t: 'ดูโครงการ', d: 'แต่ละโครงการแสดงปริมาณที่ลดได้เทียบเป้าของโครงการ กดรายการเพื่อเปิดโครงการ' },
               { id: 'dash-top', tg: ['dash-top'], m: '', t: 'ดูมาตรการที่ลดได้มากที่สุด', d: 'เรียงมาตรการตามปริมาณที่ลดได้ แถบยาวคือมาตรการที่ลดได้มาก กดชื่อมาตรการเพื่อเปิดรายละเอียด' }] },
           { id: 'dash-export', tg: ['dash-export'], m: '', tour: false, t: 'ส่งออกหน้าภาพรวม', d: 'ปุ่ม “ส่งออก” ใช้เก็บหน้าภาพรวมเป็นไฟล์ตามองค์กรย่อยที่เลือก ในต้นแบบนี้ปุ่มจะแสดงข้อความแจ้งแทนการดาวน์โหลด' }
         ] },
@@ -3724,15 +3523,15 @@ class Component extends DCLogic {
           { id: 'goal-4', tg: ['tm-o5'], m: 'o5', t: 'ดูโครงการที่ช่วยเป้าหมายนี้', d: 'แต่ละโครงการแสดงปริมาณที่ลดได้เทียบเป้าของโครงการ กดเพื่อเปิดโครงการ' },
           { id: 'goal-5', tg: ['tm-o6'], m: 'o6', t: 'ตรวจมาตรการที่เชื่อม', d: 'ตารางมาตรการพร้อมสถานะงาน สถานะ และปริมาณที่ลดได้ กดรหัสเพื่อเปิดรายละเอียด' }] },
       plist: { t: 'โครงการ · รายการ', nav: { screen: 'proj', pTab: 'list' }, what: 'โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด เป็นแกนหลักของการลดในระบบ',
-        steps: [S('l1', 'ดูโครงการทั้งหมด', 'แต่ละการ์ดบอกการยื่น (T-VER หรือบันทึกในระบบ) สถานะ และปริมาณที่ลดได้เทียบเป้าโครงการ'),
+        steps: [S('l1', 'ดูโครงการทั้งหมด', 'แต่ละการ์ดบอกสถานะ และปริมาณที่ลดได้เทียบเป้าโครงการ'),
           S('l2', 'อ่านตัวเลขในการ์ด', 'ความคืบหน้างาน (ทำไปกี่ %) แยกจากปริมาณที่ลดได้ จำนวนมาตรการ และจำนวนแผนจำลองของโครงการ'),
-          S('l3', 'สร้างโครงการใหม่', 'กด “สร้างโครงการ” แล้วทำ 3 ขั้น: ลดเรื่องอะไร (ประเภทโครงการ) → วางแผนแบบไหน (รูปแบบแผน) → ข้อมูลโครงการและการยื่น T-VER'),
+          S('l3', 'สร้างโครงการใหม่', 'กด “สร้างโครงการ” แล้วทำ 3 ขั้น: ลดเรื่องอะไร (ประเภทโครงการ) → วางแผนแบบไหน (รูปแบบแผน) → ข้อมูลโครงการ'),
           S('l1', 'เปิดโครงการ', 'กด “เปิดโครงการ” หรือ “ไปที่แผนจำลอง” เพื่อเข้าไปในโครงการ', { screen: 'proj', pTab: 'ov' })] },
-      pov: { t: 'โครงการ · ภาพรวม', nav: { screen: 'proj', pTab: 'ov' }, what: 'ข้อมูลและปริมาณที่ลดได้ของโครงการที่เลือก แท็บใต้หัวหน้าใช้สลับไปแผนจำลองและการยื่น T-VER',
-        steps: [S('p1', 'หัวโครงการ', 'รหัส การยื่น สถานะ ชื่อ องค์กร ระยะเวลา และผู้รับผิดชอบ เปลี่ยนโครงการได้จากช่องด้านขวา แท็บด้านล่างคือส่วนต่างๆ ของโครงการ'),
+      pov: { t: 'โครงการ · ภาพรวม', nav: { screen: 'proj', pTab: 'ov' }, what: 'ข้อมูลและปริมาณที่ลดได้ของโครงการที่เลือก แท็บใต้หัวหน้าใช้สลับไปแผนจำลองและเทียบชุดมาตรการ',
+        steps: [S('p1', 'หัวโครงการ', 'รหัส สถานะ ชื่อ องค์กร ระยะเวลา และผู้รับผิดชอบ เปลี่ยนโครงการได้จากช่องด้านขวา แท็บด้านล่างคือส่วนต่างๆ ของโครงการ'),
           S('p2', 'ตัวเลขหลักของโครงการ', 'เป้าลด · ปริมาณที่ลดได้ (กี่ % ของเป้า) · รอตรวจ · ความคืบหน้างาน'),
           S('p3', 'มาตรการในโครงการ', 'มาตรการที่อยู่ภายใต้โครงการ กด “ดูผลรายเดือน” เพื่อดูผลและหลักฐาน กด “+ เพิ่มมาตรการที่มีอยู่” เพื่อนำมาตรการเข้ามา'),
-          S('p4', 'ข้อมูลโครงการ', 'ผู้รับผิดชอบ ระยะเวลา เป้าหมายที่เชื่อม การยื่น และงบประมาณ ข้อมูลนี้ไม่ใช้คำนวณปริมาณที่ลดได้'),
+          S('p4', 'ข้อมูลโครงการ', 'ผู้รับผิดชอบ ระยะเวลา เป้าหมายที่เชื่อม และงบประมาณ ข้อมูลนี้ไม่ใช้คำนวณปริมาณที่ลดได้'),
           S('p5', 'ผลรายรอบและหลักฐาน', 'แสดงรอบติดตามผล สถานะผล และไฟล์หลักฐานของมาตรการที่เลือก')] },
       psim: { t: 'โครงการ · แผนจำลอง', nav: { screen: 'proj', pTab: 'sim', simStep: 1 }, what: 'ลองสมมติว่าถ้าเปลี่ยนวิธีใช้พลังงาน แบบไหนลดคาร์บอนได้มากกว่าและคุ้มกว่า โดยไม่กระทบตัวเลขจริง ทำทีละขั้น 4 ขั้น',
         steps: [S('s1', 'ทำตามแถบขั้นตอน', 'แผนจำลองมี 4 ขั้น ใต้ชื่อแต่ละขั้นมีสรุปสั้นๆ กดวงกลมเพื่อข้ามไปขั้นนั้น หรือใช้ปุ่ม “ถัดไป” ด้านล่าง', { simStep: 1 }),
@@ -3742,22 +3541,15 @@ class Component extends DCLogic {
           S('s5', 'เลือกสูตรความคุ้มค่า', 'เลือกได้ 4 สูตร: ระยะคืนทุน ต้นทุนต่อตัน (ไม่คิดลด/คิดลด) และ NPV ทุกตัวเลขบนหน้าคำนวณใหม่ตามสูตรที่เลือก', { simStep: 3 }),
           S('s6', 'ขั้นที่ 4 · รวมเป็นแผน', 'เลือกแผนที่จะแก้ กดชิปทางเลือกเพื่อใส่หรือเอาออก ระบบคำนวณผลรวมจริง (ไม่บวกซ้ำส่วนที่ลดซ้อนกัน) แล้วเทียบกับเป้าหมายองค์กร', { simStep: 4 }),
           S('s7', 'เปรียบเทียบแผน', 'เลือกแผนอย่างน้อย 2 แผนเพื่อดูตารางเทียบปริมาณที่ลดได้ เงินลงทุน ความคุ้มค่า และว่าถึงเป้าหรือยัง', { simStep: 4 })] },
-      ptv: { t: 'โครงการ · การยื่น T-VER', nav: { screen: 'proj', pTab: 'tv' }, spot: true, what: 'ติดตามขั้นตอนการยื่นโครงการเข้า T-VER ซึ่งต้องผ่านผู้ทวนสอบที่ขึ้นทะเบียนกับ อบก.',
-        steps: [{ id: 'ptv-0', tg: ['tm-t1'], m: 't1', t: 'เลือกว่าจะยื่นหรือไม่', d: 'ถ้ายังไม่ยื่น กด “เปลี่ยนเป็นยื่น T-VER” ถ้ายื่นแล้ว ระบบช่วยเตรียมข้อมูลปริมาณที่ลดได้รายเดือนสำหรับเอกสาร · มาตรการแบบประมาณทางวิศวกรรมใช้ยื่นไม่ได้' },
-          { id: 'ptv-1', tg: ['tm-t2'], m: 't2', t: 'ดูว่าอยู่ขั้นไหน', d: '5 ขั้น: จัดทำเอกสารโครงการ (PDD) → ตรวจสอบความใช้ได้โดย VVB → ขึ้นทะเบียนกับ อบก. → ติดตามผลและทวนสอบ → อบก. รับรองคาร์บอนเครดิต' }] },
       meas: { t: 'มาตรการลด', nav: { screen: 'meas' }, spot: true, what: 'มาตรการคือสิ่งที่องค์กรทำเพื่อลด และต้องผูกกับกิจกรรมอย่างน้อย 1 รายการ ระบบเทียบข้อมูลการปล่อยก่อนและหลังทำมาตรการ ส่วนที่ลดลงคูณตัวคูณการปล่อยคือปริมาณที่ลดได้',
         steps: [{ id: 'meas-0', tg: ['meas-add'], m: 'm1', t: 'เพิ่มมาตรการ', d: 'กด “เพิ่มมาตรการ” แล้วทำ 3 ขั้น: เลือกกิจกรรม → กรอกข้อมูลมาตรการ → ยืนยันค่าฐาน · 1 กิจกรรมมีได้ 1 มาตรการ' },
           { id: 'meas-1', tg: ['tm-m2'], m: 'm2', t: 'กรองตามสถานะ', d: 'ชิป 6 สถานะเป็นชุดเดียวกับการ์ดสถานะในหน้าภาพรวม ผลรวมทุกชิปเท่ากับ “ทั้งหมด” ใช้ร่วมกับช่องค้นหาและตัวกรององค์กรย่อย / เป้าหมายได้' },
-          { id: 'meas-2', tg: ['tm-m3'], m: 'm3', t: 'อ่านสรุป', d: 'ปริมาณที่ลดได้นับเดือนที่คำนวณแล้วและปิดงวดแล้ว เดือนที่รอข้อมูลไม่ถือว่าเป็นศูนย์ ตัวเลขเปลี่ยนตามตัวกรอง' },
+          { id: 'meas-2', tg: ['tm-m3'], m: 'm3', t: 'อ่านสรุป', d: 'ปริมาณที่ลดได้นับเดือนที่คำนวณแล้ว เดือนที่รอข้อมูลไม่ถือว่าเป็นศูนย์ ตัวเลขเปลี่ยนตามตัวกรอง' },
           { id: 'meas-3', tg: ['meas-table'], m: 'm4', t: 'เปิดมาตรการ', d: 'กดรหัสเพื่อดูรายละเอียด แถบสีบอกขั้นของมาตรการ ป้าย “ยังไม่เริ่มใช้งาน” แสดงแยกจากสถานะ' }] },
-      res: { t: 'ตรวจและปิดงวด', nav: { screen: 'res' }, spot: true, what: 'ระบบคำนวณปริมาณที่ลดได้ให้ทุกเดือน หน้านี้ใช้ตรวจเดือนที่ข้อมูลเปลี่ยน และปิดงวดเพื่อล็อกค่าสำหรับรายงาน',
-        steps: [{ id: 'res-0', tg: ['res-sum'], m: '', t: 'ตัวเลขผ่าน 4 สถานะ', d: 'ทุกเดือนเริ่มจาก รอข้อมูล → คำนวณแล้ว → ปิดงวดแล้ว ถ้าข้อมูลถูกแก้หลังคำนวณ จะเป็น “ต้องตรวจ” กดสถานะเพื่อกรองตารางด้านล่าง' },
-          { id: 'res-1', tg: ['res-close'], m: '', t: 'ปิดงวด', d: 'ผู้ดูแลกด “ปิดงวด” ครั้งเดียวต่อไตรมาสหรือต่อปี เมื่องวดจบแล้วและไม่มีเดือนที่ต้องตรวจหรือรอข้อมูล ระบบล็อกทุกเดือนในงวดและบันทึกตัวคูณการปล่อย ผู้ปิด และวันที่' },
-          { id: 'res-2', tg: ['res-table'], m: '', t: 'ตรวจทีละเดือน', d: 'กดเดือนเพื่อดูการคำนวณทีละขั้น เดือนต้องตรวจแสดงค่าที่ล็อกกับค่าใหม่คู่กัน ผู้ดูแลเลือก “ใช้ค่าใหม่” หรือ “คงค่าเดิม” หรือ “ยืนยันค่านี้” พร้อมเหตุผล' }] },
       mdet: { t: 'รายละเอียดมาตรการ', nav: { screen: 'mdet' }, spot: true, what: 'ปริมาณที่ลดได้รายเดือนของมาตรการหนึ่งรายการค่าฐานที่ใช้ กิจกรรมที่ผูก และประวัติ',
         steps: [{ id: 'mdet-0', tg: ['tm-x1'], m: 'x1', t: 'กลับไปที่รายการ', d: 'กด “มาตรการทั้งหมด” เพื่อกลับไปที่รายการ' },
           { id: 'mdet-1', tg: ['tm-x2'], m: 'x2', t: 'ตัวเลขและปุ่มหลัก', d: 'ป้ายสถานะ ปริมาณที่ลดได้ บรรทัดที่บอกว่ามาจากเดือนไหนบ้าง ส่วนประกอบของมาตรการ (ประมาณ) และปุ่มส่งหรืออนุมัติค่าฐานตามบทบาท' },
-          { id: 'mdet-2', tg: ['tm-x3'], m: 'x3', t: 'มาตรการนี้อยู่ขั้นไหน', d: '4 ขั้น: สร้างมาตรการ → ยืนยันค่าฐาน (ผู้ดูแลอนุมัติ) → ติดตามผลรายเดือน → ปิดงวด ข้อความด้านขวาบอกสิ่งที่ต้องทำต่อ' },
+          { id: 'mdet-2', tg: ['tm-x3'], m: 'x3', t: 'มาตรการนี้อยู่ขั้นไหน', d: '3 ขั้น: สร้างมาตรการ → ยืนยันค่าฐาน (ผู้ดูแลอนุมัติ) → ติดตามผลรายเดือน ข้อความด้านขวาบอกสิ่งที่ต้องทำต่อ' },
           { id: 'mdet-3', tg: ['tm-x4'], m: 'x4', t: 'สลับดูส่วนต่างๆ', d: 'แท็บผลรายเดือน ค่าฐาน กิจกรรมที่ผูก ข้อมูลมาตรการ และประวัติ (เรียงใหม่ → เก่า)' }] },
       mix: { t: 'เทียบชุดมาตรการ', nav: { screen: 'mix' }, spot: true, what: 'ลองจัดชุดมาตรการหลายแบบแล้วเทียบกันทันที เริ่มจากเป้าการลดหรือจากงบประมาณ · ตัวเลขเป็นการประมาณเพื่อตัดสินใจ ไม่ใช่ปริมาณที่ลดได้ที่อนุมัติ',
         steps: [
@@ -3767,11 +3559,6 @@ class Component extends DCLogic {
           { id: 'mix-verdict', tg: ['mix-verdict'], m: '', t: 'อ่านสรุป', d: 'บอกว่าชุดไหนดีที่สุดตามจุดเริ่ม: ถ้าเริ่มจากเป้า คือชุดที่ถึงเป้าด้วยเงินน้อยที่สุด ถ้าเริ่มจากงบ คือชุดที่ลดได้มากที่สุดในงบ ถ้ายังไม่มีชุดไหนถึง ระบบบอกว่าขาดอีกเท่าไร' },
           { id: 'mix-sets', tg: ['mix-sets'], m: '', t: 'เทียบ 3 ชุดเคียงกัน', d: 'ชุดตั้งต้นจัดตามกติกาที่เขียนบนการ์ด ตัวเลขสีเขียวคือดีที่สุดในแถวนั้น ถ้าปรับเองจะขึ้นป้าย “ปรับเอง” กด “คืนค่าตามกติกา” เพื่อย้อน หรือ “บันทึกเป็นแผนในโครงการ” เพื่อเก็บไว้ในแผนจำลอง' }
         ] },
-      macc: { t: 'ความคุ้มค่า (MACC)', nav: { screen: 'macc' }, what: 'เรียงมาตรการจากคุ้มที่สุดไปแพงที่สุด ต่อการลดก๊าซ 1 ตัน เพื่อช่วยเลือกว่าควรทำอะไรก่อน',
-        steps: [S('c1', 'เลือกสูตร', 'เลือกต้นทุนสุทธิต่อตันแบบไม่คิดลดหรือคิดลด สูตรที่ใช้แสดงใต้หัวหน้าเสมอ'),
-          S('c2', 'อ่านกราฟ', 'แท่งใต้เส้น 0 = ได้เงินคืนมากกว่าที่ลงทุน ควรทำก่อน แท่งเหนือเส้น 0 = มีต้นทุน ความกว้างของแท่งคือปริมาณที่ลดได้ต่อปี'),
-          S('c3', 'ดูตัวเลขในตาราง', 'เงินลงทุน อายุ ค่าใช้จ่ายเพิ่ม ประหยัดได้ และบาทต่อตัน กดเลขลำดับเพื่อไฮไลต์แท่งเดียวกัน'),
-          S('c4', 'รายการที่ยังไม่จัดอันดับ', 'มาตรการที่ข้อมูลยังไม่พอคำนวณ กดเพื่อดูเหตุผล')] },
       em: { t: 'ข้อมูลการปล่อยรายเดือน', nav: { screen: 'em' }, what: 'หน้าเดิมของ CarbonCal ที่เก็บข้อมูลการใช้พลังงานรายเดือน เป็นวัตถุดิบของปริมาณที่ลดได้และค่าฐานของเป้าหมาย',
         steps: [S('', 'กรองข้อมูล', 'กรองตามองค์กรย่อย ประเภทข้อมูล และปี'), S('', 'เริ่มมาตรการลด', 'กด “เริ่มมาตรการลด” ที่แถวไฟฟ้าเพื่อสร้างมาตรการจากแหล่งนั้น')] },
       rep: { t: 'รายงาน', nav: { screen: 'rep' }, what: 'สรุปปริมาณที่ลดได้สำหรับใช้รายงาน แยกตามเป้าหมายและมาตรการ นับเดือนที่คำนวณแล้วและปิดงวดแล้ว',
@@ -3779,7 +3566,7 @@ class Component extends DCLogic {
       wz: { t: 'ฟอร์มสร้างมาตรการ', nav: null, what: 'ผู้ใช้ทำเอง 3 ขั้น ที่เหลือระบบทำให้ หลังบันทึก ผู้ใช้บันทึกข้อมูลการปล่อยตามปกติทุกเดือน ไม่ต้องกรอกอะไรเพิ่มในมาตรการ',
         steps: [S('', '1. เลือกกิจกรรม', 'ตัวช่วยเลือกแสดง tCO₂e ต่อปีของกิจกรรม และจำนวนเดือนที่มีข้อมูลการปล่อยอนุมัติแล้ว'), S('', '2. กรอกข้อมูลมาตรการ', 'ชื่อ วิธีลด วันเริ่มใช้งาน ผู้รับผิดชอบ และเป้าที่เกี่ยวข้อง'), S('', '3. ยืนยันค่าฐาน', 'ระบบเสนอ 12 เดือนก่อนเริ่มใช้งาน เดือนที่ไม่อนุมัติติดป้าย “ใช้ไม่ได้” แล้วกด “ส่งอนุมัติค่าฐาน”'), S('', '4. ระบบคำนวณทุกเดือน', 'ผู้ดูแลอนุมัติค่าฐานครั้งเดียว แล้วปิดงวดรายไตรมาสหรือรายปีในหน้าตรวจและปิดงวด')] },
       pform: { t: 'ฟอร์มสร้างโครงการ', nav: null, what: 'ฟอร์มเดียวสำหรับทุกโครงการ',
-        steps: [S('', 'กรอกข้อมูลโครงการ', 'ชื่อ องค์กรย่อย ผู้รับผิดชอบ ช่วงเวลา งบประมาณ และเป้าลดต่อปี'), S('', 'เชื่อมเป้าหมายองค์กร', 'เลือกว่าโครงการนี้ช่วยเป้าหมายไหน'), S('', 'เลือกการยื่น T-VER', 'ไม่ยื่น = บันทึกในระบบเท่านั้น · ยื่น = ผ่านผู้ทวนสอบและ อบก. ระบบจะเริ่มขั้นแจ้งความประสงค์ให้')] },
+        steps: [S('', 'กรอกข้อมูลโครงการ', 'ชื่อ องค์กรย่อย ผู้รับผิดชอบ ช่วงเวลา งบประมาณ และเป้าลดต่อปี'), S('', 'เชื่อมเป้าหมายองค์กร', 'เลือกว่าโครงการนี้ช่วยเป้าหมายไหน')] },
       gform: { t: 'ฟอร์มเพิ่มเป้าหมาย', nav: null, what: 'สร้างเป้าหมายจากกิจกรรมที่กรอกไว้แล้วในเมนูการปล่อยก๊าซเรือนกระจก',
         steps: [S('', '1. เลือกกิจกรรม', 'เลือกกิจกรรมในตาราง หรือกดชิปเลือกเร็วตามขอบเขต กรองตามองค์กรหรือประเภทข้อมูลได้'), S('', '2. ตรวจขอบเขตที่ระบบระบุ', 'การ์ดขอบเขต 1/2/3 บอกว่าครอบคลุมกี่กิจกรรมและกี่ % ของฐาน'), S('', '3. ตั้งค่าเป้าหมาย', 'เลือกปีฐาน ปีเป้าหมาย และ % ลด แถบสรุปแสดงค่าฐานค่าเป้าหมาย และค่าจริงทันที')] },
       legacy: { t: 'หน้าเดิมของ CarbonCal', nav: null, what: 'หน้านี้เป็นหน้าเดิมของระบบ ต้นแบบนี้จำลองไว้เพื่อให้เห็นการเชื่อมกับเมนูการลดก๊าซเรือนกระจก',
@@ -3795,7 +3582,7 @@ class Component extends DCLogic {
     const s = c.s; const T = this.TOURS(); const key = this.tutKey(s); const tour = T[key];
     const tu = s.tut || { open: false, marks: false, key, i: 0 };
     const isSpot = !!tour.spot;
-    const ORDER = ['dash', 'goals', 'goal', 'meas', 'mdet', 'res', 'plist', 'pov', 'psim', 'ptv'];
+    const ORDER = ['dash', 'goals', 'goal', 'meas', 'mdet', 'plist', 'pov', 'psim'];
     const topics = isSpot ? this.spTopics(key) : [];
     const list = isSpot ? topics : tour.steps;
     const i = tu.key === key ? Math.min(tu.i || 0, list.length - 1) : 0;
@@ -3809,7 +3596,7 @@ class Component extends DCLogic {
     // หมายเลขบนหน้าจอ: แสดงเฉพาะตอนเปิดคู่มือและผู้ใช้เลือกเปิด
     const tm = {}; const ids = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'g1', 'g2', 'g3', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'l1', 'l2', 'l3', 'p1', 'p2', 'p3', 'p4', 'p5', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't1', 't2', 'm1', 'm2', 'm3', 'm4', 'x1', 'x2', 'x3', 'x4', 'c1', 'c2', 'c3', 'c4'];
     ids.forEach((id) => { const k = list.findIndex((x) => x.m === id); const cur = !isSpot && st && st.m === id; tm[id] = { on: open && tu.marks === true && k >= 0, n: String((cur ? i : k) + 1), cls: cur ? 'cur' : '', bg: cur || isSpot ? '#0B9485' : '#8A94A6' }; });
-    const D = this.helpData(); const tk = ({ dash: 'dash', goals: 'ov', goal: 'ov', plist: 'proj', pov: 'proj', psim: 'scen', ptv: 'proj', wz: 'wz1' })[key] || key; const terms = (D[tk] && D[tk].terms) || [];
+    const D = this.helpData(); const tk = ({ dash: 'dash', goals: 'ov', goal: 'ov', plist: 'proj', pov: 'proj', psim: 'scen', wz: 'wz1' })[key] || key; const terms = (D[tk] && D[tk].terms) || [];
     const closePanel = () => { this._focusAfter = ['[data-tour-book]']; setT({ open: false }); };
     return { tm, sp: this.vSpot(), tut: {
       open, closed: !open, title: tour.t, what: tour.what, spot: isSpot, noSpot: !isSpot,
@@ -3981,19 +3768,18 @@ class Component extends DCLogic {
     const valued = (r) => r.st !== 'PENDING_DATA' && !r.sold; const countedR = (r) => (r.st === 'DRAFT' || r.st === 'APPROVED' || (r.st === 'NEEDS_REVIEW' && r.lock)) && !r.sold;
     const sumAll = vis.reduce((t, m) => t + AG[m.id].rows.filter(valued).reduce((a, r) => a + r.kg, 0), 0) / 1000;
     const sumM = vis.reduce((t, m) => t + (AG[m.id].red || 0) + AG[m.id].rev, 0);
-    const k2 = num(v.db.kpis[1].v); ok('ใบที่ 2 ปริมาณที่ลดได้ = Σ คอลัมน์ “ลดได้” ในหน้าตรวจและปิดงวด (ไม่นับรอข้อมูล) = Σ มาตรการ', near(k2, sumAll) && near(sumAll, sumM), k2 + ' / ' + sumAll.toFixed(4) + ' / ' + sumM.toFixed(4));
+    const k2 = num(v.db.kpis[1].v); ok('ใบที่ 2 ปริมาณที่ลดได้ = Σ คอลัมน์ “ลดได้” ในหน้ารายละเอียดมาตรการ (ไม่นับรอข้อมูล) = Σ มาตรการ', near(k2, sumAll) && near(sumAll, sumM), k2 + ' / ' + sumAll.toFixed(4) + ' / ' + sumM.toFixed(4));
     const sumExp = vis.reduce((t, m) => { const e = AG[m.id].exp.red; return t + (e > 0 && (m.work === 'ดำเนินการแล้ว' || m.work === 'วางแผน') ? e : 0); }, 0);
     const k3 = num(v.db.kpis[2].v); const mExp = v.mRowsAll.reduce((t, r) => t + (isNaN(num(r.exp)) ? 0 : Math.max(0, num(r.exp))), 0); ok('ใบที่ 3 คาดว่าจะลดได้ต่อปี = Σ คอลัมน์ “คาด/ปี” ในหน้ามาตรการลด', near(k3, sumExp, 0.011) && near(k3, mExp, 0.011), k3 + ' / ' + sumExp.toFixed(4) + ' / ' + mExp.toFixed(2));
     const rsAll = num(v.rs.sum[0].v); ok('หน้าผลรายเดือน “ลดได้รวม” = ใบที่ 2', near(rsAll, k2), rsAll + ' / ' + k2);
     const sumC = vis.reduce((t, m) => t + AG[m.id].rows.filter(countedR).reduce((a, r) => a + r.kg, 0), 0) / 1000; const sumMr = vis.reduce((t, m) => t + (AG[m.id].red || 0), 0);
-    ok('นับในเป้าหมาย = Σ เดือนคำนวณแล้ว + ปิดงวดแล้ว', near(sumC, sumMr), sumC.toFixed(4) + ' / ' + sumMr.toFixed(4));
+    ok('นับในเป้าหมาย = Σ เดือนคำนวณแล้ว', near(sumC, sumMr), sumC.toFixed(4) + ' / ' + sumMr.toFixed(4));
     ok('สถานะผลรายเดือนมี 4 แบบเท่านั้น', vis.every((m) => AG[m.id].rows.every((r) => ['DRAFT', 'APPROVED', 'NEEDS_REVIEW', 'PENDING_DATA'].includes(r.st))), '');
     v.tCards.forEach((cd) => { const g = this.goalsDef().find((x) => x.code === cd.code) || {}; const L = vis.filter((m) => m.goals.includes(cd.code)); const e = L.reduce((t, m) => t + (m.type === 'E' && !g.countEst ? 0 : (AG[m.id].red || 0)), 0); ok('เป้าหมาย ' + cd.code + ' = Σ มาตรการที่เชื่อม', near(num(cd.redL), e), cd.redL + ' / ' + e.toFixed(4)); });
     s.projects.forEach((p) => { const e = vis.filter((m) => m.proj === p.id).reduce((t, m) => t + (AG[m.id].red || 0), 0); const row = v.pList.find((x) => x.id === p.id); ok('โครงการ ' + p.id + ' = Σ มาตรการในโครงการ', row && near(num(row.appr), e), (row ? row.appr : '?') + ' / ' + e.toFixed(4)); });
     const pipeSum = v.db.pipe.reduce((t, x) => t + +x.n, 0); ok('การ์ดสถานะ: ผลรวมทุกสถานะ = จำนวนมาตรการ', pipeSum === vis.length, pipeSum + ' / ' + vis.length);
     const tabN = (l) => +(/\((\d+)\)/.exec(l) || [0, 0])[1]; const mt = v.mTabs.map((t) => tabN(t.l)); ok('ชิปกรองมาตรการ: ผลรวมทุกสถานะ = ทั้งหมด', mt.slice(1).reduce((a, x) => a + x, 0) === mt[0], mt.join(','));
     const stCnt = this.MST().map(([k]) => vis.filter((m) => AG[m.id].status.k === k).length); ok('ชิปกรอง = การ์ดสถานะ', stCnt.every((n, i) => n === mt[i + 1] && n === +v.db.pipe[i].n), stCnt.join(','));
-    const badge = +(v.nav.find((n) => n.label === 'ตรวจและปิดงวด') || {}).badge || 0; const td = this.todoList({ ms: s.measures, AG, R, canSee: (o) => R.orgs.includes(o) }); const bExp = td.filter((t) => t.k !== 'ค่าฐานรออนุมัติ').length; ok('ตัวเลขบนเมนู = รายการสิ่งที่ต้องทำของหน้าผลรายเดือน', badge === bExp, badge + ' / ' + bExp);
     ['GS-001', 'GS-003', 'GS-004'].forEach((code) => { const g0 = this.goalsDef().find((g) => g.code === code); const g = this.goalEnrich(g0, em); const base = this.getEmissions({ scopes: g0.scopes, year: g0.baseYear }, em) / 1000; const ytd = this.getEmissions({ scopes: g0.scopes, year: 2026, months: this.ytdMonths() }, em) / 1000; const ytdB = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.ytdMonths() }, em) / 1000; const rest = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.restMonths() }, em) / 1000; const fc = ytd + rest * ytd / ytdB;
       const gb = code === 'GS-003' ? g.base * g0.div[2025] : g.base, ga = code === 'GS-003' ? g.actual * g0.div[2026] : g.actual; ok('เป้าหมาย ' + code + ': ค่าฐานและค่าคาดการณ์ = getEmissions', near(gb, base, 1e-6) && near(ga, fc, 1e-6), gb.toFixed(4) + '/' + base.toFixed(4) + ' · ' + ga.toFixed(4) + '/' + fc.toFixed(4)); });
     const sc = v.db.scopes.reduce((t, x) => t + num(x.v), 0); ok('ขอบเขต 1 + 2 + 3 = การปล่อยรวม', near(sc, num(v.db.kpis[0].v), 0.011), sc.toFixed(2) + ' / ' + v.db.kpis[0].v);
@@ -4004,7 +3790,7 @@ class Component extends DCLogic {
     // ภาพรวมแยกตามขอบเขต (getScopeMonthly)
     const SMc = v.db.sm; const SCs = ['Scope 1', 'Scope 2', 'Scope 3'];
     ok('ทุก scope ทุกเดือน: ถ้าไม่ทำมาตรการ − ลดได้ = ปล่อยจริง', SCs.every((k) => SMc.S[k].base.every((b, i) => near(b - SMc.S[k].red[i], SMc.S[k].act[i], 1e-6))), '');
-    ok('Σ รายเดือนของแต่ละ scope = ตัวเลขใน scope card', SCs.every((k, j) => { const cd = v.db.scC[j]; const sm = (a) => a.reduce((t, x) => t + x, 0) / 1000; return near(num(cd.act), sm(SMc.S[k].act), 0.006) && near(num(cd.base), sm(SMc.S[k].base), 0.011) && near(num(cd.base), num(cd.act) + (SMc.hasM[k] ? num(cd.red.replace('−', '')) * (cd.red.startsWith('+') ? -1 : 1) : 0), 1e-6) && (!SMc.hasM[k] || near(num(cd.red.replace('−', '')), Math.abs(sm(SMc.S[k].red)), 0.006)); }), v.db.scC.map((x) => x.base + '/' + x.red + '/' + x.act).join(' · '));
+    ok('Σ รายเดือนของแต่ละ scope = ตัวเลขใน scope card', SCs.every((k, j) => { const cd = v.db.scC[j]; const sm = (a) => a.reduce((t, x) => t + x, 0) / 1000; return near(num(cd.act), sm(SMc.S[k].act), 0.0101) && near(num(cd.base), sm(SMc.S[k].base), 0.011) && near(num(cd.base), num(cd.act) + (SMc.hasM[k] ? num(cd.red.replace('−', '')) * (cd.red.startsWith('+') ? -1 : 1) : 0), 1e-6) && (!SMc.hasM[k] || near(num(cd.red.replace('−', '')), Math.abs(sm(SMc.S[k].red)), 0.0101)); }), v.db.scC.map((x) => x.base + '/' + x.red + '/' + x.act).join(' · '));
     const redSc = SCs.reduce((t, k) => t + SMc.S[k].red.reduce((a, x) => a + x, 0), 0) / 1000; const redMs = vis.reduce((t, m) => t + (AG[m.id].red || 0), 0);
     ok('Σ ลดได้ทุก scope = Σ ปริมาณที่ลดได้ของทุกมาตรการ', near(redSc, redMs), redSc.toFixed(4) + ' / ' + redMs.toFixed(4));
     const b6 = SMc.byM['RM-06'] || {}; const r6 = Object.values(b6).reduce((t, x) => t + x, 0) / 1000; ok('RM-06: Scope 1 + Scope 2 = ปริมาณที่ลดได้ของ RM-06', near(r6, AG['RM-06'].red || 0), Object.keys(b6).map((k) => k + ' ' + (b6[k] / 1000).toFixed(4)).join(' + ') + ' = ' + r6.toFixed(4));
@@ -4122,19 +3908,18 @@ class Component extends DCLogic {
       act: 'ใช้จริงในเดือนนั้น จากข้อมูลการปล่อยรายเดือนที่อนุมัติแล้ว',
       er: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · ลดได้ = (ค่าฐาน (ปรับแล้ว) − ใช้จริง) × ตัวคูณการปล่อย · ติดลบแปลว่าเดือนนั้นใช้มากกว่าค่าฐาน',
       ef: 'ตัวคูณการปล่อย คือค่าที่แปลงปริมาณ เช่น kWh หรือลิตร เป็น kgCO₂e ระบบใช้ฉบับเดียวกับที่ข้อมูลเดือนนั้นใช้ และไม่คำนวณเดือนที่ปิดงวดแล้วใหม่เมื่อมีฉบับใหม่',
-      red: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · นับในเป้าหมายทุกเดือนที่สถานะ “คำนวณแล้ว” หรือ “ปิดงวดแล้ว” (เดือนที่ปิดงวดแล้วแต่ต้องตรวจ ใช้ค่าที่ล็อกไว้) · ไม่รวมเดือนที่ขายเป็นคาร์บอนเครดิตแล้ว',
+      red: 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน · นับในเป้าหมายทุกเดือนที่สถานะ “คำนวณแล้ว” · ไม่รวมเดือนที่ขายเป็นคาร์บอนเครดิตแล้ว',
       redCard: 'เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงที่อนุมัติแล้ว · รวมทุกเดือนที่คำนวณได้ในช่วงที่เลือก ไม่รวมเดือนที่รอข้อมูลและเดือนที่ขายเป็นคาร์บอนเครดิตแล้ว',
       emTot: 'การปล่อยรวมขององค์กร จากทุกกิจกรรมที่บันทึกในเมนูการปล่อยก๊าซเรือนกระจกของ CarbonCal ในช่วงเดือนที่เลือกด้านบน เปลี่ยนได้จากหลายสาเหตุ เช่น มาตรการลด ปริมาณงาน สภาพอากาศ ไม่ได้มาจากมาตรการอย่างเดียว',
       save: 'ประมาณจากปริมาณที่ประหยัดได้ × ราคาต่อหน่วยที่กรอกไว้',
       tco2e: 'ตันคาร์บอนไดออกไซด์เทียบเท่า (รวมก๊าซทุกชนิดแปลงเป็น CO₂)',
-      close: 'ปิดงวด = ผู้ดูแลกดครั้งเดียวต่อไตรมาสหรือต่อปี ระบบล็อกทุกเดือนในงวด และบันทึกฉบับตัวคูณการปล่อย ผู้ปิด และวันที่ · ถ้าข้อมูลถูกแก้หลังปิดงวด เดือนนั้นขึ้น “ต้องตรวจ” โดยไม่เขียนทับค่าที่ล็อก',
       pd: 'รอข้อมูล = จำนวนเดือนหลังเริ่มใช้งานถึง ต.ค. 2026 ที่ข้อมูลการปล่อยยังไม่อนุมัติหรือยังไม่มี ระบบจึงยังไม่คำนวณ และไม่ถือว่าเป็นศูนย์ เมื่อข้อมูลอนุมัติ ระบบคำนวณให้เอง',
-      nr: 'ต้องตรวจ = ข้อมูลการปล่อยถูกแก้หลังคำนวณหรือหลังปิดงวด หรือผลติดลบ / สูงหรือต่ำกว่าค่าเฉลี่ย 3 เดือนก่อนหน้าเกิน 50% · เดือนที่ปิดงวดแล้วยังใช้ค่าที่ล็อกไว้จนกว่าผู้ดูแลจะเลือก',
+      nr: 'ต้องตรวจ = ข้อมูลการปล่อยถูกแก้หลังคำนวณ หรือผลติดลบ / สูงหรือต่ำกว่าค่าเฉลี่ย 3 เดือนก่อนหน้าเกิน 50% · ผู้ดูแลตรวจแล้วกดยืนยันในหน้ารายละเอียดมาตรการ',
       est: 'ใช้ได้ = ข้อมูลเดือนนั้นอนุมัติแล้ว · ใช้ไม่ได้ = ยังไม่อนุมัติหรือยังเป็นแบบร่าง · เติมค่า = ระบบเติมเดือนที่ขาดด้วยเดือนเดียวกันของปีก่อน (ถ้าอนุมัติแล้ว) ไม่เช่นนั้นใช้ค่าต่ำสุดของเดือนที่ใช้ได้ ไม่ใช้ค่าเฉลี่ย',
       months: 'จำนวนเดือนที่ข้อมูลการปล่อยอนุมัติแล้วใน 12 เดือนก่อนเริ่มใช้งาน (ในขั้นเลือกกิจกรรมนับ 12 เดือนล่าสุด พ.ย. 2025 – ต.ค. 2026) · ต้องมีอย่างน้อย 9 เดือนจึงส่งอนุมัติค่าฐานได้',
       perYear: 'ผลรวมการปล่อย (tCO₂e) ของกิจกรรมนี้ใน 12 เดือนล่าสุด พ.ย. 2025 – ต.ค. 2026 จากข้อมูลในเมนูการปล่อยก๊าซเรือนกระจก ใช้ช่วยเลือกว่าควรลดกิจกรรมไหนก่อน',
       method: 'วิธีลดกำหนดสูตรคำนวณ: ลดปริมาณการใช้ · เปลี่ยนแหล่งพลังงาน (หักการปล่อยของแหล่งใหม่ออก) · เลิกกิจกรรม · ผลิตไฟฟ้าโซลาร์ใช้เอง (ไม่ต้องใช้ค่าฐาน)',
-      stage: 'ขั้นของมาตรการ: สร้างมาตรการ → ยืนยันค่าฐาน (ผู้ดูแลอนุมัติ) → ติดตามผลรายเดือน → ปิดงวด',
+      stage: 'ขั้นของมาตรการ: สร้างมาตรการ → ยืนยันค่าฐาน (ผู้ดูแลอนุมัติ) → ติดตามผลรายเดือน',
       status: 'นับมาตรการตามสถานะเดียวต่อมาตรการ เรียงตามความเร่งด่วน: ต้องตรวจ > ยังไม่ส่งค่าฐาน > ค่าฐานรออนุมัติ > รอข้อมูลรายเดือน > ติดตามต่อเนื่อง · ผลรวมทุกสถานะ = จำนวนมาตรการทั้งหมด · บรรทัดด้านล่างนับเป็นเดือนจนถึง ต.ค. 2026',
       exp: 'ตัวเลขประมาณการสำหรับวางแผน ไม่นับเป็นปริมาณที่ลดได้จริง · กรอกตอนวางแผนเป็นตัวเลขต่อ 1 ปีเต็ม (tCO₂e/ปี)',
       dir: 'ลด = กิจกรรมเดิมที่ใช้น้อยลง · เพิ่ม = กิจกรรมใหม่ที่มาแทน ระบบหักการปล่อยออก · ผลิตใช้เอง = ไฟโซลาร์ที่ไม่ต้องซื้อ',
@@ -4270,10 +4055,10 @@ class Component extends DCLogic {
   resMonths(m) { const out = []; let ym = this.addM(m.start.slice(0, 7), 1); while (ym <= this.lastData()) { out.push(ym); ym = this.addM(ym, 1); } return out; }
   mrOf(m, ym, emMap) {
     const c = this.calcMR(m, ym, emMap); if (!c) return null;
-    const r = (m.res || {})[ym]; const id = this.mrId(m, ym); const sold = (m.sold || []).includes(ym);
+    const r = (m.res || {})[ym]; const id = this.mrId(m, ym); const sold = false;
     const base = { ...c, id, ym, mid: m.id, sold, curSt: c.st, curKg: c.kg, pdEm: c.st === 'PENDING_DATA' && (m.bl.st === 'approved' || m.bl.st === 'na') && /ข้อมูลการปล่อย/.test(c.why || '') };
     // ปิดงวดแล้ว: ใช้ค่าที่ล็อกไว้ ถ้าข้อมูลการปล่อยถูกแก้หลังปิดงวด → ต้องตรวจ (ไม่เขียนทับค่าที่ล็อก)
-    if (r && r.st === 'APPROVED') { const chg = Object.keys(r.lock.emV).filter((k) => emMap[k] && emMap[k].v !== r.lock.emV[k]); return { ...base, st: chg.length ? 'NEEDS_REVIEW' : 'APPROVED', rk: chg.length ? 'chg' : '', kg: r.lock.kg, parts: r.lock.parts, lock: r.lock, by: r.by, at: r.at, close: r.close, chg }; }
+    if (false && r && r.st === 'APPROVED') { const chg = Object.keys(r.lock.emV).filter((k) => emMap[k] && emMap[k].v !== r.lock.emV[k]); return { ...base, st: chg.length ? 'NEEDS_REVIEW' : 'APPROVED', rk: chg.length ? 'chg' : '', kg: r.lock.kg, parts: r.lock.parts, lock: r.lock, by: r.by, at: r.at, close: r.close, chg }; }
     if (c.st === 'DRAFT') { const ed = (c.emIds || []).filter((k) => emMap[k] && emMap[k].v > 1); return { ...base, edited: ed }; }
     return base;
   }
@@ -4310,7 +4095,7 @@ class Component extends DCLogic {
   }
   agg(m, emMap) {
     const rows = this.mrAll(m, emMap);
-    // รวมเป็น kg ก่อน แล้วค่อยแปลงเป็นตันตอนแสดงผล · นับในเป้าหมาย = คำนวณแล้ว + ปิดงวดแล้ว (เดือนที่ปิดงวดแล้วแต่ต้องตรวจ ใช้ค่าที่ล็อกไว้)
+    // รวมเป็น kg ก่อน แล้วค่อยแปลงเป็นตันตอนแสดงผล · นับในเป้าหมาย = เดือนที่คำนวณแล้ว
     let redKg = 0, hasRed = false, revKg = 0, soldKg = 0, nRed = 0, nCalc = 0, nClosed = 0, nSold = 0; const cnt = { PENDING_DATA: 0, DRAFT: 0, APPROVED: 0, NEEDS_REVIEW: 0 };
     const byAt = {}; m.links.forEach((L) => { byAt[L.at] = { redKg: 0 }; });
     rows.forEach((r) => {
@@ -4428,13 +4213,11 @@ class Component extends DCLogic {
   }
   // ขั้นของมาตรการตามภาพรวมการทำงานในเอกสาร
   stageOf(m, a) {
-    const L = ['สร้างมาตรการ', 'ยืนยันค่าฐาน', 'ติดตามผลรายเดือน', 'ปิดงวด'];
+    const L = ['สร้างมาตรการ', 'ยืนยันค่าฐาน', 'ติดตามผลรายเดือน'];
     const bl = m.bl.st; let i, hint;
-    const lastC = a.rows.filter((r) => r.lock).map((r) => r.ym).sort().pop();
     if (bl === 'draft' || bl === 'rejected') { i = 0; hint = bl === 'rejected' ? 'ค่าฐานถูกตีกลับ แก้แล้วส่งอนุมัติใหม่' : 'กรอกข้อมูลครบแล้ว รอส่งอนุมัติค่าฐาน'; }
     else if (bl === 'submitted') { i = 1; hint = 'รอผู้ดูแลอนุมัติค่าฐาน'; }
-    else if (lastC) { i = 3; hint = 'ปิดงวดถึง ' + this.mL(lastC) + [a.cnt.DRAFT ? 'คำนวณแล้ว ' + a.cnt.DRAFT + ' เดือน รอปิดงวดถัดไป' : '', a.cnt.NEEDS_REVIEW ? 'ต้องตรวจ ' + a.cnt.NEEDS_REVIEW + ' เดือน' : '', a.nPDem ? 'รอข้อมูล ' + a.nPDem + ' เดือน' : ''].filter(Boolean).map((x) => ' · ' + x).join(''); }
-    else { i = 2; hint = a.rows.length ? (a.cnt.DRAFT + a.cnt.NEEDS_REVIEW ? 'ระบบคำนวณแล้ว ' + (a.cnt.DRAFT + a.cnt.NEEDS_REVIEW) + ' เดือน' + (a.cnt.NEEDS_REVIEW ? ' · ต้องตรวจ ' + a.cnt.NEEDS_REVIEW + ' เดือน' : '') + ' · ยังไม่ถึงรอบปิดงวด' : 'ระบบรอข้อมูลการปล่อยที่อนุมัติแล้วของเดือนหลังเริ่มใช้งาน') : 'เดือนแรกที่คำนวณได้คือ ' + this.mL(this.addM(m.start.slice(0, 7), 1)); }
+    else { i = 2; hint = a.rows.length ? (a.cnt.DRAFT + a.cnt.NEEDS_REVIEW ? 'ระบบคำนวณแล้ว ' + (a.cnt.DRAFT + a.cnt.NEEDS_REVIEW) + ' เดือน' + (a.cnt.NEEDS_REVIEW ? ' · ต้องตรวจ ' + a.cnt.NEEDS_REVIEW + ' เดือน' : '') + '' : 'ระบบรอข้อมูลการปล่อยที่อนุมัติแล้วของเดือนหลังเริ่มใช้งาน') : 'เดือนแรกที่คำนวณได้คือ ' + this.mL(this.addM(m.start.slice(0, 7), 1)); }
     const N = L.length;
     return { i, n: String(i + 1), l: L[i], hint, steps: L.map((l, k) => ({ l, n: String(k + 1), sg: k < i ? '#0B9485' : (k === i ? '#041F3F' : '#E3E6EB'), cur: k === i ? 'step' : 'false', bg: k < i ? '#0B9485' : (k === i ? '#041F3F' : '#FFFFFF'), bd: k < i ? '#0B9485' : (k === i ? '#041F3F' : '#C9CFD8'), fg: k <= i ? '#FFFFFF' : '#8A94A6', lc: k < i ? '#0B9485' : '#E3E6EB', notLast: k < N - 1, fw: k === i ? '700' : '500', tc: k <= i ? '#041F3F' : '#8A94A6', ck: k < i, nck: k >= i })) };
   }
@@ -4482,10 +4265,10 @@ class Component extends DCLogic {
     const s = c.s;
     const todo = this.todoList(c);
     const nWait = todo.filter((t) => t.k === 'เดือนที่ต้องตรวจ' || t.k === 'งวดที่พร้อมปิด' || t.k === 'ค่าปรับพิเศษรออนุมัติ').length; // ตัวเลขบนเมนู = มาตรการที่มีเดือนต้องตรวจ + ค่าปรับพิเศษรออนุมัติ + งวดที่พร้อมปิด
-    const navDef = [['dash', 'ภาพรวม', ''], ['ov', 'เป้าหมาย', ''], ['meas', 'มาตรการลด', ''], ['res', 'ตรวจและปิดงวด', nWait ? String(nWait) : ''], ['proj', 'โครงการ', '']];
+    const navDef = [['dash', 'ภาพรวม', ''], ['ov', 'เป้าหมาย', ''], ['meas', 'มาตรการลด', ''], ['proj', 'โครงการ', '']];
     const onIn = (k) => s.screen === k || (k === 'meas' && s.screen === 'mdet') || (k === 'proj' && s.screen === 'mix');
     const nav = navDef.map(([k, l, b]) => ({ label: l, badge: b, hasBadge: !!b, isP1: b === 'ระยะถัดไป', go: () => this.go(k), current: onIn(k) ? 'page' : 'false', bg: onIn(k) ? '#2F7A6B' : 'transparent', fg: onIn(k) ? '#FFFFFF' : '#D6DEEA', fw: onIn(k) ? '600' : '400' }));
-    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ตรวจและปิดงวด'], mix: ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), 'เทียบชุดมาตรการ'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'ev', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง', ev: 'หลักฐานที่ต้องเก็บ', tv: 'การยื่น T-VER' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
+    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ตรวจและปิดงวด'], mix: ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), 'เทียบชุดมาตรการ'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'ev', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
     const nw = !s.wz;
     const tt = s.wz ? ['การลดก๊าซเรือนกระจก / มาตรการลด', s.wz.mode === 'new' ? 'สร้างมาตรการ' : (s.wz.mid || '')] : (TT[s.screen] || ['', '']);
     const demoSteps = [
@@ -4494,7 +4277,6 @@ class Component extends DCLogic {
       ['ยืนยันค่าฐาน 12 เดือน', 'RM-04 ค่าฐานสั้น · เดือนที่ไม่อนุมัติติดป้าย “ใช้ไม่ได้”', () => this.setState({ screen: 'mdet', selM: 'RM-04', dTab: 'bl', demoOpen: false })],
       ['ดูการคำนวณ LED (แบบ A)', 'RM-01 ปรับค่าฐานตามชั่วโมงทำงาน × ตัวคูณการปล่อย', () => this.setState({ screen: 'mdet', selM: 'RM-01', dTab: 'res', mrx: { mid: 'RM-01', ym: '2026-08' }, demoOpen: false })],
       ['ดูการคำนวณ EV (แบบ B)', 'RM-06 ส่วนที่ลด หักไฟที่ชาร์จเพิ่ม', () => this.setState({ screen: 'mdet', selM: 'RM-06', dTab: 'res', mrx: { mid: 'RM-06', ym: '2026-08' }, demoOpen: false })],
-      ['ผู้ดูแลปิดงวดไตรมาส 3/2026', 'จำลองว่าข้อมูลไฟชาร์จรถ EV ก.ย. ได้รับอนุมัติแล้ว จึงปิดงวดได้', () => this.setState({ screen: 'res', role: 'rev', rf: { tab: 'all', org: 'all', mid: 'all', page: 1 }, emEdits: { ...this.state.emEdits, [this.emId('SRC-E-0106', '2026-09')]: { ...(this.state.emEdits[this.emId('SRC-E-0106', '2026-09')] || {}), st: 'อนุมัติแล้ว' } }, demoOpen: false })],
       ['เทียบชุดมาตรการ', 'เริ่มจากเป้าหรืองบ แล้วสลับ A B C เป็น A B D ดูผลทันที', () => this.setState({ screen: 'mix', projSel: 'PJ-001', demoOpen: false })],
       ['ผลแสดงคู่กับเป้าหมาย', 'ไม่แก้ตัวเลขการปล่อยเดิม', () => this.go('ov', { tSel: 'GS-001', ovTab: 'dash', demoOpen: false })]
     ].map(([t, d, go], i) => ({ n: String(i + 1), t, d, go }));
@@ -4566,7 +4348,7 @@ class Component extends DCLogic {
       goRed: () => this.go('ov'),
       emTabs: [{ l: 'เพิ่มข้อมูล', bg: '#0B9485', fg: '#FFFFFF', go: () => {} }, { l: 'นำเข้าข้อมูล', bg: '#FFFFFF', fg: '#041F3F', go: () => this.go('legacy', { lg: 'em:1' }) }],
       nav, crumb: tt[0], title: tt[1],
-      isDash: nw && s.screen === 'dash', isOv: nw && s.screen === 'ov', isMeas: nw && s.screen === 'meas', isMdet: nw && s.screen === 'mdet', isRes: nw && s.screen === 'res', isProj: nw && s.screen === 'proj', isMacc: nw && s.screen === 'macc', isMix: nw && s.screen === 'mix', isScen: false, isEm: nw && s.screen === 'em', isRep: nw && s.screen === 'rep',
+      isDash: nw && s.screen === 'dash', isOv: nw && s.screen === 'ov', isMeas: nw && s.screen === 'meas', isMdet: nw && s.screen === 'mdet', isRes: false, isProj: nw && s.screen === 'proj', isMacc: false, isMix: nw && s.screen === 'mix', isScen: false, isEm: nw && s.screen === 'em', isRep: nw && s.screen === 'rep',
       secRedBg: ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'mix', 'macc', 'scen'].includes(s.screen) ? 'rgba(127,211,180,0.14)' : 'transparent',
       emNavBg: s.screen === 'em' ? '#2F7A6B' : 'transparent', emNavFg: s.screen === 'em' ? '#FFFFFF' : '#D6DEEA', emCurA: s.screen === 'em' ? 'page' : 'false', goEm: () => this.go('em'),
       repNavBg: s.screen === 'rep' ? '#2F7A6B' : 'transparent', repNavFg: s.screen === 'rep' ? '#FFFFFF' : '#D6DEEA', repCurA: s.screen === 'rep' ? 'page' : 'false', goRep: () => this.go('rep'),
@@ -4666,11 +4448,11 @@ class Component extends DCLogic {
     });
     const mx = Math.max(...orgRows.map((x) => x.e + x.red), 1);
     const orgBars = orgRows.map((x) => ({ o: x.o, eW: (x.e / mx * 100).toFixed(2), rW: (x.red / mx * 100).toFixed(2), eL: this.f(x.e), rL: this.ft(x.red), pct: x.e ? this.f(x.red / (x.e + x.red) * 100, 1) + '%' : '0.0%' }));
-    const todo = this.todoList(c).map((t) => ({ ...t, open: () => (t.res ? this.go('res') : this.setState({ screen: 'mdet', dTab: t.k === 'ค่าฐานรออนุมัติ' ? 'bl' : 'res', rAll: false, hAll: false, selM: t.mid })) }));
+    const todo = this.todoList(c).map((t) => ({ ...t, open: () => this.setState({ screen: 'mdet', dTab: t.k === 'ค่าฐานรออนุมัติ' ? 'bl' : 'res', rAll: false, hAll: false, selM: t.mid }) }));
     const vis = c.ms.filter((m) => c.canSee(m.org)); const sr = this.sumResults(vis, c.AG);
     let kDone = 0, kPlan = 0;
     vis.forEach((m) => { const a = c.AG[m.id]; if (m.work === 'ดำเนินการแล้ว') kDone++; if (m.work === 'วางแผน' && a.exp.red > 0) kPlan += a.exp.red; });
-    const kpis = [['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสมถึง ' + this.mL(this.lastData()) + ' · ' + sr.nRed + ' เดือน', '#0B7A6D', 'ok'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้าตรวจและปิดงวด', '#041F3F', 'wait'], ['มาตรการที่ลงมือแล้ว', kDone + ' / ' + vis.length, 'รายการ', '#041F3F', 'list'], ['คาดว่าจะลดได้ต่อปี (มาตรการที่วางแผน)', this.f(kPlan), 'tCO₂e/ปี · ใช้วางแผน ไม่นับเป็นปริมาณที่ลดได้จริง', '#2E7BB8', 'plan']].map(([k, v, u, col, i]) => ({ k, v, u, col, ...this.kic(i) }));
+    const kpis = [['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสมถึง ' + this.mL(this.lastData()) + ' · ' + sr.nRed + ' เดือน', '#0B7A6D', 'ok'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#041F3F', 'wait'], ['มาตรการที่ลงมือแล้ว', kDone + ' / ' + vis.length, 'รายการ', '#041F3F', 'list'], ['คาดว่าจะลดได้ต่อปี (มาตรการที่วางแผน)', this.f(kPlan), 'tCO₂e/ปี · ใช้วางแผน ไม่นับเป็นปริมาณที่ลดได้จริง', '#2E7BB8', 'plan']].map(([k, v, u, col, i]) => ({ k, v, u, col, ...this.kic(i) }));
     const tj = this.traj(tg, c);
     const goTodo = () => this.setState({ screen: 'meas', fm: { ...s.fm, tab: 'all', sort: 'act', dir: 1, page: 1 } });
     return { kpis, tj, tCards: cards, intYear: s.intYear, onIntYear: (e) => this.setState({ intYear: e.target.value }), yrOpts, tSelName: tg.code + ' · ' + tg.name, tLinked: tLinked.slice(0, 5), tMore: tLinked.length > 5, tMoreL: 'ดูทั้งหมด ' + tLinked.length + ' มาตรการ →', seeAllLinked: () => this.setState({ screen: 'meas', fm: { ...s.fm, goal: tg.code, tab: 'all', page: 1 } }), noTLinked: tLinked.length === 0, orgBars, orgPer: 'ขอบเขต 1+2 · ' + per, todo: todo.slice(0, 4), dTodo: todo.map((t) => ({ l: t.chip || (t.k + ' · ' + t.d), open: t.open })), dTodoN: String(todo.length), hasDTodo: todo.length > 0, todoMore: todo.length > 4, todoMoreL: 'ดูงานค้างทั้งหมด ' + todo.length + ' รายการ →', goTodo, hasTodo: todo.length > 0, noTodo: todo.length === 0, todoN: String(todo.length) };
@@ -4772,7 +4554,7 @@ class Component extends DCLogic {
         red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.badge(a.review), hasRev: true, noRev: false, ns: a.status.notStarted, stage: this.stageOf(m, a), open: () => openM(m.id) };
     });
     const fl = base.filter((m) => inTab(m, fm.tab)); const sr = this.sumResults(fl, c.AG); const nAct = fl.filter((m) => prio(m) <= 2).length;
-    const mSum = [['มาตรการ', String(fl.length), 'รายการตามตัวกรอง', '#041F3F'], ['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสม · ' + sr.nRed + ' เดือน', '#0B7A6D'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้าตรวจและปิดงวด', '#9B1C1C'], ['เดือนที่รอข้อมูล', String(sr.nPD), 'เดือน · ข้อมูลการปล่อยยังไม่อนุมัติ', '#8A4B08'], ['ต้องดำเนินการ', String(nAct), 'มาตรการ · 3 สถานะแรก', '#9B1C1C']].map(([k, v, u, col]) => ({ k, v, u, col }));
+    const mSum = [['มาตรการ', String(fl.length), 'รายการตามตัวกรอง', '#041F3F'], ['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสม · ' + sr.nRed + ' เดือน', '#0B7A6D'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#9B1C1C'], ['เดือนที่รอข้อมูล', String(sr.nPD), 'เดือน · ข้อมูลการปล่อยยังไม่อนุมัติ', '#8A4B08'], ['ต้องดำเนินการ', String(nAct), 'มาตรการ · 3 สถานะแรก', '#9B1C1C']].map(([k, v, u, col]) => ({ k, v, u, col }));
     const out = { pager, ths, sortV, onSort, mSum, mTabs, mRows: rows, mRowsAll: allRows.map((m) => ({ id: m.id, exp: c.AG[m.id].exp.red !== null ? this.f(c.AG[m.id].exp.red) : '' })), noMRows: rows.length === 0, fmQ: fm.q, fmOrg: fm.org, fmGoal: fm.goal,
       onFmQ: (e) => setF({ q: e.target.value, page: 1 }), onFmOrg: (e) => setF({ org: e.target.value, page: 1 }), onFmGoal: (e) => setF({ goal: e.target.value, page: 1 }),
       fmGoalOn: fm.goal !== 'all', fmGoalL: fm.goal, clrGoal: () => setF({ goal: 'all', page: 1 }),
@@ -4851,7 +4633,7 @@ class Component extends DCLogic {
       meter: S.unit === 'kWh' && !S.re ? (S.loc || S.asset) + ' · ' + (MT[S.meter] || 'ยังไม่ระบุชนิดมิเตอร์') + ((S.behind || []).length ? ' · หลังมิเตอร์นี้: ' + S.behind.map((b) => this.atNo(b)).join(', ') : ' · ไม่มีกิจกรรมอื่นหลังมิเตอร์นี้') : (S.re ? 'มิเตอร์ผลิตไฟโซลาร์ · ' + (S.loc || S.asset) : (S.loc || S.asset)), ef: (L.dir === 'RENEWABLE_GEN' ? 'ใช้ตัวคูณไฟฟ้าจากระบบสายส่ง ' + this.gridEF().val + ' ' + this.gridEF().unit : (m.type === 'R' ? 'GWP ' + (L.gas || S.gas) + ' = ' + this.GASES()[L.gas || S.gas] + ' kgCO₂e/กก.' : S.ef.val + ' ' + S.ef.unit)) + ' · ' + (L.dir === 'RENEWABLE_GEN' ? this.gridEF().ref + ' ฉบับ ' + this.gridEF().ver : S.ef.ref + ' ฉบับ ' + S.ef.ver), vr: this.vrsOf(L).length ? this.vrsOf(L).map((v) => v.name).join(', ') + (L.vm === 'ols' || this.vrsOf(L).length > 1 ? ' · สมการถดถอย' : ' · อัตราส่วน') : 'ไม่ปรับ' }; });
     const linkSum = m.links.length > 1 ? 'ผลรวมของมาตรการ = ' + m.links.map((L) => this.ft(((a.byAt[L.at] || {}).redKg || 0) / 1000)).join(' + ') + ' = ' + this.ft(a.red || 0) + ' tCO₂e' : '';
     const redMon = a.rows.filter((r) => (r.st === 'DRAFT' || r.st === 'APPROVED' || (r.st === 'NEEDS_REVIEW' && r.lock)) && !r.sold);
-    const apprCalc = redMon.length ? 'ลดได้ = ' + redMon.map((r) => this.f(r.kg, 2)).join(' + ') + ' = ' + this.f(a.redKg, 2) + ' kg = ' + this.ft(a.red) + ' tCO₂e (' + a.nCalc + ' เดือนคำนวณแล้ว · ' + a.nClosed + ' เดือนปิดงวดแล้ว' + (a.nSold ? ' · ไม่รวม ' + a.nSold + ' เดือนที่ขายเป็นเครดิต' : '') + (a.rev ? ' · ไม่รวมเดือนที่ต้องตรวจ ' + this.ft(a.rev) + ' t จนกว่าผู้ดูแลจะยืนยัน' : '') + ')' : 'ยังไม่มีเดือนที่คำนวณได้';
+    const apprCalc = redMon.length ? 'ลดได้ = ' + redMon.map((r) => this.f(r.kg, 2)).join(' + ') + ' = ' + this.f(a.redKg, 2) + ' kg = ' + this.ft(a.red) + ' tCO₂e (' + a.nCalc + ' เดือนคำนวณแล้ว' + (a.nSold ? ' · ไม่รวม ' + a.nSold + ' เดือนที่ขายเป็นเครดิต' : '') + (a.rev ? ' · ไม่รวมเดือนที่ต้องตรวจ ' + this.ft(a.rev) + ' t จนกว่าผู้ดูแลจะยืนยัน' : '') + ')' : 'ยังไม่มีเดือนที่คำนวณได้';
     const comp = (m.comp || []).map((x) => ({ n: x.n, sh: x.sh + '%', t: this.ft((a.red || 0) * x.sh / 100) }));
     const solarRows = m.type === 'solar' ? a.rows.filter((r) => r.st !== 'PENDING_DATA') : [];
     const solarL = m.type === 'solar' ? 'ไฟโซลาร์ที่คำนวณผลแล้ว ' + (solarRows.length ? this.mL(solarRows[0].ym) + ' – ' + this.mL(solarRows[solarRows.length - 1].ym) : '—') + ' = ' + this.f(solarRows.reduce((t, r) => t + ((r.parts || [])[0] || { act: 0 }).act, 0), 0) + ' kWh (' + solarRows.length + ' เดือน) · ' + a.cnt.PENDING_DATA + ' เดือนรอข้อมูลอนุมัติ · แถวรายเดือนชุดเดียวกับหน้าเป้าหมาย GS-002' : '';
@@ -4986,7 +4768,6 @@ class Component extends DCLogic {
       a.nraP.forEach((ym) => out.push({ k: 'ค่าปรับพิเศษรออนุมัติ', d: m.name + ' · ' + this.mL(ym) + (R.review && m.nra[ym].by !== R.user ? ' · รอคุณอนุมัติ' : ' · รอผู้ดูแล'), mid: m.id, chip: 'อนุมัติค่าปรับพิเศษ ' + this.TM()[+ym.slice(5) - 1] + ' ของ ' + m.name }));
       if (a.cnt.NEEDS_REVIEW) out.push({ k: 'เดือนที่ต้องตรวจ', d: m.name + ' · ' + a.changed.map((r) => this.mL(r.ym)).join(', '), mid: m.id, chip: 'ตรวจเดือน ' + a.changed.map((r) => this.TM()[+r.ym.slice(5) - 1]).join(', ') + ' ของ ' + m.name });
     });
-    this.periods(c).filter((d) => d.st === 'ready').forEach((d) => out.push({ k: 'งวดที่พร้อมปิด', d: d.label + ' · คำนวณแล้ว ' + d.nOpen + ' เดือน', mid: null, res: true, chip: 'ปิดงวด ' + d.label }));
     return out;
   }
   /* ---------- ฟอร์มสร้างมาตรการ: ผู้ใช้ทำ 3 ขั้น แล้วผู้ดูแลอนุมัติค่าฐาน ---------- */
@@ -5065,7 +4846,7 @@ class Component extends DCLogic {
     const nFull = atRows.filter((r) => r.full).length; const atShown = atRows.map((r) => (r.full ? { ...r, nL: 'มีมาตรการแล้ว', nbg: '#EDEDED', nfg: '#5B5B5B', hasWho: false } : r));
     const used = w.at ? this.allocUsed(c.ms, w.at, w.mid) : 0; const rem = 100 - used;
     const isRef = !!(S && S.group === 'สารทำความเย็น');
-    const types = ['A', 'B', 'C', 'R', 'E', 'solar', 'UGT'].map((k) => { const on = w.type === k; const dis = k === 'UGT' ? true : (S ? (k === 'solar' ? !S.re : (k === 'R' ? !isRef : (!!S.re || isRef))) : false); return { k, l: T[k].l, s: T[k].s, ex: T[k].ex, f: T[k].f, links: T[k].links, on: on ? 'true' : 'false', dis, bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : (dis ? '#F7F7F7' : '#FFFFFF'), op: dis ? '0.45' : '1', ex2: k === 'UGT' ? 'ระยะถัดไป (RE-SELF)' : '', isP2: k === 'UGT', ip: ({ R: 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z', E: 'M4 20h16M6 16l4-4 3 3 5-6M14 9h4v4', UGT: 'M13 3L5 14h6l-1 7 8-11h-6z', A: 'M12 3v12M7 10l5 5 5-5M5 21h14', B: 'M4 8h13l-3-3M20 16H7l3 3', C: 'M6 6l12 12M18 6L6 18', solar: 'M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z' })[k], ibg: on ? '#0B9485' : '#EEF2F6', ifg: on ? '#FFFFFF' : '#041F3F', pick: () => !dis && set({ type: k }) }; });
+    const types = ['A', 'B', 'C', 'R', 'solar'].map((k) => { const on = w.type === k; const dis = k === 'UGT' ? true : (S ? (k === 'solar' ? !S.re : (k === 'R' ? !isRef : (!!S.re || isRef))) : false); return { k, l: T[k].l, s: T[k].s, ex: T[k].ex, f: T[k].f, links: T[k].links, on: on ? 'true' : 'false', dis, bd: on ? '#0B9485' : '#E0E3E8', bg: on ? '#F1FAF7' : (dis ? '#F7F7F7' : '#FFFFFF'), op: dis ? '0.45' : '1', ex2: k === 'UGT' ? 'ระยะถัดไป (RE-SELF)' : '', isP2: k === 'UGT', ip: ({ R: 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z', E: 'M4 20h16M6 16l4-4 3 3 5-6M14 9h4v4', UGT: 'M13 3L5 14h6l-1 7 8-11h-6z', A: 'M12 3v12M7 10l5 5 5-5M5 21h14', B: 'M4 8h13l-3-3M20 16H7l3 3', C: 'M6 6l12 12M18 6L6 18', solar: 'M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z' })[k], ibg: on ? '#0B9485' : '#EEF2F6', ifg: on ? '#FFFFFF' : '#041F3F', pick: () => !dis && set({ type: k }) }; });
     const G = c.G; const linksNow = [{ at: w.at }, ...(w.type === 'B' && w.newAt ? [{ at: w.newAt }] : [])];
     const goals = G.map((g) => { const fit = w.at ? this.goalFit(g, linksNow, w.type) : { ok: true, why: '' }; return { v: g.code, l: g.code + ' · ' + g.name + (fit.ok ? '' : ' — ผูกไม่ได้'), dis: !fit.ok, why: fit.why }; });
     const goalBad = goals.filter((g) => g.dis).map((g) => g.v + ': ' + g.why);
@@ -5078,7 +4859,7 @@ class Component extends DCLogic {
     const win = this.blWin(tmpM); const md = bl ? bl.model : null;
     const exR = bl && wVrs.length && wVm === 'ratio' ? bl.rows.find((r) => r.ok && r.x) : null; const exX = exR ? this.vrVal(tmpM, tmpM.links[0], this.addM(exR.ym, 12), wVrs[0].name) : null;
     const vrEx = exR && exX ? 'ตัวอย่าง ' + this.mL(this.addM(exR.ym, 12)) + ': ' + this.f(exR.qty, 0) + ' × ' + this.f(exX, 0) + ' ÷ ' + this.f(exR.x, 0) + ' = ' + this.f(exR.qty * exX / exR.x, 2) + ' ' + (S ? S.unit : '') + ' (ค่าฐาน × ' + wVrs[0].name + ' เดือนนั้น ÷ ' + wVrs[0].name + ' เดือนฐาน)' : '';
-    const vrPick = Object.keys(this.VRS()).map((nm) => { const on = (w.vrs || []).includes(nm); const full = !on && (w.vrs || []).length >= 3; return { l: nm, u: this.VRS()[nm], on: on ? 'true' : 'false', dis: full, mark: on ? '✓' : '+', bd: on ? '#0B9485' : '#C4C4C4', bg: on ? '#F1FAF7' : '#FFFFFF', tog: () => { if (full) return; const nv = on ? w.vrs.filter((x) => x !== nm) : [...(w.vrs || []), nm]; const vv = { ...w.vv }; if (!on) { vv[nm] = {}; win.forEach((ym) => { const v0 = this.vrVal({ start: w.start }, { at: w.at, vrs: [{ name: nm }], vv: {} }, ym, nm); if (v0 !== null) vv[nm][ym] = v0; }); } else delete vv[nm]; set({ vrs: nv, vv, vm: nv.length > 1 ? 'ols' : w.vm }); } }; });
+    const vrPick = Object.keys(this.VRS()).map((nm) => { const on = (w.vrs || []).includes(nm); const full = !on && (w.vrs || []).length >= 1; return { l: nm, u: this.VRS()[nm], on: on ? 'true' : 'false', dis: full, mark: on ? '✓' : '+', bd: on ? '#0B9485' : '#C4C4C4', bg: on ? '#F1FAF7' : '#FFFFFF', tog: () => { if (full) return; const nv = on ? w.vrs.filter((x) => x !== nm) : [...(w.vrs || []), nm]; const vv = { ...w.vv }; if (!on) { vv[nm] = {}; win.forEach((ym) => { const v0 = this.vrVal({ start: w.start }, { at: w.at, vrs: [{ name: nm }], vv: {} }, ym, nm); if (v0 !== null) vv[nm][ym] = v0; }); } else delete vv[nm]; set({ vrs: nv, vv, vm: nv.length > 1 ? 'ols' : w.vm }); } }; });
     const bls = bl ? bl.rows.map((r) => ({ ym: this.mL(r.ym), id: r.id || '—', hasId: !!r.id, qty: r.qty === null ? 'ไม่มีข้อมูล' : this.f(r.qty, 2), st: r.st, ok: r.ok, est: r.est, fillL: r.fillL || 'เติมค่า', bad: !r.ok && !r.est,
       xc: wVrs.map((v) => { const vv = (w.vv || {})[v.name] || {}; const cur = vv[r.ym] !== undefined ? vv[r.ym] : (r.xs ? r.xs[v.name] : null); return { v: cur === null || cur === undefined ? '' : String(cur), lab: v.name + ' ' + this.mL(r.ym), on: (e) => set({ vv: { ...w.vv, [v.name]: { ...((w.vv || {})[v.name] || {}), [r.ym]: e.target.value } } }) }; }),
       goEm: () => this.setState({ screen: 'em', wz: null, emF: { ...s.emF, q: r.id, org: 'all', ym: 'all', grp: 'all', st: 'all', page: 0 }, flash: 'ออกจากฟอร์มเพื่อดู ' + r.id + ' — ข้อมูลที่ยังไม่บันทึกในฟอร์มจะหายไป' }) })) : [];
@@ -5349,7 +5130,7 @@ class Component extends DCLogic {
     out.pQ = s.pQ || ''; out.onPQ = (e) => this.setState({ pQ: e.target.value });
     out.pCountL = P.length + ' โครงการ';
     out.pTabOv = tab === 'ov'; out.pTabSim = tab === 'sim'; out.pTabEv = tab === 'ev'; out.pTabTv = tab === 'tv'; out.pTabList = tab === 'list'; out.pHasSel = tab !== 'list';
-    out.pTabs = [['ov', 'ภาพรวม'], ['sim', ps.gen && !ps.air ? 'แผนจำลอง · ' + (this.PMODES().find((x) => x.k === ps.pmode) || {}).l : 'แผนจำลอง · ' + nPl(ps) + ' แผน'], ['mix', 'เทียบชุดมาตรการ'], ['ev', 'หลักฐานที่ต้องเก็บ'], ['tv', 'การยื่น T-VER']].map(([k, l]) => { const on = k === 'mix' ? s.screen === 'mix' : (s.screen !== 'mix' && tab === k); return { l, on: on ? 'true' : 'false', go: () => (k === 'mix' ? this.setState({ screen: 'mix', projSel: ps.id }) : this.setState({ screen: 'proj', pTab: k })) }; });
+    out.pTabs = [['ov', 'ภาพรวม'], ['sim', ps.gen && !ps.air ? 'แผนจำลอง · ' + (this.PMODES().find((x) => x.k === ps.pmode) || {}).l : 'แผนจำลอง · ' + nPl(ps) + ' แผน'], ['mix', 'เทียบชุดมาตรการ']].map(([k, l]) => { const on = k === 'mix' ? s.screen === 'mix' : (s.screen !== 'mix' && tab === k); return { l, on: on ? 'true' : 'false', go: () => (k === 'mix' ? this.setState({ screen: 'mix', projSel: ps.id }) : this.setState({ screen: 'proj', pTab: k })) }; });
     out.pBack = () => this.setState({ screen: 'proj', pTab: 'list' }); out.goMix = () => this.setState({ screen: 'mix', projSel: ps.id });
     out.pSelV = ps.id; out.pSelOpts = P.map((p) => ({ v: p.id, l: p.id + ' · ' + p.name })); out.onPSel = (e) => { const id = e.target.value; const k0 = c.ms.find((m) => m.proj === id); this.setState({ projSel: id, projChild: k0 ? k0.id : null }); };
     const kids = c.ms.filter((m) => m.proj === ps.id);
@@ -5381,10 +5162,10 @@ class Component extends DCLogic {
       stats: [
         ['เป้าลดของโครงการ', ps.goalT ? this.f(ps.goalT) : '—', 'tCO₂e/ปี', '#041F3F'],
         ['ปริมาณที่ลดได้', this.ft(pAppr), 'tCO₂e สะสม · ' + pSr.nRed + ' เดือน · ' + this.f(gPct, 0) + '% ของเป้าโครงการ', '#0B7A6D', gPct],
-        ['เดือนที่ต้องตรวจ', String(pSr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้าตรวจและปิดงวด', '#041F3F'],
+        ['เดือนที่ต้องตรวจ', String(pSr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#041F3F'],
         ['ความคืบหน้างาน', ps.progress + '%', 'แยกจากปริมาณที่ลดได้ · คาดว่าจะลดได้ ' + this.f(pExp) + ' t/ปี', '#041F3F', ps.progress]
       ].map(([k, v, u, col, w]) => ({ k, v, u, col, hasBar: w !== undefined, w: w !== undefined ? this.f(w, 0) : '0' })),
-      info: [['ผู้รับผิดชอบ', ps.owner], ['ระยะเวลา', ps.period], ['เป้าหมายองค์กรที่เชื่อม', gObj ? gObj.code + ' · ' + gObj.name : '—'], ['การยื่น', ps.tver ? 'ยื่น T-VER (ผ่านผู้ทวนสอบและ อบก.)' : 'บันทึกในระบบเท่านั้น'], ...ps.pOnly.filter(([k]) => k !== 'การยื่น')].map(([k, v]) => ({ k, v })),
+      info: [['ผู้รับผิดชอบ', ps.owner], ['ระยะเวลา', ps.period], ['เป้าหมายองค์กรที่เชื่อม', gObj ? gObj.code + ' · ' + gObj.name : '—'], ...ps.pOnly.filter(([k]) => k !== 'การยื่น')].map(([k, v]) => ({ k, v })),
       tvSub: ps.tver ? 'ต้องผ่านผู้ประเมินภายนอก (VVB) ที่ขึ้นทะเบียนกับ อบก. · ตอนนี้อยู่ขั้นที่ ' + step + ' จาก 5' : 'โครงการนี้บันทึกในระบบเท่านั้น · เปลี่ยนเป็นยื่น T-VER ได้ตลอดเวลา',
       tvBtnCls: ps.tver ? 'lgbtn2 danger' : 'lgbtn', tvBtnL: ps.tver ? 'ยกเลิกการยื่น T-VER' : 'เปลี่ยนเป็นยื่น T-VER',
       tvNote: ps.tver ? 'ระบบช่วยเตรียมข้อมูลปริมาณที่ลดได้รายเดือนสำหรับเอกสารโครงการและรายงานติดตามผล · เทมเพลตและรูปแบบข้อมูลที่ อบก. ต้องการยังรอยืนยัน · มาตรการแบบประมาณทางวิศวกรรมใช้ยื่นไม่ได้' : 'ถ้ายื่น T-VER โครงการจะต้องผ่าน 5 ขั้นด้านบน และเมื่อได้รับรองแล้วซื้อขายเป็นคาร์บอนเครดิตได้ · ถ้าไม่ยื่น ปริมาณที่ลดได้ยังนับในเป้าหมายองค์กรตามปกติ',
@@ -5412,7 +5193,7 @@ class Component extends DCLogic {
       const tyCards = TYf.map((x) => { const ids = this.srcs().filter((S) => c.canSee(S.org) && x.of(S) && !S.re).map((S) => S.id); const reIds = this.srcs().filter((S) => c.canSee(S.org) && x.of(S) && S.re); const t = yrT(ids); const on = pf.ptype === x.k; const has = ids.length > 0 || reIds.length > 0;
         return { k: x.k, l: x.l, d: x.d, ic: x.ic, sc: x.sc, ex: x.ex.join(' · '), kpi: x.kpi, has, dim: has ? '1' : '0.55', none: !has, emL: has ? (x.k === 'custom' ? 'ทุกกิจกรรม · ' : [...new Set(ids.map((id) => this.atNo(id)))].slice(0, 3).join(', ') + ' · ') + this.f(t, 2) + ' tCO₂e/ปี' : 'ยังไม่มีกิจกรรม · เพิ่มในเมนูการปล่อย GHGs', on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#D6DAE0', bg: on ? '#F1FAF7' : '#FFFFFF', pick: () => setPf({ ptype: x.k, pmode: pf.pmode || x.rec || '' }) }; });
       const moCards = MOf.map((x) => { const on = pf.pmode === x.k; return { k: x.k, l: x.l, fit: x.fit, need: x.need, th0: x.th[0], th1: x.th[1], th2: x.th[2], rec: !!tyC && tyC.rec === x.k, on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#D6DAE0', bg: on ? '#F1FAF7' : '#FFFFFF', pick: () => setPf({ pmode: x.k }) }; });
-      const SNp = [['ลดเรื่องอะไร', tyC ? tyC.l : 'เลือกประเภทโครงการ'], ['วางแผนแบบไหน', pf.pmode ? (MOf.find((x) => x.k === pf.pmode) || {}).l : 'เลือกรูปแบบแผน'], ['ข้อมูลโครงการ', 'ชื่อ ระยะเวลา เป้า งบ การยื่น']];
+      const SNp = [['ลดเรื่องอะไร', tyC ? tyC.l : 'เลือกประเภทโครงการ'], ['วางแผนแบบไหน', pf.pmode ? (MOf.find((x) => x.k === pf.pmode) || {}).l : 'เลือกรูปแบบแผน'], ['ข้อมูลโครงการ', 'ชื่อ ระยะเวลา เป้า งบ']];
       const pfx = { steps: SNp.map(([t, sum], i) => { const n = i + 1; const on = n === stp; const can = n === 1 || (n === 2 && !!pf.ptype) || (n === 3 && !!pf.ptype && !!pf.pmode); return { n: String(n), t, sum, line: i < SNp.length - 1, cur: on ? 'step' : 'false', fw: on ? '600' : '400', nb: n <= stp ? '#0B9485' : '#BDBDBD', go: () => (can ? setPf({ step: n }) : null), dis: !can }; }),
         s1: stp === 1, s2: stp === 2, s3: stp === 3, tyCards, moCards, back: () => setPf({ step: stp - 1 }), next: () => setPf({ step: stp + 1 }), noNext: (stp === 1 && !pf.ptype) || (stp === 2 && !pf.pmode), notS3: stp !== 3, notS1: stp !== 1,
         tyL: tyC ? tyC.l : '', moL: pf.pmode ? (MOf.find((x) => x.k === pf.pmode) || {}).l : '', tverHint: !!tyC && tyC.tver, tverHintL: 'อาจเข้าข่ายระเบียบวิธี T-VER · ต้องตรวจกับผู้ทวนสอบ', recL: tyC && tyC.rec ? 'ระบบแนะนำ “' + (MOf.find((x) => x.k === tyC.rec) || {}).l + '” สำหรับ' + tyC.l : 'ประเภทกำหนดเองยังไม่มีรูปแบบที่แนะนำ' };
@@ -5424,7 +5205,7 @@ class Component extends DCLogic {
         save: () => {
           if (miss) { setPf({ tried: true }); setTimeout(() => { try { const el = document.querySelector('[data-pferr="name"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } } catch (e) {} }, 60); return; }
           const id = 'PJ-' + String(P.length + 1).padStart(3, '0'); const ml = (ym) => (/^\d{4}-\d{2}$/.test(ym || '') ? this.mL(ym) : '—');
-          const np = { id, name: pf.name.trim(), org: pf.org, owner: pf.owner.trim() || c.R.user, progress: 0, period: ml(pf.start) + ' – ' + ml(pf.end), goalT: num(pf.goalT), goal: pf.goal, tver: !!pf.tver, tverStep: pf.tver ? 1 : 0, pOnly: [['งบประมาณโครงการ', pf.budget ? this.f(num(pf.budget), 0) + ' บาท' : '—'], ['การยื่น', pf.tver ? 'ยื่น T-VER (ผ่านผู้ทวนสอบและ อบก.)' : 'บันทึกในระบบเท่านั้น']] };
+          const np = { id, name: pf.name.trim(), org: pf.org, owner: pf.owner.trim() || c.R.user, progress: 0, period: ml(pf.start) + ' – ' + ml(pf.end), goalT: num(pf.goalT), goal: pf.goal, tver: !!pf.tver, tverStep: pf.tver ? 1 : 0, pOnly: [['งบประมาณโครงการ', pf.budget ? this.f(num(pf.budget), 0) + ' บาท' : '—']] };
           np.ptype = pf.ptype || 'custom'; np.pmode = pf.pmode || 'goal'; np.budget = num(pf.budget); np.evidSt = {}; const Tn = this.PTYPES().find((x) => x.k === np.ptype); np.srcIds = this.srcs().filter((S) => S.org === np.org && Tn && Tn.of(S) && !S.re).map((S) => S.id); np.gen = this.genDefault(np.ptype, np.pmode, np, c);
           this.setState({ projects: [...P, np], projSel: id, projChild: null, pForm: null, pTab: 'sim', sim: { ...s.sim, [id]: this.defSim(np) }, flash: 'สร้าง ' + id + ' แล้ว' + (np.tver ? ' · ตั้งเป็นยื่น T-VER (ขั้นแจ้งความประสงค์)' : ' · บันทึกในระบบ') + ' — เริ่มจำลองทางเลือกการลดได้เลย' });
         } };
@@ -5953,7 +5734,7 @@ class Component extends DCLogic {
       return { kg: this.f(r.qty * S.ef.val, 2) + ' kg', id: r.id, ym: this.mL(r.ym), org: r.org, asset: r.asset, src: r.srcId, name: r.srcName, grp: r.group, scope: r.scope, qty: this.fq(r.qty), unit: r.unit, t: this.f(r.qty * S.ef.val / 1000, 4), st: r.status, v: 'v' + r.v + (r.editedAt ? ' · แก้ ' + r.editedAt.slice(0, 10) : ''),
         used: u.map((id) => ({ id, go: () => this.setState({ screen: 'mdet', dTab: 'res', rAll: false, hAll: false, selM: id }) })), hasUsed: u.length > 0,
         start: () => this.openWz({ mode: 'new', at: r.srcId }), canStart: c.R.edit,
-        edit: () => { const e = s.emEdits[r.id]; const nv = (e ? e.v : 1) + 1; this.setState({ emEdits: { ...s.emEdits, [r.id]: { v: nv, d: (e ? e.d : 0) + Math.round(r.qty * 0.05) || 1, at: this.now(), by: c.R.user, note: 'จำลองแก้ค่าเพิ่ม 5% ในเมนูเพิ่มข้อมูล' } }, flash: r.id + ' ถูกแก้เป็น v' + nv + ' (จำลอง) — เดือนที่คำนวณหรือปิดงวดแล้วและใช้ข้อมูลการปล่อยนี้ จะติดป้าย “ต้องตรวจ” และแจ้งเตือนผู้รับผิดชอบ' }); },
+        edit: () => { const e = s.emEdits[r.id]; const nv = (e ? e.v : 1) + 1; this.setState({ emEdits: { ...s.emEdits, [r.id]: { v: nv, d: (e ? e.d : 0) + Math.round(r.qty * 0.05) || 1, at: this.now(), by: c.R.user, note: 'จำลองแก้ค่าเพิ่ม 5% ในเมนูเพิ่มข้อมูล' } }, flash: r.id + ' ถูกแก้เป็น v' + nv + ' (จำลอง) — เดือนที่คำนวณแล้วและใช้ข้อมูลการปล่อยนี้ จะติดป้าย “ต้องตรวจ” และแจ้งเตือนผู้รับผิดชอบ' }); },
         canEdit: r.status === 'อนุมัติแล้ว' && u.length > 0 };
     });
     // report
@@ -5972,11 +5753,11 @@ class Component extends DCLogic {
     return {
       dash: { t: 'แดชบอร์ดการลดก๊าซเรือนกระจก', what: 'ภาพรวมทั้งเมนูในหน้าเดียว สำหรับผู้บริหารและทีม ESG ดูว่าปล่อยเท่าไร ลดได้แค่ไหน ใกล้เป้าหรือยัง และมีงานอะไรค้าง',
         steps: ['เลือกองค์กรย่อยด้านบนเพื่อดูเฉพาะองค์กรนั้น', 'การ์ด 6 ใบด้านบนคือตัวเลขหลัก กดการ์ดเพื่อไปหน้าที่เกี่ยวข้อง', 'กราฟรายเดือนเทียบการปล่อยปีนี้ (แยกขอบเขต) กับปีฐาน วางเมาส์บนแท่งเพื่อดูตัวเลข', 'ดูความคืบหน้าของทุกเป้าหมาย และกดเพื่อเปิดแดชบอร์ดของเป้าหมายนั้น', 'แถบขั้นตอนบอกว่ามาตรการอยู่ขั้นไหนกี่รายการ', 'ด้านล่างเป็นโครงการ มาตรการที่ลดได้มากที่สุด และสิ่งที่ต้องทำ'],
-        terms: [T('ปริมาณที่ลดได้', 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน'), T('ต้องตรวจ', 'ข้อมูลถูกแก้ หรือผลติดลบ/ผิดปกติ ผู้ดูแลตรวจในหน้าตรวจและปิดงวด'), T('คาดว่าจะลดได้ต่อปี', 'ตัวเลขประมาณการสำหรับวางแผน ไม่นับเป็นปริมาณที่ลดได้จริง')],
+        terms: [T('ปริมาณที่ลดได้', 'ปริมาณก๊าซเรือนกระจกที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ คำนวณจากข้อมูลการใช้จริงทุกเดือน'), T('ต้องตรวจ', 'ข้อมูลถูกแก้ หรือผลติดลบ/ผิดปกติ ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ'), T('คาดว่าจะลดได้ต่อปี', 'ตัวเลขประมาณการสำหรับวางแผน ไม่นับเป็นปริมาณที่ลดได้จริง')],
         tip: 'แดชบอร์ดนี้ดูอย่างเดียว ตัวเลขทั้งหมดคำนวณจากข้อมูลในเมนูการปล่อยก๊าซเรือนกระจก และผลของมาตรการ' },
       ov: { t: 'เป้าหมาย', what: 'หน้าสรุปว่าองค์กรตั้งเป้าลดก๊าซเรือนกระจกไว้เท่าไร และมาตรการที่ทำไปแล้วช่วยลดได้เท่าไร',
         steps: ['ดูรายการเป้าหมาย แถบสีเขียวคือเดินมาได้กี่ % ของทาง ตัวเลขใหญ่คือ “ยังต้องลดอีกเท่าไร”', 'กด “ดูเป้าหมายนี้” เพื่อเปลี่ยนกราฟและรายการมาตรการด้านล่างเป็นของเป้านั้น', 'กด “ดูมาตรการที่เชื่อม” เพื่อไปหน้ารายการมาตรการที่กรองไว้แล้ว', 'กล่อง “สิ่งที่ต้องทำ” ด้านขวาบอกงานที่ค้างอยู่ กดเพื่อไปยังรายการนั้น'],
-        terms: [T('เป้าหมาย (GS)', 'เป้าที่ตั้งไว้ในเมนูเป้าหมายเดิม หน้านี้แค่ดึงมาแสดง แก้ไขที่นี่ไม่ได้'), T('ปริมาณที่ลดได้', 'ปริมาณที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ นับเดือนที่คำนวณแล้วและปิดงวดแล้ว'), T('tCO₂e', 'ตันคาร์บอนไดออกไซด์เทียบเท่า (รวมก๊าซทุกชนิดแปลงเป็น CO₂)')],
+        terms: [T('เป้าหมาย (GS)', 'เป้าที่ตั้งไว้ในเมนูเป้าหมายเดิม หน้านี้แค่ดึงมาแสดง แก้ไขที่นี่ไม่ได้'), T('ปริมาณที่ลดได้', 'ปริมาณที่ลดได้จริง เทียบกับกรณีไม่ได้ทำมาตรการ นับเดือนที่คำนวณแล้ว'), T('tCO₂e', 'ตันคาร์บอนไดออกไซด์เทียบเท่า (รวมก๊าซทุกชนิดแปลงเป็น CO₂)')],
         tip: 'ตัวเลขทั้งหมดในต้นแบบนี้เป็นข้อมูลตัวอย่าง ไม่ได้มาจากระบบจริง' },
       meas: { t: 'มาตรการลด', what: 'รายการสิ่งที่องค์กรทำเพื่อลดการปล่อย เช่น เปลี่ยนหลอดไฟเป็น LED พร้อมผลที่ลดได้',
         steps: ['ใช้ช่องค้นหาหรือตัวกรองด้านบนเพื่อหามาตรการ', 'กดแท็บสถานะ (เช่น “รอตรวจสอบ”) เพื่อดูเฉพาะกลุ่มนั้น', 'กดหัวคอลัมน์หรือเลือก “เรียงตาม” เพื่อจัดลำดับ ค่าเริ่มต้นคือรายการที่ต้องดำเนินการขึ้นก่อน', 'กดชื่อมาตรการหรือ “เปิดดู” เพื่อดูรายละเอียด ถ้ามีหลายหน้าให้เลื่อนหน้าที่ด้านล่างตาราง', 'กด “เพิ่มมาตรการลด” เพื่อสร้างรายการใหม่'],
@@ -6010,9 +5791,9 @@ class Component extends DCLogic {
         steps: ['ใช้ตัวกรองช่วงเดือน องค์กร แหล่งปล่อย หรือหน่วย', 'เลือกรายการที่ต้องการ', 'ดูยอดรวมด้านล่าง แล้วกด “เพิ่มเข้ากลุ่ม”'],
         terms: [T('ใช้ใน MS-…', 'รายการนี้มีมาตรการอื่นใช้อยู่แล้ว ระวังการนับซ้ำ'), T('อยู่ในกลุ่มแล้ว', 'รายการเดียวกันใส่ทั้งสองกลุ่มไม่ได้')],
         tip: 'เลือกได้ทีละหน่วยเดียว เช่น kWh อย่างเดียว' },
-      proj: { t: 'โครงการ', what: 'แกนหลักของการลด · โครงการมีเป้าหมาย งบประมาณ วันเริ่มและวันสิ้นสุด และเลือกได้ว่าจะยื่น T-VER หรือไม่ แผนจำลองอยู่ในแต่ละโครงการ',
-        steps: ['กด “สร้างโครงการ” แล้วเลือกว่าจะยื่น T-VER หรือบันทึกในระบบอย่างเดียว', 'เลือกโครงการจากตาราง แล้วดูแท็บ “ภาพรวมโครงการ”', 'เปิดแท็บ “แผนจำลอง” เพื่อลองทางเลือกการลดก่อนลงมือ', 'กด “เพิ่มมาตรการที่มีอยู่” เพื่อนำมาตรการเข้ามา'],
-        terms: [T('ความคืบหน้างาน', 'ทำงานไปกี่ % ซึ่งไม่เกี่ยวกับปริมาณที่ลดได้'), T('ข้อมูลระดับโครงการ', 'เช่น งบประมาณ ใช้ดูเท่านั้น ไม่ใช้คำนวณปริมาณที่ลดได้'), T('T-VER', 'ยื่นแล้วต้องผ่านผู้ทวนสอบที่ขึ้นทะเบียนกับ อบก. จึงขายเป็นคาร์บอนเครดิตได้ · ไม่ยื่น = บันทึกในระบบเท่านั้น')],
+      proj: { t: 'โครงการ', what: 'แกนหลักของการลด · โครงการมีเป้าหมาย งบประมาณ วันเริ่มและวันสิ้นสุด แผนจำลองอยู่ในแต่ละโครงการ',
+        steps: ['กด “สร้างโครงการ” แล้วกรอกข้อมูลโครงการ', 'เลือกโครงการจากตาราง แล้วดูแท็บ “ภาพรวมโครงการ”', 'เปิดแท็บ “แผนจำลอง” เพื่อลองทางเลือกการลดก่อนลงมือ', 'กด “เพิ่มมาตรการที่มีอยู่” เพื่อนำมาตรการเข้ามา'],
+        terms: [T('ความคืบหน้างาน', 'ทำงานไปกี่ % ซึ่งไม่เกี่ยวกับปริมาณที่ลดได้'), T('ข้อมูลระดับโครงการ', 'เช่น งบประมาณ ใช้ดูเท่านั้น ไม่ใช้คำนวณปริมาณที่ลดได้')],
         tip: 'ถ้าไม่มีสิทธิ์ดูองค์กรใด รายการของบางองค์กรจะถูกซ่อนรายละเอียด' },
       macc: { t: 'MACC (ระยะถัดไป)', what: 'กราฟเทียบว่ามาตรการไหนคุ้มค่าที่สุด คือลดก๊าซได้หนึ่งตันโดยใช้เงินน้อยที่สุด',
         steps: ['แท่งสีเขียวคือประหยัดเงินได้ด้วย แท่งสีส้มคือมีต้นทุน', 'แท่งยิ่งกว้างยิ่งลดได้มาก', 'กดแท่งหรือเลขลำดับในตารางเพื่อไฮไลต์รายการเดียวกัน', 'รายการที่ข้อมูลไม่ครบอยู่ในตาราง “ดูได้แต่ไม่จัดอันดับ”'],
