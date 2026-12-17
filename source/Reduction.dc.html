@@ -506,8 +506,10 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         <section class="legacy lgpage rx" aria-label="ภาพรวมการลดก๊าซเรือนกระจก">
           <div class="lgbody">
             <div class="ph">
-              <div class="pht"><h1><span data-tour-a="d1" hidden></span><sc-if value="{{ tm.d1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d1.cls }}" style="background: {{ tm.d1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d1.n }}">{{ tm.d1.n }}</span></sc-if>ภาพรวมการลดก๊าซเรือนกระจก</h1><span class="sub">ปี 2026 (ม.ค.–ต.ค.) · อัปเดตล่าสุด {{ db.upd }} · ตัวเลขทั้งหมดคำนวณจากข้อมูลในเมนูการปล่อย GHGs</span></div>
+              <div class="pht"><h1><span data-tour-a="d1" hidden></span><sc-if value="{{ tm.d1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d1.cls }}" style="background: {{ tm.d1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d1.n }}">{{ tm.d1.n }}</span></sc-if>ภาพรวมการลดก๊าซเรือนกระจก</h1><span class="sub">ช่วงเดือน {{ db.per }} · อัปเดตล่าสุด {{ db.upd }} · ตัวเลขทั้งหมดคำนวณจากข้อมูลในเมนูการปล่อย GHGs</span></div>
               <label class="lgf" data-tour="dash-org" style="flex: 0 1 260px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ db.org }}" onChange="{{ db.onOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><sc-for list="{{ db.orgs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="margin-left: -26px; pointer-events: none; flex: 0 0 auto"><path d="M6 9l6 6 6-6"></path></svg></label>
+              <label class="lgf" data-tour="dash-range" style="flex: 0 1 170px"><span class="lgl">ตั้งแต่เดือน</span><select class="lgsel" value="{{ db.mFrom }}" onChange="{{ db.onFrom }}" aria-label="ตั้งแต่เดือน"><sc-for list="{{ db.mOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+              <label class="lgf" style="flex: 0 1 170px"><span class="lgl">ถึงเดือน</span><select class="lgsel" value="{{ db.mTo }}" onChange="{{ db.onTo }}" aria-label="ถึงเดือน"><sc-for list="{{ db.mOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
               <button class="lgbtn2" data-tour="dash-export" onClick="{{ db.exp }}">ส่งออก</button>
             </div>
             <div class="dkpi" data-tour="dash-kpi">
@@ -2499,14 +2501,21 @@ class Component extends DCLogic {
     const inOrg = (o) => c.canSee(o) && (org === 'all' || o === org);
     const em = c.em.filter((r) => inOrg(r.org));
     const ms = c.ms.filter((m) => inOrg(m.org));
-    const orgIds = this.ORGS().filter(inOrg); const ay = +this.lastData().slice(0, 4); const per = this.perL(ay);
+    const orgIds = this.ORGS().filter(inOrg); const ay = +this.lastData().slice(0, 4);
     const GE = (o) => this.getEmissions({ orgIds, ...o }, c.em) / 1000;
-    const MON = this.ytdMonths();
+    const YM = this.ytdMonths(); const nM = YM.length;
+    const mF = Math.min(Math.max(1, +s.dbFrom || 1), nM), mT = Math.max(mF, Math.min(nM, +s.dbTo || nM));
+    const MON = YM.slice(mF - 1, mT); const rg = [ay + '-' + MON[0], ay + '-' + MON[MON.length - 1]];
+    const per = this.TM()[mF - 1] + (mT > mF ? '–' + this.TM()[mT - 1] : '') + ' ' + ay; const perP = this.TM()[mF - 1] + (mT > mF ? '–' + this.TM()[mT - 1] : '') + ' ' + (ay - 1);
+    const scL = (set) => { const a = ['Scope 1', 'Scope 2', 'Scope 3'].filter((k) => set.has(k)).map((k) => k.slice(6)); return a.length ? 'ขอบเขต ' + a.join(' + ') : 'ยังไม่มีขอบเขต'; };
+    const SMs = this.srcMap(); const scOf = (list) => { const st = new Set(); list.forEach((m) => m.links.forEach((L) => { const S = SMs[L.at]; if (S && !S.re) st.add(S.scope); else if (S && S.re) st.add('Scope 2'); })); return st; };
     const mv = MON.map((mm) => { const s1 = GE({ scopes: ['Scope 1'], year: ay, months: [mm] }), s2 = GE({ scopes: ['Scope 2'], year: ay, months: [mm] }), s3 = GE({ scopes: ['Scope 3'], year: ay, months: [mm] }); const prev = GE({ year: ay - 1, months: [mm] }); return { mm, s1, s2, s3, t: s1 + s2 + s3, prev }; });
     const mx = Math.max(...mv.map((x) => Math.max(x.t, x.prev)), 0.001) * 1.1; const H = 220;
     const tot26 = mv.reduce((a, x) => a + x.t, 0), tot25 = mv.reduce((a, x) => a + x.prev, 0);
     const chg = tot25 ? (tot26 - tot25) / tot25 * 100 : 0;
-    const sr = this.sumResults(ms, c.AG); let plan = 0, done = 0, save = 0, nPlan = 0, nDone = 0;
+    const sr = this.sumResults(ms, c.AG, null, rg); let plan = 0, done = 0, save = 0, nPlan = 0, nDone = 0;
+    const inRg = (m, sts) => c.AG[m.id].rows.some((r) => r.ym >= rg[0] && r.ym <= rg[1] && sts.includes(r.st));
+    const scA = scL(scOf(ms.filter((m) => inRg(m, ['APPROVED', 'NEEDS_REVIEW'])))), scP = scL(scOf(ms.filter((m) => inRg(m, ['DRAFT'])))), scD = scL(scOf(ms.filter((m) => m.work === 'ดำเนินการแล้ว' && c.AG[m.id].exp.red > 0))), scN = scL(scOf(ms.filter((m) => m.work === 'วางแผน' && c.AG[m.id].exp.red > 0))), scS = scL(scOf(ms.filter((m) => m.work === 'ดำเนินการแล้ว' && m.fin && m.fin.save)));
     ms.forEach((m) => { const a = c.AG[m.id]; if (m.work === 'วางแผน' && a.exp.red > 0) { plan += a.exp.red; nPlan++; } if (m.work === 'ดำเนินการแล้ว' && a.exp.red > 0) { done += a.exp.red; nDone++; } if (m.work === 'ดำเนินการแล้ว' && m.fin && m.fin.save) save += m.fin.save; });
     const P = s.projects.filter((p) => inOrg(p.org));
     // ศักยภาพจากแผนจำลองของโครงการ (แผนที่เลือกอยู่ของแต่ละโครงการ ไม่นับซ้ำกับมาตรการ)
@@ -2514,25 +2523,25 @@ class Component extends DCLogic {
     // การปล่อยแยกตามขอบเขต (ข้อมูลเดิมของ CarbonCal) + ผลลดที่อนุมัติแล้วในแต่ละขอบเขต
     const SCD = [['Scope 1', 'ขอบเขตที่ 1', 'ปล่อยโดยตรง เช่น เชื้อเพลิงและยานพาหนะ', '#3D3BE8', 1], ['Scope 2', 'ขอบเขตที่ 2', 'ไฟฟ้าที่ซื้อมาใช้', '#E5534B', 2], ['Scope 3', 'ขอบเขตที่ 3', 'ทางอ้อมอื่น เช่น การเดินทางเพื่อธุรกิจ', '#F4B13E', 3]];
     const SMp = this.srcMap(); const redBy = { 'Scope 1': 0, 'Scope 2': 0, 'Scope 3': 0 }; const mBy = { 'Scope 1': new Set(), 'Scope 2': new Set(), 'Scope 3': new Set() };
-    ms.forEach((m) => c.AG[m.id].rows.forEach((r) => { if ((r.st === 'APPROVED' || r.st === 'NEEDS_REVIEW') && !r.sold) (r.parts || []).forEach((pp) => { const sc = (SMp[pp.at] || {}).scope; if (redBy[sc] !== undefined) redBy[sc] += pp.kg / 1000; }); }));
+    ms.forEach((m) => c.AG[m.id].rows.forEach((r) => { if ((r.st === 'APPROVED' || r.st === 'NEEDS_REVIEW') && !r.sold && r.ym >= rg[0] && r.ym <= rg[1]) (r.parts || []).forEach((pp) => { const sc = (SMp[pp.at] || {}).scope; if (redBy[sc] !== undefined) redBy[sc] += pp.kg / 1000; }); }));
     ms.forEach((m) => m.links.forEach((L) => { const sc = (SMp[L.at] || {}).scope; if (mBy[sc]) mBy[sc].add(m.id); }));
     const scT = SCD.map(([k]) => GE({ scopes: [k], year: ay, months: MON }));
     const scAll = scT.reduce((a, x) => a + x, 0) || 1;
     const scopes = SCD.map(([k, l, d, col, n], i) => { const t = scT[i]; const p25 = GE({ scopes: [k], year: ay - 1, months: MON }); const ch = p25 ? (t - p25) / p25 * 100 : null;
-      return { l, d, c: col, v: this.f(t), w: (t / scAll * 100).toFixed(1), share: this.f(t / scAll * 100, 1) + '%', ch: ch === null ? 'ไม่มีข้อมูลปี 2025 เทียบ' : (ch <= 0 ? '▼ ลดลง ' : '▲ เพิ่มขึ้น ') + this.f(Math.abs(ch), 1) + '% จากช่วงเดียวกันปี 2025', chC: ch === null ? '#5B6577' : (ch <= 0 ? '#0B7A6D' : '#C62828'), red: this.f(redBy[k]), nM: mBy[k].size ? 'จาก ' + mBy[k].size + ' มาตรการ' : 'ยังไม่มีมาตรการ', go: () => this.go('legacy', { lg: 'ov:' + n, wz: null }) }; });
+      return { l, d, c: col, v: this.f(t), w: (t / scAll * 100).toFixed(1), share: this.f(t / scAll * 100, 1) + '%', ch: ch === null ? 'ไม่มีข้อมูลปีก่อนเทียบ' : (ch <= 0 ? '▼ ลดลง ' : '▲ เพิ่มขึ้น ') + this.f(Math.abs(ch), 1) + '% จากช่วงเดียวกันปีก่อน', chC: ch === null ? '#5B6577' : (ch <= 0 ? '#0B7A6D' : '#C62828'), red: this.f(redBy[k]), nM: mBy[k].size ? 'จาก ' + mBy[k].size + ' มาตรการ' : 'ยังไม่มีมาตรการ', go: () => this.go('legacy', { lg: 'ov:' + n, wz: null }) }; });
     const kpis = [
-      ['การปล่อย GHGs ' + per, this.f(tot26), 'tCO₂e · ' + (chg <= 0 ? 'ลดลง ' : 'เพิ่มขึ้น ') + this.f(Math.abs(chg), 1) + '% จาก ' + this.perL(ay - 1) + ' (' + this.f(tot25) + ' t)', '#041F3F', '#556B82', 'co2', () => this.go('em')],
-      ['ผลลดที่อนุมัติแล้ว', this.ft(sr.appr), 'tCO₂e สะสมถึง ' + this.mL(this.lastData()) + ' · ' + sr.nAppr + ' เดือนที่ล็อกแล้ว · นับในเป้าหมาย', '#0B7A6D', '#0B9485', 'ok', () => this.go('meas')],
-      ['ผลรออนุมัติ', this.ft(sr.pend), 'tCO₂e · ' + sr.nPend + ' เดือนที่คำนวณแล้ว · ยังไม่นับในเป้าหมาย', '#B26A00', '#F4B13E', 'wait', () => this.go('res', { rf: { tab: 'wait', org: 'all', mid: 'all', page: 1 } })],
-      ['คาดว่าลดได้/ปี จากมาตรการที่ทำแล้ว', this.f(done), 'tCO₂e/ปี · ' + nDone + ' มาตรการ · ใช้วางแผน ไม่นับเป็นผล', '#1D4F8C', '#2E7BB8', 'plan', () => this.go('meas')],
-      ['คาดว่าลดได้/ปี จากมาตรการที่ยังวางแผน', this.f(plan), 'tCO₂e/ปี · ' + nPlan + ' มาตรการ · ใช้วางแผน ไม่นับเป็นผล', '#1D4F8C', '#2E7BB8', 'plan', () => this.go('proj', { pTab: 'sim' })],
-      ['เงินที่ประหยัดได้', this.f(save, 0), 'บาท/ปี · ค่าประมาณจากมาตรการที่ทำแล้ว', '#041F3F', '#3F9585', 'baht', () => this.go('meas')]
+      ['การปล่อย GHGs', this.f(tot26), 'tCO₂e · ขอบเขต 1 + 2 + 3 · ' + (chg <= 0 ? 'ลดลง ' : 'เพิ่มขึ้น ') + this.f(Math.abs(chg), 1) + '% จากช่วงเดียวกันปีก่อน', '#041F3F', '#556B82', 'co2', () => this.go('em')],
+      ['ผลลดที่อนุมัติแล้ว', this.ft(sr.appr), 'tCO₂e · ' + scA + ' · ' + sr.nAppr + ' เดือน · นับในเป้าหมาย', '#0B7A6D', '#0B9485', 'ok', () => this.go('meas')],
+      ['ผลรออนุมัติ', this.ft(sr.pend), 'tCO₂e · ' + scP + ' · ' + sr.nPend + ' เดือน · ยังไม่นับ', '#B26A00', '#F4B13E', 'wait', () => this.go('res', { rf: { tab: 'wait', org: 'all', mid: 'all', page: 1 } })],
+      ['คาดว่าลดได้/ปี จากมาตรการที่ทำแล้ว', this.f(done), 'tCO₂e/ปี · ' + scD + ' · ' + nDone + ' มาตรการ · ใช้วางแผน ไม่นับเป็นผล', '#1D4F8C', '#2E7BB8', 'plan', () => this.go('meas')],
+      ['คาดว่าลดได้/ปี จากมาตรการที่ยังวางแผน', this.f(plan), 'tCO₂e/ปี · ' + scN + ' · ' + nPlan + ' มาตรการ · ใช้วางแผน ไม่นับเป็นผล', '#1D4F8C', '#2E7BB8', 'plan', () => this.go('proj', { pTab: 'sim' })],
+      ['เงินที่ประหยัดได้', this.f(save, 0), 'บาท/ปี · ' + scS + ' · ค่าประมาณจากมาตรการที่ทำแล้ว', '#041F3F', '#3F9585', 'baht', () => this.go('meas')]
     ].map(([k, v, u, col, ic, ip, go]) => ({ k, v, u, col, ic, icb: ({ '#556B82': '#EEF1F5', '#0B9485': '#E6F4F1', '#F4B13E': '#FFF5E0', '#2E7BB8': '#E8F1FB', '#3F9585': '#E8F4F1' })[ic] || '#F1F3F6', ip: SIC[ip], go }));
     // สถานะของมาตรการ: นับจาก getMeasureStatus() ชุดเดียวกับชิปกรองและตัวเลขบนเมนู
     const MS = this.MST(); const cnt = MS.map(() => 0); let nNS = 0; ms.forEach((m) => { const st = c.AG[m.id].status; cnt[st.i]++; if (st.notStarted) nNS++; });
     const nAll = cnt.reduce((a, x) => a + x, 0) || 1;
     const pipe = MS.map(([k, l, col, d], i) => ({ l, d, n: String(cnt[i]), c: col, w: (cnt[i] / nAll * 100).toFixed(1), has: cnt[i] > 0, op: cnt[i] ? '1' : '0.55', act: i <= 3 && cnt[i] > 0, go: () => this.go('meas', { fm: { ...s.fm, tab: k, sort: 'act', dir: 1, page: 1 } }) }));
-    const pipeMon = 'ระดับเดือน: อนุมัติแล้ว ' + sr.nAppr + ' เดือน · ' + this.ft(sr.appr) + ' tCO₂e' + (sr.nSold ? ' (ไม่รวม ' + sr.nSold + ' เดือนที่ขายเป็นเครดิต ' + this.ft(sr.sold) + ' t)' : '') + ' · รออนุมัติ ' + sr.nPend + ' เดือน · ' + this.ft(sr.pend) + ' tCO₂e · ต้องทบทวน ' + sr.nNR + ' เดือน · รอข้อมูล ' + sr.nPD + ' เดือน';
+    const pipeMon = 'ระดับเดือน: อนุมัติแล้ว ' + sr.nAppr + ' เดือน · ' + this.ft(sr.appr) + ' tCO₂e' + (sr.nSold ? ' (ไม่รวม ' + sr.nSold + ' เดือนที่ขายเป็นเครดิต ' + this.ft(sr.sold) + ' t)' : '') + ' · ช่วง ' + per + ' · รออนุมัติ ' + sr.nPend + ' เดือน · ' + this.ft(sr.pend) + ' tCO₂e · ต้องทบทวน ' + sr.nNR + ' เดือน · รอข้อมูล ' + sr.nPD + ' เดือน';
     const pipeNS = nNS ? 'มี ' + nNS + ' มาตรการที่ยังไม่เริ่มใช้งาน (ป้ายแยก ไม่ใช่สถานะ)' : '';
     const apprOf = (p) => this.sumResults(c.ms.filter((m) => m.proj === p.id && c.canSee(m.org)), c.AG).appr;
     const projs = P.map((p) => { const a = apprOf(p); return { name: p.id + ' · ' + p.name, appr: this.ft(a), goalT: p.goalT ? this.f(p.goalT) : '—', gw: p.goalT ? this.f(Math.min(100, a / p.goalT * 100), 0) : '0', tvL: p.tver ? 'T-VER' : 'ในระบบ', tvBg: p.tver ? '#E8F1FB' : '#EDEDED', tvFg: p.tver ? '#1D4F8C' : '#5B5B5B', go: () => this.go('proj', { projSel: p.id, pTab: 'ov' }) }; });
@@ -2546,13 +2555,16 @@ class Component extends DCLogic {
     const atBars = atT.map((y) => ({ no: this.atNo(y.x.id), name: y.x.name, org: y.x.org, t: this.f(y.t), w: (y.t / atMx * 100).toFixed(1), used: y.used ? 'มีมาตรการแล้ว' : 'ยังไม่มีมาตรการ', full: y.used >= 100, can: c.R.edit && y.used < 100, mk: () => this.openWz({ mode: 'new', at: y.x.id, from: 'dash' }) }));
     const best = mv.reduce((bb, x) => (x.prev - x.t > bb.prev - bb.t ? x : bb), mv[0]);
     return { db: {
-      org, onOrg: (e) => this.setState({ dbOrg: e.target.value }), orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
+      org, onOrg: (e) => this.setState({ dbOrg: e.target.value }), per,
+      mFrom: String(mF), mTo: String(mT), mOpts: YM.map((mm, i) => ({ v: String(i + 1), l: this.TM()[i] + ' ' + ay })),
+      onFrom: (e) => { const v = +e.target.value; this.setState({ dbFrom: v, dbTo: Math.max(v, mT) }); }, onTo: (e) => { const v = +e.target.value; this.setState({ dbTo: v, dbFrom: Math.min(v, mF) }); },
+      rgAll: mF === 1 && mT === nM, rgReset: () => this.setState({ dbFrom: 1, dbTo: nM }), orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
       upd: this.now(), exp: () => this.setState({ flash: 'ต้นแบบ: ปุ่มส่งออกจะดาวน์โหลดหน้าภาพรวมนี้เป็น PDF/Excel เหมือนหน้าแดชบอร์ดเดิม' }),
       kpis,
       leg: [['ขอบเขตที่ 1', '#3D3BE8', '12px'], ['ขอบเขตที่ 2', '#E5534B', '12px'], ['ขอบเขตที่ 3', '#F4B13E', '12px'], ['รวมปี 2025', '#D6D6D6', '12px']].map(([l, cc, h]) => ({ l, c: cc, h })),
       yt: [mx, mx / 2, 0].map((v) => ({ l: this.f(v, 1), t: ((mx - v) / mx * H).toFixed(1) })),
       mon: mv.map((x) => ({ l: this.TM()[+x.mm - 1], hb: (x.prev / mx * H).toFixed(1), ht: (x.t / mx * H).toFixed(1), h1: x.t ? (x.s1 / x.t * 100).toFixed(1) : '0', h2: x.t ? (x.s2 / x.t * 100).toFixed(1) : '0', h3: x.t ? (x.s3 / x.t * 100).toFixed(1) : '0', tip: this.TM()[+x.mm - 1] + ' 2026: ' + this.f(x.t) + ' tCO₂e\nปี 2025: ' + this.f(x.prev) + ' tCO₂e' })),
-      trend: per + ' ปล่อยรวม ' + this.f(tot26) + ' tCO₂e ' + (chg <= 0 ? 'ลดลง' : 'เพิ่มขึ้น') + ' ' + this.f(Math.abs(chg), 1) + '% จาก ' + this.perL(ay - 1) + ' (' + this.f(tot25) + ' tCO₂e) · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+best.mm - 1] + ' (' + this.f(best.prev - best.t) + ' tCO₂e)',
+      trend: per + ' ปล่อยรวม ' + this.f(tot26) + ' tCO₂e ' + (chg <= 0 ? 'ลดลง' : 'เพิ่มขึ้น') + ' ' + this.f(Math.abs(chg), 1) + '% จาก ' + perP + ' (' + this.f(tot25) + ' tCO₂e) · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+best.mm - 1] + ' (' + this.f(best.prev - best.t) + ' tCO₂e)',
       pipe, pipeN: String(cnt.reduce((a, x) => a + x, 0)), pipeBarL: MS.map(([k, l], i) => l + ' ' + cnt[i]).join(', '), pipeMon, pipeNS, hasNS: !!pipeNS, projs, noProj: projs.length === 0, top, noTop: top.length === 0, atBars, noAt: atBars.length === 0, scopes, scPer: per, scBarL: 'สัดส่วนการปล่อย: ' + scopes.map((x) => x.l + ' ' + x.share).join(', '), scAll: () => this.go('legacy', { lg: 'ov:0', wz: null }),
       goGoals: () => this.go('ov', { ovTab: 'goals' }), goProj: () => this.go('proj', { pTab: 'list' }), goMeas: () => this.go('meas')
     } };
@@ -2577,6 +2589,7 @@ class Component extends DCLogic {
       dash: { t: 'ภาพรวม', nav: { screen: 'dash' }, spot: true, what: 'ดูภาพรวมว่าปล่อยก๊าซเรือนกระจกเท่าไหร่ ลดได้เท่าไหร่ เข้าใกล้เป้าหมายแค่ไหน และมีงานอะไรที่ต้องติดตาม',
         steps: [
           { id: 'dash-org', tg: ['dash-org'], m: 'd1', t: 'เลือกองค์กรย่อย', d: 'เลือกองค์กรย่อยเพื่อกำหนดขอบเขตข้อมูลบนหน้าภาพรวม ตัวเลขสรุป กราฟรายเดือน สถานะมาตรการ โครงการ และมาตรการเด่นจะแสดงเฉพาะองค์กรที่เลือก ตัวเลือก “ทั้งหมด (ที่มีสิทธิ์)” รวมทุกองค์กรที่คุณมีสิทธิ์ดู' },
+          { id: 'dash-range', tg: ['dash-range'], m: '', t: 'เลือกช่วงเดือน', d: 'เลือกเดือนเริ่มและเดือนสิ้นสุด ตัวเลขการปล่อย กราฟรายเดือน ผลลดที่อนุมัติแล้ว และผลรออนุมัติ จะคิดเฉพาะเดือนในช่วงนี้ และเทียบกับช่วงเดียวกันของปีก่อน' },
           { id: 'dash-kpi', tg: ['dash-kpi'], m: '', t: 'อ่านตัวเลขสรุป', d: 'การ์ดชุดนี้สรุปการปล่อย GHGs ของปี ผลลดที่อนุมัติแล้ว (นับในเป้าหมาย) ผลที่รออนุมัติ (ยังไม่นับ) ค่าคาดว่าลดได้ต่อปีจากมาตรการที่ทำแล้วและที่ยังวางแผน (ใช้วางแผน ไม่นับเป็นผล) และเงินที่ประหยัดได้ ผลลดไม่ได้หักออกจากการปล่อยรวม กดการ์ดเพื่อไปยังหน้าที่เกี่ยวข้อง' },
           { id: 'dash-scope', tg: ['dash-scope'], m: '', t: 'ดูการปล่อยแยกตามขอบเขต', d: 'การ์ดสามใบแสดงการปล่อยของขอบเขตที่ 1, 2 และ 3 สัดส่วนต่อทั้งหมด การเปลี่ยนแปลงจากช่วงเดียวกันของปีก่อน และผลลดที่อนุมัติแล้วในขอบเขตนั้น กด “รายละเอียด” เพื่อไปหน้าภาพรวมของขอบเขตนั้น' },
           { id: 'dash-trend', tg: ['dash-trend'], m: 'd2', t: 'ดูแนวโน้มการปล่อยรายเดือน', d: 'แท่งสีคือการปล่อยแต่ละเดือนของปีปัจจุบัน แยกตามขอบเขตที่ 1, 2 และ 3 แท่งสีเทาคือเดือนเดียวกันของปีฐาน วางเมาส์บนแท่งเพื่อดูตัวเลข และอ่านข้อสรุปการเปลี่ยนแปลงในกล่องใต้กราฟ' },
@@ -3156,10 +3169,11 @@ class Component extends DCLogic {
     return { i, k: d[0], l: d[1], c: d[2], d: d[3], notStarted: m.start.slice(0, 7) > this.lastData(), rejected: bl === 'rejected' };
   }
   // ผลรวมผลลด: อนุมัติแล้ว = Σ เดือนที่ล็อกแล้ว (รวมเดือนต้องทบทวนที่ยังนับค่าเดิม) · รออนุมัติ = Σ เดือนแบบร่าง
-  sumResults(ms, AG, g) {
+  sumResults(ms, AG, g, rg) {
     let appr = 0, pend = 0, sold = 0, est = 0, nAppr = 0, nPend = 0, nSold = 0, nEst = 0, nNR = 0, nPD = 0, nRej = 0;
     ms.forEach((m) => { const a = AG[m.id]; const isE = m.type === 'E';
       a.rows.forEach((r) => {
+        if (rg && (r.ym < rg[0] || r.ym > rg[1])) return;
         if (r.st === 'APPROVED' || r.st === 'NEEDS_REVIEW') {
           if (r.st === 'NEEDS_REVIEW') nNR++;
           if (r.sold && !(g && g.countSold)) { sold += r.kg; nSold++; return; }
