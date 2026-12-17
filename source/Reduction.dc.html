@@ -978,12 +978,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <sc-for list="{{ db.scC }}" as="x" hint-placeholder-count="3"><div class="stb-row stb-r" role="row">
                   <div role="rowheader" class="stb-nm"><span class="stb-dot" style="background: {{ x.c }}" aria-hidden="true"></span><span class="stb-nmt"><strong>{{ x.l }}</strong><span class="stb-sub">{{ x.d }}</span><span class="stb-sub stb-shu">สัดส่วนการปล่อย {{ x.share }}</span></span></div>
                   <div role="cell" class="stb-bar"><div class="stb-trk" role="img" aria-label="{{ x.barL }}"><span style="width: {{ x.wA }}%; background: {{ x.c }}"></span><span style="width: {{ x.wR }}%; background: #7CCBAA"></span></div></div>
-                  <div role="cell" class="n stb-base"><span class="stb-ml">ถ้าไม่ทำ</span><span class="stb-v">{{ x.base }}</span></div>
+                  <div role="cell" class="n stb-base"><span class="stb-ml">ถ้าไม่ทำ</span><span class="stb-v">{{ x.base }} t</span></div>
                   <div role="cell" class="n stb-red"><span class="stb-ml">ลดได้</span>
-                    <sc-if value="{{ x.hasM }}" hint-placeholder-val="{{ true }}"><span class="stb-rl"><sc-if value="{{ x.isNet }}" hint-placeholder-val="{{ false }}"><span class="stb-chip">สุทธิ</span><button type="button" class="itip r" aria-label="ค่าสุทธิ: {{ x.netTip }}" data-tip="{{ x.netTip }}">i</button></sc-if><span class="stb-v" style="color: {{ x.redC }}; font-weight: 700">{{ x.red }}</span></span><span class="stb-sub">{{ x.redPct }}</span></sc-if>
-                    <sc-if value="{{ x.noM }}" hint-placeholder-val="{{ false }}"><span class="stb-v" style="color: #5B6472">0.00</span><span class="stb-chip stb-chip-g">ยังไม่มีมาตรการ</span></sc-if>
+                    <sc-if value="{{ x.hasM }}" hint-placeholder-val="{{ true }}"><span class="stb-rl"><sc-if value="{{ x.isNet }}" hint-placeholder-val="{{ false }}"><span class="stb-chip">สุทธิ</span><button type="button" class="itip r" aria-label="ค่าสุทธิ: {{ x.netTip }}" data-tip="{{ x.netTip }}">i</button></sc-if><span class="stb-v" style="color: {{ x.redC }}; font-weight: 700">{{ x.red }} t</span></span><span class="stb-sub">{{ x.redPct }}</span></sc-if>
+                    <sc-if value="{{ x.noM }}" hint-placeholder-val="{{ false }}"><span class="stb-v" style="color: #5B6472">0.00 t</span><span class="stb-chip stb-chip-g">ยังไม่มีมาตรการ</span></sc-if>
                   </div>
-                  <div role="cell" class="n stb-act"><span class="stb-ml">ปล่อยจริง</span><span class="stb-v stb-big">{{ x.act }}</span></div>
+                  <div role="cell" class="n stb-act"><span class="stb-ml">ปล่อยจริง</span><span class="stb-v stb-big">{{ x.act }} t</span></div>
                   <div role="cell" class="n stb-sh"><span class="stb-v">{{ x.share }}</span></div>
                   <div role="cell" class="n stb-yoy"><span class="stb-ml">เทียบปีก่อน</span><span class="stb-v" style="color: {{ x.chC }}; font-weight: 600">{{ x.ch }}</span><span class="stb-sub">{{ x.chS }}</span></div>
                   <div role="cell" class="stb-go">
@@ -994,9 +994,9 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div class="stb-row stb-r stb-tot" role="row">
                   <div role="rowheader" class="stb-nm"><span class="stb-nmt"><strong>รวมทุกขอบเขต</strong><span class="stb-sub stb-shu">สัดส่วนการปล่อย 100%</span></span></div>
                   <div role="cell" class="stb-bar"><span class="vh">ไม่แสดงแถบในแถวรวม</span></div>
-                  <div role="cell" class="n stb-base"><span class="stb-ml">ถ้าไม่ทำ</span><span class="stb-v">{{ db.scTot.base }}</span></div>
-                  <div role="cell" class="n stb-red"><span class="stb-ml">ลดได้</span><span class="stb-rl"><span class="stb-v" style="color: {{ db.scTot.redC }}; font-weight: 700">{{ db.scTot.red }}</span></span><span class="stb-sub">{{ db.scTot.redPct }}</span></div>
-                  <div role="cell" class="n stb-act"><span class="stb-ml">ปล่อยจริง</span><span class="stb-v stb-big">{{ db.scTot.act }}</span></div>
+                  <div role="cell" class="n stb-base"><span class="stb-ml">ถ้าไม่ทำ</span><span class="stb-v">{{ db.scTot.base }} t</span></div>
+                  <div role="cell" class="n stb-red"><span class="stb-ml">ลดได้</span><span class="stb-rl"><span class="stb-v" style="color: {{ db.scTot.redC }}; font-weight: 700">{{ db.scTot.red }} t</span></span><span class="stb-sub">{{ db.scTot.redPct }}</span></div>
+                  <div role="cell" class="n stb-act"><span class="stb-ml">ปล่อยจริง</span><span class="stb-v stb-big">{{ db.scTot.act }} t</span></div>
                   <div role="cell" class="n stb-sh"><span class="stb-v">100%</span></div>
                   <div role="cell" class="n stb-yoy"><span class="stb-ml">เทียบปีก่อน</span><span class="stb-v" style="color: {{ db.scTot.chC }}; font-weight: 600">{{ db.scTot.ch }}</span><span class="stb-sub">{{ db.scTot.chS }}</span></div>
                   <div role="cell" class="stb-go"></div>
@@ -1050,8 +1050,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <span style="font-size: 13px; color: #5B6472">รายละเอียดเดือน · กดที่แท่งเพื่อเปลี่ยน</span>
                 <strong style="font-size: 22px; font-weight: 700">{{ db.det.mL }}</strong>
                 <table class="mc-tb"><thead><tr><th>tCO₂e</th><th>ถ้าไม่ทำ</th><th>ปล่อยจริง</th><th style="color: #1F6B55">ลดได้</th></tr></thead>
-                  <tbody><sc-for list="{{ db.det.rows }}" as="r" hint-placeholder-count="3"><tr><td><span style="display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: {{ r.c }}; margin-right: 8px"></span>{{ r.l }}</td><td>{{ r.base }}</td><td>{{ r.act }}</td><td style="color: #1F6B55; font-weight: 600">{{ r.red }}</td></tr></sc-for>
-                  <tr class="tot"><td>รวม</td><td>{{ db.det.tBase }}</td><td>{{ db.det.tAct }}</td><td style="color: #1F6B55">{{ db.det.tRed }}</td></tr></tbody></table>
+                  <tbody><sc-for list="{{ db.det.rows }}" as="r" hint-placeholder-count="3"><tr><td><span style="display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: {{ r.c }}; margin-right: 8px"></span>{{ r.l }}</td><td>{{ r.base }} t</td><td>{{ r.act }} t</td><td style="color: #1F6B55; font-weight: 600">{{ r.red }} t</td></tr></sc-for>
+                  <tr class="tot"><td>รวม</td><td>{{ db.det.tBase }} t</td><td>{{ db.det.tAct }} t</td><td style="color: #1F6B55">{{ db.det.tRed }} t</td></tr></tbody></table>
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 12px; border-top: 1px solid #E3E6EB; font-size: 14px"><span style="color: #3A4352">ลดได้คิดเป็น</span><strong style="color: #1F6B55">{{ db.det.pct }}</strong></div>
                 <span style="font-size: 13px; color: #5B6472; line-height: 1.6">{{ db.det.note }}</span>
                 <sc-if value="{{ db.det.pend }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 12px; border-radius: 8px; background: #FFF6DB; color: #6B4E00; font-size: 13px; line-height: 1.6">{{ db.det.pendL }}</div></sc-if>
@@ -1068,12 +1068,12 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               </button></sc-for></div>
             </div>
             <div class="lgcard c5" data-tour="dash-wf" style="gap: 6px; padding: 18px 22px" aria-label="การปล่อยเปลี่ยนไปเพราะอะไร">
-              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t">การปล่อยเปลี่ยนไปเพราะอะไร</h2><p class="dch-s">{{ db.wf.per }}</p></div>
+              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t">การปล่อยเปลี่ยนไปเพราะอะไร</h2><p class="dch-s">{{ db.wf.per }} · tCO₂e</p></div>
                 <label class="dsel"><span class="vh">เลือกขอบเขต</span><select value="{{ db.wf.sV }}" onChange="{{ db.wf.onS }}" aria-label="เลือกขอบเขต"><sc-for list="{{ db.wf.sOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></label></div>
               <div class="wf wf-sm">
                 <div class="wf-y"><sc-for list="{{ db.wf.ticks }}" as="y" hint-placeholder-count="4"><span class="mc-t" style="top: {{ y.t }}px">{{ y.l }}</span><span class="mc-g" style="top: {{ y.t }}px; border-top: 1px {{ y.bs }} {{ y.bc }}"></span></sc-for></div>
                 <div class="wf-cols"><sc-for list="{{ db.wf.bars }}" as="w" hint-placeholder-count="4"><div class="wf-col" role="img" aria-label="{{ w.aria }}">
-                  <div class="wf-area"><span class="wf-b" style="bottom: {{ w.b }}px; height: {{ w.h }}px; background: {{ w.c }}"></span><span class="wf-v" style="bottom: {{ w.lab }}px">{{ w.v }}</span><sc-if value="{{ w.con }}" hint-placeholder-val="{{ true }}"><span class="wf-c" style="bottom: {{ w.cy }}px"></span></sc-if></div>
+                  <div class="wf-area"><span class="wf-b" style="bottom: {{ w.b }}px; height: {{ w.h }}px; background: {{ w.c }}"></span><span class="wf-v" style="bottom: {{ w.lab }}px">{{ w.v }} t</span><sc-if value="{{ w.con }}" hint-placeholder-val="{{ true }}"><span class="wf-c" style="bottom: {{ w.cy }}px"></span></sc-if></div>
                   <span class="wf-l1">{{ w.l1 }}</span><span class="wf-l2">{{ w.l2 }}</span>
                 </div></sc-for></div>
               </div>
@@ -1086,18 +1086,18 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div class="dat"><sc-for list="{{ db.atBars }}" as="a" hint-placeholder-count="5"><div class="atbar">
                 <span class="atbar-l"><strong class="atbar-n">{{ a.no }}</strong><span class="atbar-m">{{ a.name }} · {{ a.org }}</span></span>
                 <span class="atbar-b"><span style="width: {{ a.w }}%"></span></span>
-                <span class="atbar-v">{{ a.t }}</span>
+                <span class="atbar-v">{{ a.t }} t</span>
                 <span class="atbar-a"><sc-if value="{{ a.can }}" hint-placeholder-val="{{ true }}"><button class="dmk" onClick="{{ a.mk }}">+ สร้างมาตรการ</button></sc-if><sc-if value="{{ a.full }}" hint-placeholder-val="{{ false }}"><span class="dhas lgtip" data-tip="กิจกรรมนี้มีมาตรการผูกอยู่แล้ว" title="กิจกรรมนี้มีมาตรการผูกอยู่แล้ว">มีมาตรการ</span></sc-if></span>
               </div></sc-for></div>
             </div>
             <div class="lgcard c5" data-tour="dash-top" style="gap: 8px; padding: 18px 22px" aria-label="มาตรการที่ลดได้มากที่สุด">
               <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t">มาตรการที่ลดได้มากที่สุด</h2><p class="dch-s">tCO₂e</p></div><button class="lglink dch-l" onClick="{{ db.goMeas }}">ดูทั้งหมด ›</button></div>
               <sc-if value="{{ db.noTop }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5B6577; font-size: 14px">ยังไม่มีปริมาณที่ลดได้</p></sc-if>
-              <div class="dtop"><sc-for list="{{ db.top }}" as="m" hint-placeholder-count="5"><button type="button" class="dtop-r" onClick="{{ m.go }}"><span class="dtop-h"><span class="dtop-n">{{ m.name }}</span><strong>{{ m.v }}</strong></span><span class="dtop-b"><span style="width: {{ m.w }}%"></span></span></button></sc-for></div>
+              <div class="dtop"><sc-for list="{{ db.top }}" as="m" hint-placeholder-count="5"><button type="button" class="dtop-r" onClick="{{ m.go }}"><span class="dtop-h"><span class="dtop-n">{{ m.name }}</span><strong>{{ m.v }} t</strong></span><span class="dtop-b"><span style="width: {{ m.w }}%"></span></span></button></sc-for></div>
             </div>
 
             <div class="lgcard c12" data-tour="dash-proj" style="gap: 10px; padding: 18px 22px" aria-label="โครงการ">
-              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t"><span data-tour-a="d5" hidden></span><sc-if value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></sc-if>โครงการที่กำลังดำเนินการ</h2></div><button class="lglink dch-l" onClick="{{ db.goProj }}">ดูทั้งหมด ({{ db.projN }}) ›</button></div>
+              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t"><span data-tour-a="d5" hidden></span><sc-if value="{{ tm.d5.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d5.cls }}" style="background: {{ tm.d5.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d5.n }}">{{ tm.d5.n }}</span></sc-if>โครงการที่กำลังดำเนินการ</h2></div><button class="lglink dch-l" onClick="{{ db.goProj }}">ดูทั้งหมด {{ db.projN }} โครงการ ›</button></div>
               <sc-if value="{{ db.noProj }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #5B6577; font-size: 14px">ยังไม่มีโครงการที่กำลังดำเนินการ</p></sc-if>
               <div class="dpj"><sc-for list="{{ db.projs }}" as="p" hint-placeholder-count="3"><button type="button" class="dpj-c" onClick="{{ p.go }}">
                 <span class="dpj-h"><span class="dpj-id">{{ p.id }}</span></span>
