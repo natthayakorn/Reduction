@@ -1070,8 +1070,8 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <span class="dgl-v">{{ g.line }}</span>
               </button></template></div>
             </div>
-            <div class="lgcard c5" data-tour="dash-wf" style="gap: 6px; padding: 18px 22px" aria-label="การปล่อยเปลี่ยนไปเพราะอะไร">
-              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t">การปล่อยเปลี่ยนไปเพราะอะไร</h2><p class="dch-s">{{ db.wf.per }} · tCO₂e</p></div>
+            <div class="lgcard c5" data-tour="dash-wf" style="gap: 6px; padding: 18px 22px" aria-label="สาเหตุการเปลี่ยนแปลงของการปล่อย">
+              <div class="dch"><div style="flex: 1 1 200px; min-width: 0"><h2 class="dch-t">สาเหตุการเปลี่ยนแปลงของการปล่อย</h2><p class="dch-s">{{ db.wf.per }} · tCO₂e</p></div>
                 <label class="dsel"><span class="vh">เลือกขอบเขต</span><select value="{{ db.wf.sV }}" onChange="{{ db.wf.onS }}" aria-label="เลือกขอบเขต"><template data-k="for" list="{{ db.wf.sOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></template></select><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></label></div>
               <div class="wf wf-sm">
                 <div class="wf-y"><template data-k="for" list="{{ db.wf.ticks }}" as="y" hint-placeholder-count="4"><span class="mc-t" style="top: {{ y.t }}px">{{ y.l }}</span><span class="mc-g" style="top: {{ y.t }}px; border-top: 1px {{ y.bs }} {{ y.bc }}"></span></template></div>
@@ -3483,7 +3483,7 @@ class Component extends DCLogic {
     let selI = SMo.months.indexOf(String(s.dbSel || '').padStart(2, '0')); if (selI < 0) { selI = -1; for (let i = SMo.months.length - 1; i >= 0; i--) if (!SMo.pend[i].n && mT[i].act > 0) { selI = i; break; } if (selI < 0) selI = SMo.months.length - 1; }
     const segs = (r, key, light) => SCC.map(([k, , , col, lt]) => ({ h: px(r[k][key]), c: light ? lt : col }));
     const chart = SMo.months.map((mm, i) => { const r = mT[i]; const ml = this.TM()[+mm - 1]; const on = i === selI;
-      return { l: ml, on: on ? 'true' : 'false', bg: on ? '#EEF1F5' : 'transparent', fw: on ? '700' : '400', pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n,
+      return { l: ml, on: on ? 'true' : 'false', bg: on ? '#EEF1F5' : 'transparent', fw: on ? '700' : '400', pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n + ' มาตรการ',
         aria: this.TM()[+mm - 1] + ' ' + ay + ': ถ้าไม่ทำมาตรการ ' + this.f(r.base, 2) + ' ตัน ปล่อยจริง ' + this.f(r.act, 2) + ' ตัน ลดได้ ' + this.f(r.red, 2) + ' ตัน' + (SMo.pend[i].n ? ' · รอข้อมูล ' + SMo.pend[i].n + ' มาตรการ' : ''),
         pick: () => this.setState({ dbSel: mm }),
         L: view === 'ba' ? segs(r, 'base', true) : (view === 'yoy' ? [{ h: px(r.prev), c: '#CBD2DA' }] : []), R: view === 'red' ? SCC.map(([k, , , col]) => ({ h: px(r[k].red), c: col })) : segs(r, 'act', false),
@@ -3519,7 +3519,7 @@ class Component extends DCLogic {
         it.pl = ch; if (ch) placed.push(ch); });
       const bars = items.map((it) => { const aria = it.l + ' · ' + ml + ' · ' + (it.v === 0 ? 'ยังไม่มีค่า' : it.v > 0 ? 'ลดได้ ' + this.f(it.v, 2) + ' t' : 'เพิ่มขึ้นสุทธิ ' + this.f(-it.v, 2) + ' t'); const hide = it.v !== 0 && !it.pl && !sel; const lift = it.pl ? it.pl.lift : 0, dx = it.pl ? it.pl.dx : 0;
         return { col: it.col, aria, has: it.v !== 0, hasPos: it.pos, hasNeg: it.neg, hp: it.pos ? it.h.toFixed(1) + 'px' : '0px', hn: it.neg ? it.h.toFixed(1) + 'px' : '0px', posL: it.pos ? it.lab : '', negL: it.neg ? it.lab : '', lift: lift + 'px', dx: dx + 'px', vc: hide ? 'gb-v gb-hide' : 'gb-v', nc: hide ? 'gb-nv gb-hide' : 'gb-nv' }; });
-      return { on: sel ? 'true' : 'false', fw: sel ? '700' : '400', l: TMn[+mm - 1], bars, pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n, pick: () => this.setState({ dbSel: mm }), mAria: ml + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }; });
+      return { on: sel ? 'true' : 'false', fw: sel ? '700' : '400', l: TMn[+mm - 1], bars, pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n + ' มาตรการ', pick: () => this.setState({ dbSel: mm }), mAria: ml + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }; });
     const gNoM = SCC.filter(([k]) => !SMo.hasM[k]).map(([k, l, , col]) => { const x = scC.find((z) => z.k === k) || {}; return { col, title: l + ' ยังไม่มีมาตรการลด', sub: 'จึงยังไม่มีแท่งในกราฟ · แท่งจะปรากฏเองเมื่อมีมาตรการและข้อมูล', mk: x.mk, canMk: !!x.canMk }; });
     const gb = { n: String(NM), bw: bw + 'px', plotH: plotH + 'px', upH: UPH + 'px', dnH: negPx + 'px', hasNeg: negPx > 0, ticks: gTicks, cols: gCols, noM: gNoM, hasNoM: gNoM.length > 0, any: actS.length > 0 };
     const sumRows = SCC.map(([k, l, , col]) => { const f = firstI(k); return { col, l, cls: f < 0 ? 'x' : '', none: f < 0, v: f < 0 ? 'ยังไม่มีมาตรการ' : (f === 0 ? 'ลดได้ต่อเนื่องตั้งแต่ ' : 'เริ่มลดได้ตั้งแต่ ') + TMn[+SMo.months[f] - 1], t: f < 0 ? '' : T(tot[k].red) + ' t' }; });
