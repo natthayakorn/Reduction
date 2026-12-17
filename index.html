@@ -429,6 +429,37 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 .wf-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .wf-box>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#F7F8FA}
 @media (max-width:480px){.sttiles{grid-template-columns:minmax(0,1fr)!important}.sttile .pill2{white-space:normal}}
+.sm{position:relative;--lw:150px;--gut:34px;min-width:560px;padding-top:4px}
+.sm-hl{position:absolute;top:0;bottom:0;left:calc(var(--lw) + var(--gut) + (100% - var(--lw) - var(--gut)) * var(--i) / var(--n));width:calc((100% - var(--lw) - var(--gut)) / var(--n));background:#EEF1F5;border-radius:8px;pointer-events:none;z-index:0}
+.sm-row{position:relative;z-index:1;display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;padding:14px 0;border-top:1px solid #EEF0F3}
+.sm>.sm-row:first-of-type{border-top:0}
+.sm-name{display:flex;flex-direction:column;gap:2px;padding-right:10px;min-width:0}
+.sm-name strong{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.sm-dot{display:inline-block;width:10px;height:10px;border-radius:999px;flex:0 0 auto}
+.sm-tot{font-size:13px;color:#1F6B55}
+.sm-plot{position:relative;display:grid;grid-template-columns:var(--gut) minmax(0,1fr)}
+.sm-g{position:absolute;left:var(--gut);right:0;border-top:1px dashed #EEF0F3;pointer-events:none}
+.sm-g0{border-top:1px solid #CBD2DA}
+.sm-gut{position:relative}
+.sm-gut span{position:absolute;right:6px;transform:translateY(-50%);font-size:11px;color:#9AA3B2;font-variant-numeric:tabular-nums}
+.sm-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.sm-c{border:0;background:transparent;padding:0;font:inherit;color:#041F3F;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:0;border-radius:6px}
+.sm-c:hover{background:rgba(4,31,63,.04)}
+.sm-c:focus-visible{outline:2px solid #0B9485;outline-offset:1px}
+.sm-up{display:flex;align-items:flex-end;justify-content:center;width:100%}
+.sm-dn{display:flex;flex-direction:column;align-items:center;width:100%}
+.sm-bar{position:relative;display:block;width:44%;max-width:28px;border-radius:3px 3px 0 0}
+.sm-v{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;font-weight:700;color:#1F6B55;white-space:nowrap}
+.sm-nb{background:#F2B48A;border-radius:0 0 3px 3px}
+.sm-nv{font-size:12px;font-weight:700;color:#B54708;white-space:nowrap;margin-top:2px}
+.sm-ax,.sm-tr{padding:6px 0;border-top:0}
+.sm-ax{border-top:1px solid #CBD2DA}
+.sm-m{padding:4px 0}
+.sm-trl{font-size:13px;color:#5B6472}
+.sm-tv{text-align:center;font-size:12px;color:#5B6472;font-variant-numeric:tabular-nums}
+.sm-cp{display:flex;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0}
+.sm-cpt{font-size:14px;color:#3A4352;display:flex;align-items:center;gap:6px}
+@media (max-width:767px){.sm{--lw:0px}.sm-row{grid-template-columns:minmax(0,1fr);gap:8px}.sm-cp{display:flex}.sm-ax .sm-name:empty{display:none}.sm-name,.sm-cp{position:sticky;left:0;width:calc(100vw - 72px);max-width:100%;flex-wrap:wrap}.sm-name{z-index:2}}
 @media (max-width:1100px){.mchart{flex-direction:column}.mc-det{flex:1 1 auto;border-left:0;border-top:1px solid #E3E6EB}}
 @media (max-width:700px){.scg2{grid-template-columns:minmax(0,1fr)}.sc2{padding:16px}.mc-main{padding:16px}.mc-det{padding:16px}}
 
@@ -496,6 +527,73 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
 @media (prefers-reduced-motion:reduce){.sphole,.sptip{transition:none}}
 .sppad{display:none}
 @media (max-width:639px){.sppad{display:block;height:60vh}}
+/* ประเภทโครงการและรูปแบบแผน */
+
+.smpl{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:8px;border-radius:999px;background:#FFF4E5;color:#8A4B08;font-size:12px;font-weight:600;vertical-align:middle;white-space:nowrap}
+.gx{gap:14px;padding:22px 24px}
+.gxh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end}
+.gxh h2{margin:0;font-size:17px;font-weight:700;line-height:1.4}
+.gxh p{margin:4px 0 0;font-size:13px;color:#5B6577;line-height:1.6}
+.gxbase{font-size:14px;font-weight:600;color:#041F3F;padding:6px 12px;border-radius:8px;background:#F4F6F8;white-space:nowrap}
+.gxwarn{padding:10px 14px;border-radius:8px;background:#FFF6DB;color:#6B4E00;font-size:13px;line-height:1.6}
+.gxnote{padding:12px 16px;border-radius:8px;background:#F4F6F8;color:#3A4352;font-size:13px;line-height:1.6}
+.gxinfo{padding:10px 14px;border-radius:8px;background:#E8F1FB;color:#1D4F8C;font-size:13px;line-height:1.6}
+.gxsc{display:inline-block;padding:6px 10px;border-radius:6px;background:#FCEFE4;color:#8A3B12;font-size:12px;line-height:1.5}
+.gxsum{padding:12px 16px;border-radius:8px;background:#F1F8F5;color:#1F6B55;font-size:14px;line-height:1.6}
+.gxsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.gxset{display:flex;flex-direction:column;gap:8px;padding:16px;border:1.5px solid #E0E3E8;border-radius:10px;min-width:0}
+.gxset ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6}
+.gxset dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px}
+.gxset dt{color:#5B6577}.gxset dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.gxn{width:24px;height:24px;border-radius:999px;background:#041F3F;color:#FFFFFF;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.gxpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px}
+.gxpk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #E0E3E8;border-radius:8px;cursor:pointer;min-width:0}
+.gxpk>span{display:flex;flex-direction:column;gap:2px;min-width:0}.gxpk strong{font-size:14px;font-weight:600;line-height:1.4}.gxpk small{font-size:12px;color:#5B6577}
+.gxbar{display:flex;height:8px;border-radius:999px;background:#EEF0F3;overflow:hidden}
+.gxleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3A4352}
+.gxleg span{display:inline-flex;align-items:center;gap:6px}.gxleg i{display:inline-block;width:22px;height:0}
+.lc{display:flex;gap:8px;padding:6px 0 26px}
+.lc-y{position:relative;width:44px;height:220px;flex:0 0 auto}
+.lc-y span{position:absolute;right:6px;transform:translateY(50%);font-size:12px;color:#5B6577}
+.lc-y em{position:absolute;left:0;top:-18px;font-size:11px;color:#5B6577;font-style:normal;white-space:nowrap}
+.lc-a{position:relative;flex:1;min-width:0;height:220px;border-left:1px solid #C9CFD8;border-bottom:1px solid #C9CFD8}
+.lc-a svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc-dot{position:absolute;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:999px;background:#E0913F;border:2px solid #FFFFFF;box-shadow:0 0 0 1px #E0913F}
+.lc-x{position:absolute;left:0;right:0;bottom:-22px;height:18px}
+.lc-x span{position:absolute;transform:translateX(-50%);font-size:12px;color:#5B6577;white-space:nowrap}
+.phctl{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}
+.phctl button{height:28px;padding:0 8px;border:1px solid #C4C4C4;border-radius:6px;background:#FFFFFF;font:inherit;font-size:12px;color:#041F3F;cursor:pointer}
+.phctl button[disabled]{opacity:.4;cursor:not-allowed}
+.phctl>span{min-width:22px;text-align:center;font-weight:600}
+.pigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
+.pigrid>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#F7F8FA;min-width:0}
+.pigrid span{font-size:13px;color:#5B6577}.pigrid strong{font-size:20px;font-weight:700}
+.pibar{position:relative;height:12px;border-radius:999px;background:#EEF0F3}
+.pibar>span{display:block;height:100%;border-radius:999px}
+.pibar>i{position:absolute;top:-4px;bottom:-4px;width:2px;background:#041F3F}
+.gxtot td{font-weight:700;border-top:1px solid #DDE1E6}
+.exopt{display:flex;flex-wrap:wrap;gap:8px}
+.exopt button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 14px;border:1.5px solid #C4C4C4;border-radius:999px;background:#FFFFFF;font:inherit;font-size:14px;color:#041F3F;cursor:pointer;text-align:left}
+.exopt button[aria-checked="true"]{border-color:#0B9485;background:#F1FAF7;font-weight:600}
+.exopt i,.exdot{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:6px;flex:0 0 auto}
+
+.tyb,.mob{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.tyb{background:#E8F1FB;color:#1D4F8C}.mob{background:#F1EEFB;color:#4B3A9B}
+.evl{display:flex;flex-direction:column;border-top:1px solid #EEF0F3}
+.evi{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid #EEF0F3}
+.evc{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto}
+
+.pfst{list-style:none;margin:0;padding:0;display:flex}
+.pfst li{flex:1 1 0;position:relative;display:flex;min-width:0}
+.pfst .ln{position:absolute;top:13px;left:50%;width:100%;border-top:1px solid #D6D6D6}
+.pfst button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:0 6px;font:inherit;color:#041F3F;min-width:0;cursor:pointer}
+.pfst button[disabled]{cursor:not-allowed}
+.pfst .nb{width:26px;height:26px;border-radius:999px;color:#FFFFFF;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #FFFFFF}
+.pfcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.pfcard{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:left;padding:14px 16px;border:1.5px solid #D6DAE0;border-radius:10px;font:inherit;color:#041F3F;cursor:pointer;min-width:0}
+.pfcard:focus-visible{outline:2px solid #0B9485;outline-offset:2px}
+.pfic{width:34px;height:34px;border-radius:9px;background:#E8F1FB;color:#1D4F8C;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pfth{width:100%;max-width:200px;height:56px;background:#F7F8FA;border-radius:8px}
 </style>
 
 </head>
@@ -553,7 +651,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
     </template>
 
     <div class="wrapc" style="padding: 32px 40px 140px; display: flex; flex-direction: column; gap: 28px; width: 100%; box-sizing: border-box">
-      <template data-k="if" value="{{ isRed }}" hint-placeholder-val="{{ true }}">
+      <template data-k="if" value="{{ showSubnav }}" hint-placeholder-val="{{ true }}">
         <nav aria-label="เมนูการลดก๊าซเรือนกระจก" class="mnav">
           <template data-k="for" list="{{ subnav }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.go }}" aria-current="{{ t.cur }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.ic }}"></path></svg>{{ t.label }}<template data-k="if" value="{{ t.p1 }}" hint-placeholder-val="{{ false }}"><span class="p1">ระยะถัดไป</span></template><template data-k="if" value="{{ t.hasCnt }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #FFF4E5; color: #B26A00">{{ t.cnt }}</span></template></button></template>
         </nav>
@@ -610,8 +708,38 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <div style="flex: 1 1 300px; min-width: 0"><h2 style="margin: 0; font-size: 17px; font-weight: 700; display: flex; gap: 8px; align-items: center"><span data-tour-a="d2" hidden></span><template data-k="if" value="{{ tm.d2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.d2.cls }}" style="background: {{ tm.d2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.d2.n }}">{{ tm.d2.n }}</span></template>{{ db.vT }}</h2><p style="margin: 4px 0 0; font-size: 13px; color: #5B6472">{{ db.vD }}</p></div>
                   <div class="seg" role="group" aria-label="มุมมองกราฟ"><template data-k="for" list="{{ db.views }}" as="v" hint-placeholder-count="3"><button aria-pressed="{{ v.on }}" onClick="{{ v.go }}">{{ v.l }}</button></template></div>
                 </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #3A4352"><template data-k="for" list="{{ db.vLeg }}" as="l" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 4px"><template data-k="if" value="{{ l.two }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.a }}"></span></template><template data-k="if" value="{{ l.b }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.b }}"></span></template><span style="margin-left: 2px">{{ l.l }}</span></span></template></div>
+                <template data-k="if" value="{{ db.hasLeg }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #3A4352"><template data-k="for" list="{{ db.vLeg }}" as="l" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 4px"><template data-k="if" value="{{ l.two }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.a }}"></span></template><template data-k="if" value="{{ l.b }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 2px; background: {{ l.b }}"></span></template><span style="margin-left: 2px">{{ l.l }}</span></span></template></div></template>
                 <template data-k="if" value="{{ db.isBA }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 8px; background: #F4F6F8; font-size: 13px; color: #3A4352; line-height: 1.6"><span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; flex: 0 0 auto"><span style="width: 7px; height: 22px; background: #F2C3BB; border-radius: 1px"></span><span style="width: 7px; height: 16px; background: #D45A48; border-radius: 1px"></span></span><span>ในแต่ละเดือน <strong>แท่งซ้าย (สีอ่อน)</strong> = ถ้าไม่ทำมาตรการ · <strong>แท่งขวา (สีเข้ม)</strong> = ปล่อยจริงหลังมีมาตรการ · ส่วนต่างของสองแท่งคือที่ลดได้</span></div></template>
+<template data-k="if" value="{{ db.isRedV }}" hint-placeholder-val="{{ false }}"><div class="mc-scroll"><div class="sm" style="--n: {{ db.sm2.n }}; --i: {{ db.sm2.i }}" role="group" aria-label="ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต">
+                  <span class="sm-hl" aria-hidden="true"></span>
+                  <template data-k="for" list="{{ db.sm2.a }}" as="r" hint-placeholder-count="2">
+                      <template data-k="if" value="{{ r.isChart }}" hint-placeholder-val="{{ true }}"><div class="sm-row">
+                        <span class="sm-name"><strong><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.l }}</strong><span class="sm-tot">{{ r.tL }}</span></span>
+                        <span class="sm-plot" style="height: {{ r.plotH }}">
+                          <span class="sm-g" style="top: {{ r.g1 }}"></span><span class="sm-g" style="top: {{ r.g2 }}"></span><span class="sm-g sm-g0" style="top: {{ r.g0 }}"></span>
+                          <span class="sm-gut"><span style="top: {{ r.g1 }}">{{ r.t1 }}</span><span style="top: {{ r.g2 }}">{{ r.t2 }}</span></span>
+                          <span class="sm-cols">
+                        <template data-k="for" list="{{ r.cells }}" as="c" hint-placeholder-count="10"><button class="sm-c" aria-pressed="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}"><span class="sm-up" style="height: {{ c.upH }}"><template data-k="if" value="{{ c.hasPos }}" hint-placeholder-val="{{ false }}"><span class="sm-bar" style="height: {{ c.posH }}; background: {{ r.col }}"><span class="sm-v">{{ c.posL }}</span></span></template></span><span class="sm-dn" style="height: {{ c.dnH }}"><template data-k="if" value="{{ c.hasNeg }}" hint-placeholder-val="{{ false }}"><span class="sm-bar sm-nb" style="height: {{ c.negBarH }}"></span><span class="sm-nv">{{ c.negL }}</span></template></span></button></template>
+                      </span>
+                        </span></div></template>
+                      <template data-k="if" value="{{ r.isCompact }}" hint-placeholder-val="{{ false }}"><div class="sm-row sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><template data-k="if" value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></template></div></template>
+                    </template>
+                  <template data-k="if" value="{{ db.sm2.hasAxis }}" hint-placeholder-val="{{ true }}"><div class="sm-row sm-ax"><span class="sm-name"></span><span class="sm-plot sm-plain"><span class="sm-gut"></span><span class="sm-cols"><template data-k="for" list="{{ db.sm2.axis }}" as="m" hint-placeholder-count="10"><button class="sm-c sm-m" aria-pressed="{{ m.on }}" aria-label="{{ m.aria }}" onClick="{{ m.pick }}"><span class="mc-l" style="font-weight: {{ m.fw }}">{{ m.l }}</span><template data-k="if" value="{{ m.pend }}" hint-placeholder-val="{{ false }}"><span class="mc-p">{{ m.pendL }}</span></template></button></template></span></span></div>
+                  <div class="sm-row sm-tr"><span class="sm-name"><span class="sm-trl">รวมทั้งเดือน</span></span><span class="sm-plot sm-plain"><span class="sm-gut"></span><span class="sm-cols"><template data-k="for" list="{{ db.sm2.axis }}" as="m" hint-placeholder-count="10"><span class="sm-tv">{{ m.tot }}</span></template></span></span></div></template>
+                  <template data-k="for" list="{{ db.sm2.b }}" as="r" hint-placeholder-count="2">
+                      <template data-k="if" value="{{ r.isChart }}" hint-placeholder-val="{{ true }}"><div class="sm-row">
+                        <span class="sm-name"><strong><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.l }}</strong><span class="sm-tot">{{ r.tL }}</span></span>
+                        <span class="sm-plot" style="height: {{ r.plotH }}">
+                          <span class="sm-g" style="top: {{ r.g1 }}"></span><span class="sm-g" style="top: {{ r.g2 }}"></span><span class="sm-g sm-g0" style="top: {{ r.g0 }}"></span>
+                          <span class="sm-gut"><span style="top: {{ r.g1 }}">{{ r.t1 }}</span><span style="top: {{ r.g2 }}">{{ r.t2 }}</span></span>
+                          <span class="sm-cols">
+                        <template data-k="for" list="{{ r.cells }}" as="c" hint-placeholder-count="10"><button class="sm-c" aria-pressed="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}"><span class="sm-up" style="height: {{ c.upH }}"><template data-k="if" value="{{ c.hasPos }}" hint-placeholder-val="{{ false }}"><span class="sm-bar" style="height: {{ c.posH }}; background: {{ r.col }}"><span class="sm-v">{{ c.posL }}</span></span></template></span><span class="sm-dn" style="height: {{ c.dnH }}"><template data-k="if" value="{{ c.hasNeg }}" hint-placeholder-val="{{ false }}"><span class="sm-bar sm-nb" style="height: {{ c.negBarH }}"></span><span class="sm-nv">{{ c.negL }}</span></template></span></button></template>
+                      </span>
+                        </span></div></template>
+                      <template data-k="if" value="{{ r.isCompact }}" hint-placeholder-val="{{ false }}"><div class="sm-row sm-cp"><span class="sm-cpt"><i class="sm-dot" style="background: {{ r.col }}"></i>{{ r.nameL }}</span><template data-k="if" value="{{ r.canMk }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ r.mk }}" style="height: 34px">+ สร้างมาตรการ</button></template></div></template>
+                    </template>
+                </div></div></template>
+                <template data-k="if" value="{{ db.notRedV }}" hint-placeholder-val="{{ true }}">
                 <div class="mc-scroll"><div class="mc-plot">
                   <div class="mc-y" style="height: {{ db.chH }}"><span class="mc-u">tCO₂e</span><template data-k="for" list="{{ db.ticks }}" as="y" hint-placeholder-count="4"><span class="mc-t" style="top: {{ y.t }}px">{{ y.l }}</span><span class="mc-g" style="top: {{ y.t }}px; border-top: 1px {{ y.bs }} {{ y.bc }}"></span></template></div>
                   <div class="mc-cols">
@@ -626,6 +754,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     </button></template>
                   </div>
                 </div></div>
+                </template>
                 <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #F1F8F5; border-radius: 8px; font-size: 13px; color: #1F6B55; line-height: 1.7"><span aria-hidden="true" style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #1F6B55; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-top: 2px">i</span><span>{{ db.vS }}</span></div>
               </div>
               <aside class="mc-det" aria-label="รายละเอียดเดือน">
@@ -1128,7 +1257,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <button class="back" onClick="{{ pBack }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>โครงการทั้งหมด</button>
                 <div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end">
                   <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
-                    <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span></span>
+                    <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ pd.id }}</span><span class="pill" style="background: {{ pd.tvBg }}; color: {{ pd.tvFg }}">{{ pd.tvL }}</span><span class="pill" style="background: {{ pd.stBg }}; color: {{ pd.stFg }}">{{ pd.stL }}</span><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ pdx.tyIc }}"></path></svg>{{ pdx.ty }}</span><span class="mob">{{ pdx.mo }}</span><template data-k="if" value="{{ pdx.canChg }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ pdx.chg }}" style="padding: 0; font-size: 13px">เปลี่ยนประเภทหรือรูปแบบแผน</button></template></span>
                     <h1 style="margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; display: flex; gap: 10px; align-items: center"><span data-tour-a="p1" hidden></span><template data-k="if" value="{{ tm.p1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p1.cls }}" style="background: {{ tm.p1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p1.n }}">{{ tm.p1.n }}</span></template>{{ pd.name }}</h1>
                     <span style="font-size: 14px; color: #5B6577">{{ pd.org }} · {{ pd.period }} · ผู้รับผิดชอบ {{ pd.owner }}</span>
                   </div>
@@ -1144,6 +1273,10 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div class="lggrid4" style="gap: 16px">
                 <template data-k="for" list="{{ pd.stats }}" as="k" hint-placeholder-count="4"><div class="lgcard" style="padding: 20px 22px"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px">{{ k.k }}</span><strong style="font-size: 24px; font-weight: 600; letter-spacing: -0.2px; color: {{ k.col }}">{{ k.v }}</strong><span style="font-size: 14px; color: #5B5B5B">{{ k.u }}</span><template data-k="if" value="{{ k.hasBar }}" hint-placeholder-val="{{ false }}"><span style="height: 6px; border-radius: 999px; background: #EDEDED; overflow: hidden; display: flex; margin-top: 6px"><span style="width: {{ k.w }}%; background: #0B9485"></span></span></template></div></div></template>
               </div>
+              <template data-k="if" value="{{ ovx.has }}" hint-placeholder-val="{{ false }}"><div class="lgcard" style="gap: 12px; padding: 20px 22px">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center"><strong style="font-size: 16px; flex: 1 1 260px">ตัวชี้วัดเฉพาะ · {{ ovx.ty }}<template data-k="if" value="{{ ovx.sample }}" hint-placeholder-val="{{ true }}"><span class="smpl">ค่าตัวอย่าง</span></template></strong><span style="font-size: 13px; color: #5B6577">ตามแผนจำลอง ({{ ovx.mo }}) · {{ ovx.label }} · ใช้วางแผน ไม่นับเป็นปริมาณที่ลดได้จริง</span></div>
+                <div class="pigrid"><template data-k="for" list="{{ ovx.kp }}" as="k" hint-placeholder-count="4"><div><span>{{ k.k }}</span><strong style="font-size: 17px">{{ k.v }}</strong></div></template></div>
+              </div></template>
               <template data-k="if" value="{{ pd.hidden }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; background: #FFF4E5; border-radius: 4px; font-size: 13px; color: #8A4B08">{{ pd.hiddenL }}</div></template>
               <div class="lgcard" style="gap: 14px; padding: 22px 24px">
                 <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 240px; display: flex; gap: 8px; align-items: center"><span data-tour-a="p3" hidden></span><template data-k="if" value="{{ tm.p3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.p3.cls }}" style="background: {{ tm.p3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.p3.n }}">{{ tm.p3.n }}</span></template>มาตรการในโครงการ <span style="font-weight: 400; font-size: 14px; color: #5B5B5B">· {{ pd.nK }}</span></span>
@@ -1213,6 +1346,18 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <template data-k="if" value="{{ sm.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; background: #FFF4E5; border-radius: 4px; font-size: 13px; color: #8A4B08">{{ sm.warn }}</div></template>
                 </div>
               </template>
+
+              <template data-k="if" value="{{ smSample }}" hint-placeholder-val="{{ false }}"><div class="gxnote"><span class="smpl" style="margin: 0 8px 0 0">ค่าตัวอย่าง</span>ตัวเลขฐาน ราคา และอัตราลดของโครงการนี้เป็นค่าสมมติสำหรับทดลองใช้ ไม่ใช่ข้อมูลจริง · ตัวคูณการปล่อยมาจากคลังในระบบเท่านั้น</div></template>
+              <template data-k="if" value="{{ smG1 }}" hint-placeholder-val="{{ false }}"><template data-k="if" value="{{ gx.on }}" hint-placeholder-val="{{ true }}">
+                <div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 320px; min-width: 0"><h2>ข้อมูลฐาน · {{ gx.ty }} <template data-k="if" value="{{ gx.sample }}" hint-placeholder-val="{{ true }}"><span class="smpl">ค่าตัวอย่าง</span></template></h2><p>การปล่อยก่อนทำโครงการ · รูปแบบแผน {{ gx.mo }} · ทุกตัวเลขเป็น tCO₂e/ปี และบาท เพื่อเทียบข้ามโครงการได้</p></div><span class="gxbase">{{ gx.baseL }}</span></div>
+                  <div class="lgtw"><table class="lgtb"><thead><tr><th>ฐาน (ก่อนทำ)</th><th style="text-align: right">ปริมาณ</th><th>ตัวคูณการปล่อย (จากคลัง EF)</th><th style="text-align: right">การปล่อย</th></tr></thead>
+                    <tbody><template data-k="for" list="{{ gx.bases }}" as="b" hint-placeholder-count="1"><tr><td style="min-width: 220px">{{ b.l }}<div style="font-size: 12px; color: #5B6577">{{ b.sc }}</div></td><td style="text-align: right; white-space: nowrap">{{ b.q }}</td><td style="font-size: 13px; min-width: 180px; color: #041F3F">{{ b.ef }}</td><td style="text-align: right; white-space: nowrap">{{ b.t }}</td></tr></template></tbody></table></div>
+                  <template data-k="if" value="{{ gx.noBase }}" hint-placeholder-val="{{ false }}"><div class="gxwarn">{{ gx.noBaseL }}</div></template>
+                  <template data-k="if" value="{{ gx.hasPendEF }}" hint-placeholder-val="{{ false }}"><div class="gxwarn">{{ gx.pendL }}</div></template>
+                </div>
+                <div class="gxnote">รวมหลายทางเลือกบนฐานเดียวกันด้วยสูตรคูณ ฐาน × Π(1 − r) ไม่บวกเปอร์เซ็นต์ตรง ๆ · ตัวคูณการปล่อยมาจากคลังในระบบเท่านั้น ถ้ายังไม่มีจะแสดง “รอค่า EF” และไม่คำนวณ</div>
+              </template></template>
 
               <template data-k="if" value="{{ sm.s2 }}" hint-placeholder-val="{{ false }}">
                 <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center"><span style="font-size: 16px; font-weight: 600; flex: 1 1 320px; display: flex; gap: 8px; align-items: center"><span data-tour-a="s3" hidden></span><template data-k="if" value="{{ tm.s3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s3.cls }}" style="background: {{ tm.s3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s3.n }}">{{ tm.s3.n }}</span></template>ลองเปลี่ยนทีละอย่าง แล้วดูว่าแบบไหนลดได้มากกว่า</span><span style="font-size: 13px; color: #5B5B5B">เลือก “เทียบ” เพื่อใส่ในตารางเปรียบเทียบ · กด “ปรับค่า” เพื่อแก้ตัวเลข</span></div>
@@ -1337,7 +1482,95 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 </div>
               </template>
 
-              <div style="display: flex; gap: 10px; align-items: center">
+              <template data-k="if" value="{{ smG4 }}" hint-placeholder-val="{{ false }}"><template data-k="if" value="{{ gx.on }}" hint-placeholder-val="{{ true }}">
+                <template data-k="if" value="{{ gx.isGoal }}" hint-placeholder-val="{{ false }}"><div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ระบบจัดชุดให้ถึงเป้า 3 แบบ</h2><p>เป้าลด {{ gx.req }}</p></div><label class="lgff" style="flex: 0 1 220px"><span>{{ gx.goalUL }}</span><input class="lgin" type="number" min="0" step="1" value="{{ gx.goalV }}" onInput="{{ gx.onGoalV }}"></label></div>
+                  <template data-k="if" value="{{ gx.hasExcl }}" hint-placeholder-val="{{ false }}"><template data-k="for" list="{{ gx.excl }}" as="x" hint-placeholder-count="1"><div class="gxwarn">{{ x.l }}</div></template></template>
+                  <div class="gxsets"><template data-k="for" list="{{ gx.sets }}" as="x" hint-placeholder-count="3"><div class="gxset" style="border-color: {{ x.bd }}">
+                    <div style="display: flex; gap: 8px; align-items: center"><span class="gxn">{{ x.n }}</span><strong style="flex: 1; font-size: 14px">{{ x.l }}</strong><template data-k="if" value="{{ x.best }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #E3F5EF; color: #0B7A6D">ดีที่สุด</span></template></div>
+                    <ul><template data-k="for" list="{{ x.list }}" as="o" hint-placeholder-count="2"><li>{{ o.l }}</li></template></ul><template data-k="if" value="{{ x.none }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ยังไม่มีทางเลือกที่จัดได้</span></template>
+                    <span class="gxbar"><span style="width: {{ x.barW }}%; background: {{ x.barC }}"></span></span><span style="font-size: 12px; color: #3A4352">{{ x.barL }}</span>
+                    <dl><template data-k="for" list="{{ x.kv }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></template></dl>
+                    <template data-k="if" value="{{ x.hasSc }}" hint-placeholder-val="{{ false }}"><div class="gxsc">{{ x.sc }}</div></template><template data-k="if" value="{{ x.hasKpi }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">ตัวชี้วัดเฉพาะ: {{ x.kpi }}</div></template>
+                  </div></template></div>
+                  <div class="gxsum">{{ gx.verdict }}</div>
+                </div><div class="lgcard gx" aria-label="ชุดที่เลือกเอง">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ชุดของคุณ</h2><p>เลือกใส่หรือเอาทางเลือกออกได้ ผลเปลี่ยนทันที · เริ่มจากชุดที่ดีที่สุดของระบบ</p></div><span class="phctl"><template data-k="for" list="{{ gx.my.useSet }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.go }}">{{ u.l }}</button></template></span></div>
+                  <div class="gxpick"><template data-k="for" list="{{ gx.my.opts }}" as="o" hint-placeholder-count="4"><label class="gxpk"><input type="checkbox" class="cbx" checked="{{ o.on }}" onChange="{{ o.tog }}"><span><strong>{{ o.l }}</strong><small>{{ o.sub }}</small></span></label></template></div>
+                  <span class="gxbar"><span style="width: {{ gx.my.barW }}%; background: {{ gx.my.barC }}"></span></span><span style="font-size: 13px; color: #3A4352">{{ gx.my.barL }}</span>
+                  <div class="gxset" style="border: 0; padding: 0"><dl><template data-k="for" list="{{ gx.my.kv }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></template></dl></div>
+                  <template data-k="if" value="{{ gx.my.hasSc }}" hint-placeholder-val="{{ false }}"><div class="gxsc">{{ gx.my.sc }}</div></template><template data-k="if" value="{{ gx.my.hasKpi }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">ตัวชี้วัดเฉพาะ: {{ gx.my.kpi }}</div></template>
+                </div>
+</template>
+                <template data-k="if" value="{{ gx.isBudget }}" hint-placeholder-val="{{ false }}"><div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ระบบจัดชุดที่ไม่เกินงบ 3 แบบ</h2><p>งบลงทุน {{ gx.budL }}</p></div><label class="lgff" style="flex: 0 1 220px"><span>งบลงทุน (บาท)</span><input class="lgin" type="number" min="0" step="5000" value="{{ gx.budV }}" onInput="{{ gx.onBudV }}"></label></div>
+                  <div class="gxsets"><template data-k="for" list="{{ gx.sets }}" as="x" hint-placeholder-count="3"><div class="gxset" style="border-color: {{ x.bd }}">
+                    <div style="display: flex; gap: 8px; align-items: center"><span class="gxn">{{ x.n }}</span><strong style="flex: 1; font-size: 14px">{{ x.l }}</strong><template data-k="if" value="{{ x.best }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #E3F5EF; color: #0B7A6D">ดีที่สุด</span></template></div>
+                    <ul><template data-k="for" list="{{ x.list }}" as="o" hint-placeholder-count="2"><li>{{ o.l }}</li></template></ul><template data-k="if" value="{{ x.none }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ยังไม่มีทางเลือกที่จัดได้</span></template>
+                    <span class="gxbar"><span style="width: {{ x.barW }}%; background: {{ x.barC }}"></span></span><span style="font-size: 12px; color: #3A4352">{{ x.barL }}</span>
+                    <dl><template data-k="for" list="{{ x.kv }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></template></dl>
+                    <template data-k="if" value="{{ x.hasSc }}" hint-placeholder-val="{{ false }}"><div class="gxsc">{{ x.sc }}</div></template><template data-k="if" value="{{ x.hasKpi }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">ตัวชี้วัดเฉพาะ: {{ x.kpi }}</div></template>
+                  </div></template></div>
+                  <div class="gxsum">{{ gx.verdict }}</div>
+                </div><div class="lgcard gx" aria-label="ชุดที่เลือกเอง">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ชุดของคุณ</h2><p>เลือกใส่หรือเอาทางเลือกออกได้ ผลเปลี่ยนทันที · เริ่มจากชุดที่ดีที่สุดของระบบ</p></div><span class="phctl"><template data-k="for" list="{{ gx.my.useSet }}" as="u" hint-placeholder-count="3"><button onClick="{{ u.go }}">{{ u.l }}</button></template></span></div>
+                  <div class="gxpick"><template data-k="for" list="{{ gx.my.opts }}" as="o" hint-placeholder-count="4"><label class="gxpk"><input type="checkbox" class="cbx" checked="{{ o.on }}" onChange="{{ o.tog }}"><span><strong>{{ o.l }}</strong><small>{{ o.sub }}</small></span></label></template></div>
+                  <span class="gxbar"><span style="width: {{ gx.my.barW }}%; background: {{ gx.my.barC }}"></span></span><span style="font-size: 13px; color: #3A4352">{{ gx.my.barL }}</span>
+                  <div class="gxset" style="border: 0; padding: 0"><dl><template data-k="for" list="{{ gx.my.kv }}" as="k" hint-placeholder-count="5"><dt>{{ k.k }}</dt><dd>{{ k.v }}</dd></template></dl></div>
+                  <template data-k="if" value="{{ gx.my.hasSc }}" hint-placeholder-val="{{ false }}"><div class="gxsc">{{ gx.my.sc }}</div></template><template data-k="if" value="{{ gx.my.hasKpi }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">ตัวชี้วัดเฉพาะ: {{ gx.my.kpi }}</div></template>
+                </div>
+</template>
+
+                <template data-k="if" value="{{ gx.isPhase }}" hint-placeholder-val="{{ false }}"><div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ทยอยทำเป็นระยะ</h2><p>ปรับจำนวนหน่วยหรือเลื่อนปีได้ ผลเปลี่ยนทันที<template data-k="if" value="{{ gx.ph.hasCap }}" hint-placeholder-val="{{ true }}"> · วางแผนแล้ว {{ gx.ph.capT }}</template></p></div></div>
+                  <div class="lgtw"><table class="lgtb"><thead><tr><th>ปี</th><th>ทำอะไร (จำนวนหน่วย)</th><th style="text-align: right">เงินลงทุนปีนั้น</th><th style="text-align: right">ลดได้เพิ่มปีนั้น</th><th style="text-align: right">ลดได้สะสม/ปี</th><th>ปรับแผน</th></tr></thead>
+                    <tbody><template data-k="for" list="{{ gx.phRows }}" as="r" hint-placeholder-count="3"><tr ><td style="white-space: nowrap; font-weight: 600">{{ r.y }}<template data-k="if" value="{{ r.behind }}" hint-placeholder-val="{{ false }}"><div><span class="pill2" style="background: #FFF4E5; color: #8A4B08">ช้ากว่าเป้า</span></div></template></td><td style="min-width: 180px">{{ r.what }}<template data-k="if" value="{{ r.hasSc }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #5B6577">สะสม: {{ r.sc }}</div></template></td><td style="text-align: right; white-space: nowrap">{{ r.capex }}</td><td style="text-align: right; white-space: nowrap">{{ r.add }}</td><td style="text-align: right; white-space: nowrap; font-weight: 600">{{ r.cum }}</td>
+                      <td style="min-width: 190px"><template data-k="for" list="{{ r.ctl }}" as="x" hint-placeholder-count="1"><div class="phctl"><template data-k="if" value="{{ x.can }}" hint-placeholder-val="{{ true }}"><button onClick="{{ x.dec }}" disabled="{{ x.noDec }}" aria-label="ลดจำนวน">−</button><span>{{ x.n }}</span><button onClick="{{ x.inc }}" disabled="{{ x.noInc }}" aria-label="เพิ่มจำนวน">+</button></template><button onClick="{{ x.earlier }}" disabled="{{ x.noEarlier }}" aria-label="ทำเร็วขึ้น 1 ปี">‹ ปีก่อน</button><button onClick="{{ x.later }}" disabled="{{ x.noLater }}" aria-label="เลื่อนไป 1 ปี">ปีถัดไป ›</button></div></template></td></tr></template></tbody></table></div>
+                  <div class="gxleg"><span><i style="border-top: 2px dashed #9AA3B2"></i>ถ้าไม่ทำ</span><span><i style="border-top: 3px solid #0B9485"></i>ตามแผนทยอยทำ</span><template data-k="if" value="{{ gx.ph.hasPath }}" hint-placeholder-val="{{ true }}"><span><i style="border-top: 2px dashed #041F3F"></i>{{ gx.ph.goalL }}</span></template><span><i style="width: 10px; height: 10px; border-radius: 999px; background: #E0913F; border: 0"></i>ช้ากว่าเป้า</span></div>
+                  <div class="lc"><div class="lc-y"><template data-k="for" list="{{ gx.ph.ticks }}" as="y" hint-placeholder-count="3"><span style="bottom: {{ y.b }}%">{{ y.l }}</span></template><em>tCO₂e/ปี</em></div>
+                    <div class="lc-a"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100M0 50H100" stroke="#EEF0F3" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ph.bau }}" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ph.path }}" stroke="#041F3F" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ph.plan }}" stroke="#0B9485" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"></path></svg>
+                      <template data-k="for" list="{{ gx.ph.dots }}" as="d" hint-placeholder-count="1"><span class="lc-dot" style="left: {{ d.x }}%; bottom: {{ d.yb }}%" title="{{ d.l }}"></span></template>
+                      <div class="lc-x"><template data-k="for" list="{{ gx.ph.yrs }}" as="y" hint-placeholder-count="5"><span style="left: {{ y.x }}%">{{ y.y }}</span></template></div></div></div>
+                  <div class="gxsum">{{ gx.ph.sum }}</div>
+                  <template data-k="if" value="{{ gx.ph.hasLastSc }}" hint-placeholder-val="{{ false }}"><div class="gxsc">{{ gx.ph.lastSc }}</div></template>
+                  <template data-k="if" value="{{ gx.ph.hasSolar }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">{{ gx.ph.solar }}</div></template>
+                </div></template>
+
+                <template data-k="if" value="{{ gx.isPilot }}" hint-placeholder-val="{{ false }}"><div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ระยะนำร่อง · {{ gx.pi.site }}</h2><p>{{ gx.pi.mid }}</p></div><span class="pill2" style="background: {{ gx.pi.stBg }}; color: {{ gx.pi.stFg }}; font-size: 13px; padding: 4px 12px">{{ gx.pi.stL }}</span></div>
+                  <div class="pigrid"><div><span>{{ gx.pi.expL }}</span><strong>{{ gx.pi.exp }}</strong></div><div><span>ลดได้จริง</span><strong>{{ gx.pi.act }}</strong></div><div><span>คิดเป็น</span><strong>{{ gx.pi.pct }} ของที่คาด</strong></div></div>
+                  <div class="pibar" role="img" aria-label="ลดได้จริง {{ gx.pi.pct }} ของที่คาด เกณฑ์ {{ gx.pi.rule }}"><span style="width: {{ gx.pi.w }}%; background: {{ gx.pi.barC }}"></span><i style="left: {{ gx.pi.thr }}%"></i></div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: #3A4352"><span>เกณฑ์ตัดสินใจขยาย: {{ gx.pi.rule }}</span><span class="phctl"><button onClick="{{ gx.pi.dec }}" aria-label="ลดเกณฑ์">−5%</button><button onClick="{{ gx.pi.inc }}" aria-label="เพิ่มเกณฑ์">+5%</button></span></div>
+                  <template data-k="if" value="{{ gx.pi.hasM }}" hint-placeholder-val="{{ true }}"><div class="lgtw"><table class="lgtb"><thead><tr><th>เดือน</th><th style="text-align: right">คาด ({{ gx.pi.uL }})</th><th style="text-align: right">จริง ({{ gx.pi.uL }})</th><th style="text-align: right">% ของที่คาด</th><th>ที่มา</th></tr></thead>
+                    <tbody><template data-k="for" list="{{ gx.pi.months }}" as="r" hint-placeholder-count="3"><tr><td>{{ r.m }}</td><td style="text-align: right">{{ r.e }}</td><td style="text-align: right">{{ r.a }}</td><td style="text-align: right">{{ r.p }}</td><td style="font-size: 13px">ผลรายเดือน · {{ r.st }}</td></tr></template></tbody></table></div>
+                    <span style="font-size: 12px; color: #5B6577">{{ gx.pi.srcL }}<template data-k="if" value="{{ gx.pi.pending }}" hint-placeholder-val="{{ false }}"> · รอข้อมูล {{ gx.pi.pending }}</template></span></template>
+                </div>
+                <div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>ระยะขยาย</h2><p>ประมาณผลรวมเมื่อขยาย = ผลจริงต่อหน่วยจากนำร่อง × ขนาดของแต่ละจุด · แสดงทั้งแบบใช้ค่าคาดและแบบใช้ผลจริง</p></div></div>
+                  <div class="lgtw"><table class="lgtb"><thead><tr><th></th><th>จุดที่จะขยาย</th><th style="text-align: right">{{ gx.pi.sizeL }}</th><th style="text-align: right">ใช้ค่าคาด ({{ gx.pi.uL }}/ปี)</th><th style="text-align: right">ใช้ผลจริง ({{ gx.pi.uL }}/ปี)</th><th style="text-align: right">ลดได้ ค่าคาด / ผลจริง (t/ปี)</th><th style="text-align: right">เงินลงทุน (บาท)</th></tr></thead>
+                    <tbody><template data-k="for" list="{{ gx.pi.sites }}" as="x" hint-placeholder-count="4"><tr><td><input type="checkbox" class="cbx" checked="{{ x.on }}" onChange="{{ x.tog }}" aria-label="เลือก {{ x.n }}"></td><td style="min-width: 160px">{{ x.n }}</td><td style="text-align: right">{{ x.kwp }}</td><td style="text-align: right">{{ x.e }}</td><td style="text-align: right">{{ x.a }}</td><td style="text-align: right; white-space: nowrap">{{ x.te }} / {{ x.ta }}</td><td style="text-align: right">{{ x.cap }}</td></tr></template>
+                    <tr class="gxtot"><td></td><td>รวมที่เลือก</td><td></td><td style="text-align: right">{{ gx.pi.tot.e }}</td><td style="text-align: right">{{ gx.pi.tot.a }}</td><td style="text-align: right; white-space: nowrap">{{ gx.pi.tot.te }} / {{ gx.pi.tot.ta }}</td><td style="text-align: right">{{ gx.pi.tot.cap }}</td></tr></tbody></table></div>
+                  <template data-k="if" value="{{ gx.pi.isRe }}" hint-placeholder-val="{{ true }}"><div class="pigrid"><div><span>% ไฟฟ้าหมุนเวียน (GS-002) ตอนนี้</span><strong>{{ gx.pi.re.before }}</strong></div><div><span>หลังขยาย (ทั้งปี)</span><strong>{{ gx.pi.re.after }}</strong></div><div><span>เปลี่ยนไป</span><strong style="color: #0B7A6D">{{ gx.pi.re.delta }}</strong></div></div>
+                  <span style="font-size: 12px; color: #5B6577; line-height: 1.6">{{ gx.pi.re.note }}</span></template>
+                </div></template>
+
+                <template data-k="if" value="{{ gx.isExcl }}" hint-placeholder-val="{{ false }}"><div class="lgcard gx">
+                  <div class="gxh"><div style="flex: 1 1 280px"><h2>เลือกได้ 1 ทางเลือกในกลุ่ม</h2><p>{{ gx.ex.selL }}</p></div></div>
+                  <div class="exopt" role="radiogroup" aria-label="ทางเลือกในกลุ่ม"><template data-k="for" list="{{ gx.ex.cols }}" as="x" hint-placeholder-count="3"><button role="radio" aria-checked="{{ x.on }}" onClick="{{ x.pick }}"><i style="background: {{ x.c }}"></i>{{ x.l }}</button></template></div>
+                  <div class="lgtw"><table class="lgtb"><thead><tr><th></th><template data-k="for" list="{{ gx.ex.cols }}" as="x" hint-placeholder-count="3"><th style="text-align: right; min-width: 150px"><i class="exdot" style="background: {{ x.c }}"></i>{{ x.l }}</th></template></tr></thead>
+                    <tbody><template data-k="for" list="{{ gx.ex.rows }}" as="r" hint-placeholder-count="6"><tr><td style="min-width: 150px">{{ r.l }}</td><template data-k="for" list="{{ r.cells }}" as="x" hint-placeholder-count="3"><td style="text-align: right; background: {{ x.bg }}; font-weight: {{ x.fw }}">{{ x.v }}</td></template></tr></template></tbody></table></div>
+                  <span style="font-size: 12px; color: #5B6577">พื้นเขียว = ดีที่สุดในแถว</span>
+                  <h3 style="margin: 4px 0 0; font-size: 15px">จุดคุ้มทุน: ปีที่เงินประหยัดสะสมแซงเงินลงทุน</h3>
+                  <div class="gxleg"><template data-k="for" list="{{ gx.ex.cols }}" as="x" hint-placeholder-count="3"><span><i style="border-top: 3px solid {{ x.c }}"></i>{{ x.l }}</span></template></div>
+                  <div class="lc"><div class="lc-y"><template data-k="for" list="{{ gx.ex.ticks }}" as="y" hint-placeholder-count="3"><span style="bottom: {{ y.b }}%">{{ y.l }}</span></template><em>บาทสะสม</em></div>
+                    <div class="lc-a"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 {{ gx.ex.zero }}H100" stroke="#9AA3B2" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ex.d0 }}" stroke="{{ gx.ex.c0 }}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ex.d1 }}" stroke="{{ gx.ex.c1 }}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ex.d2 }}" stroke="{{ gx.ex.c2 }}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{ gx.ex.d3 }}" stroke="{{ gx.ex.c3 }}" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"></path></svg>
+                      <template data-k="for" list="{{ gx.ex.dots }}" as="d" hint-placeholder-count="3"><span class="lc-dot" style="left: {{ d.x }}%; bottom: {{ d.yb }}%; background: {{ d.c }}" title="{{ d.l }}"></span></template>
+                      <div class="lc-x"><template data-k="for" list="{{ gx.ex.yrs }}" as="y" hint-placeholder-count="9"><span style="left: {{ y.x }}%">{{ y.y }}</span></template></div></div></div>
+                  <span style="font-size: 12px; color: #5B6577">แกนนอน = ปีหลังเริ่มโครงการ · จุด = ปีที่คุ้มทุน</span>
+                </div></template>
+              </template></template>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
                 <template data-k="if" value="{{ sm.hasPrev }}" hint-placeholder-val="{{ false }}"><button class="lgbtn2" onClick="{{ sm.prev }}">‹ {{ sm.prevL }}</button></template>
                 <span style="flex: 1"></span>
                 <template data-k="if" value="{{ sm.hasNext }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" onClick="{{ sm.next }}">ถัดไป: {{ sm.nextL }} ›</button></template>
@@ -1345,6 +1578,21 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
             </template>
 
             <!-- ===== การยื่น T-VER ===== -->
+            <template data-k="if" value="{{ pTabEv }}" hint-placeholder-val="{{ false }}">
+              <div class="lgcard" style="gap: 14px; padding: 22px 24px">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline"><h2 style="margin: 0; font-size: 17px; font-weight: 700; flex: 1 1 260px">หลักฐานที่ต้องเก็บ · {{ evx.ty }}</h2><span style="font-size: 13px; color: #5B6577">{{ evx.sum }}</span></div>
+                <div class="evl"><template data-k="for" list="{{ evx.items }}" as="x" hint-placeholder-count="3"><div class="evi">
+                  <span class="evc" style="background: {{ x.bg }}; color: {{ x.fg }}" aria-hidden="true">✓</span>
+                  <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 14px; font-weight: 600">{{ x.n }}</strong><span style="font-size: 13px; color: #5B6577">เก็บ{{ x.f }} · {{ x.st }}</span><template data-k="if" value="{{ x.has }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding-left: 18px; font-size: 13px"><template data-k="for" list="{{ x.files }}" as="f" hint-placeholder-count="1"><li>{{ f.x }}</li></template></ul></template></div>
+                  <template data-k="if" value="{{ x.canAdd }}" hint-placeholder-val="{{ true }}"><button class="lgbtn2" onClick="{{ x.add }}" style="height: 36px">แนบไฟล์</button></template>
+                </div></template></div>
+                <span style="font-size: 14px; font-weight: 600">หลักฐานจากมาตรการในโครงการ</span>
+                <template data-k="if" value="{{ evx.noM }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5B6577">ยังไม่มีมาตรการในโครงการนี้</span></template>
+                <ul style="margin: 0; padding-left: 18px; font-size: 13px"><template data-k="for" list="{{ evx.fromM }}" as="e" hint-placeholder-count="1"><li>{{ e.e }} <span style="color: #5B6577">({{ e.m }})</span></li></template></ul>
+                <span style="font-size: 12px; color: #5B6577">ต้นแบบ: ปุ่มแนบไฟล์จำลองชื่อไฟล์ ไม่ได้อัปโหลดจริง</span>
+              </div>
+            </template>
+
             <template data-k="if" value="{{ pTabTv }}" hint-placeholder-val="{{ false }}">
               <div class="lgcard" style="gap: 20px; padding: 22px 24px">
                 <div style="display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center">
@@ -1371,11 +1619,14 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div class="ph">
                 <div class="pht"><h1><span data-tour-a="l1" hidden></span><template data-k="if" value="{{ tm.l1.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l1.cls }}" style="background: {{ tm.l1.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l1.n }}">{{ tm.l1.n }}</span></template>โครงการ</h1><span class="sub">{{ pCountL }} · โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด · เลือกได้ว่าจะยื่น T-VER หรือบันทึกในระบบ</span></div>
                 <label class="lgsearch" aria-label="ค้นหาโครงการ" style="width: 260px; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ pQ }}" onInput="{{ onPQ }}" placeholder="ค้นหาโครงการ"></label>
+                <label class="lgf" style="flex: 0 1 220px"><span class="lgl">ประเภทโครงการ</span><select class="lgsel" value="{{ pfT }}" onChange="{{ onPfT }}"><option value="all">ทุกประเภท</option><template data-k="for" list="{{ pfTOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></template></select></label>
+                <label class="lgf" style="flex: 0 1 230px"><span class="lgl">รูปแบบแผน</span><select class="lgsel" value="{{ pfM }}" onChange="{{ onPfM }}"><option value="all">ทุกรูปแบบ</option><template data-k="for" list="{{ pfMOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></template></select></label>
                 <template data-k="if" value="{{ canEdit }}" hint-placeholder-val="{{ true }}"><span data-tour-a="l3" hidden></span><template data-k="if" value="{{ tm.l3.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.l3.cls }}" style="background: {{ tm.l3.bg }}" aria-label="คู่มือขั้นที่ {{ tm.l3.n }}">{{ tm.l3.n }}</span></template><button class="lgbtn" onClick="{{ openPForm }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFFFFF"></circle><path d="M12 7.5v9M7.5 12h9" stroke="#041F3F" stroke-width="2" stroke-linecap="round"></path></svg>สร้างโครงการ</button></template>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 16px">
                 <template data-k="for" list="{{ pList }}" as="p" hint-placeholder-count="2"><div class="ocard hv">
                   <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="idc">{{ p.id }}</span><span class="pill" style="background: {{ p.tvBg }}; color: {{ p.tvFg }}">{{ p.tvL }}</span><span class="pill" style="background: {{ p.stBg }}; color: {{ p.stFg }}">{{ p.stL }}</span></span>
+                  <span style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center" data-tour="{{ p.tourT }}"><span class="tyb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.tyIc }}"></path></svg>{{ p.tyL }}</span><span class="mob">{{ p.moL }}</span><template data-k="if" value="{{ p.sample }}" hint-placeholder-val="{{ false }}"><span class="smpl" style="margin-left: 0">ค่าตัวอย่าง</span></template></span>
                   <span style="display: flex; flex-direction: column; gap: 4px"><button onClick="{{ p.go }}" style="border: 0; background: transparent; padding: 0; text-align: left; font: inherit; font-size: 17px; font-weight: 600; color: #041F3F; cursor: pointer; line-height: 1.45">{{ p.name }}</button><span style="font-size: 13px; color: #5B6577">{{ p.org }} · {{ p.period }}</span></span>
                   <span style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; font-size: 13px; color: #5B6577"><span>ลดได้ เทียบเป้าโครงการ</span><span><strong style="color: #041F3F; font-weight: 600">{{ p.appr }}</strong> / {{ p.goalT }} tCO₂e ({{ p.gw }}%)</span></span><span style="height: 8px; border-radius: 999px; background: #EEF0F3; overflow: hidden; display: flex"><span style="width: {{ p.gw }}%; background: #0B9485; border-radius: 999px"></span></span></span>
                   <span class="mini"><span><small>งานคืบหน้า (ไม่ใช่ปริมาณที่ลดได้)</small><strong>{{ p.prog }}%</strong></span><span><small>มาตรการ</small><strong>{{ p.n }} รายการ</strong></span><span><small>แผนจำลอง</small><strong>{{ p.nPlans }} แผน</strong></span></span>
@@ -2310,10 +2561,45 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
   </template>
 
   <!-- ================= PROJECT FORM (ตามรูปแบบ dialog เดิม) ================= -->
+  <template data-k="if" value="{{ pChgOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="lgov" style="z-index: 120"><div class="lgback" onClick="{{ pChg.close }}"></div><div class="lgdlg" role="dialog" aria-modal="true" aria-label="{{ pChg.title }}" style="width: min(560px, calc(100vw - 32px))">
+      <div class="lgdh"><strong>{{ pChg.title }}</strong><button class="lgx" onClick="{{ pChg.close }}" aria-label="ปิด">✕</button></div>
+      <div class="lgdb" style="display: flex; flex-direction: column; gap: 14px">
+        <label class="lgff"><span>ประเภทโครงการ (ลดอะไร)</span><span class="lgsw"><select class="lgin" value="{{ pChg.ptype }}" onChange="{{ pChg.onT }}"><template data-k="for" list="{{ pChg.types }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></template></select></span></label>
+        <label class="lgff"><span>รูปแบบแผน (วางแผนแบบไหน)</span><span class="lgsw"><select class="lgin" value="{{ pChg.pmode }}" onChange="{{ pChg.onM }}"><template data-k="for" list="{{ pChg.modes }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></template></select></span></label>
+        <template data-k="if" value="{{ pChg.warn }}" hint-placeholder-val="{{ false }}"><div role="alert" class="gxwarn">{{ pChg.warnL }}</div></template>
+      </div>
+      <div class="lgdf"><button class="lgbtn2" onClick="{{ pChg.close }}">ยกเลิก</button><button class="lgbtn" onClick="{{ pChg.ok }}" disabled="{{ pChg.same }}">บันทึกและคำนวณใหม่</button></div>
+    </div></div>
+  </template>
   <template data-k="if" value="{{ pfOpen }}" hint-placeholder-val="{{ false }}">
-    <div class="lgov"><div class="lgback" onClick="{{ pf.close }}"></div><div class="lgdlg" role="dialog" aria-modal="true" aria-label="สร้างโครงการ" style="width: min(760px, calc(100vw - 32px))">
+    <div class="lgov"><div class="lgback" onClick="{{ pf.close }}"></div><div class="lgdlg" role="dialog" aria-modal="true" aria-label="สร้างโครงการ" style="width: min(920px, calc(100vw - 32px))">
       <div class="lgdh"><strong>สร้างโครงการ</strong><button class="lgx" onClick="{{ pf.close }}" aria-label="ปิด">✕</button></div>
       <div class="lgdb" style="display: flex; flex-direction: column; gap: 18px">
+        <ol class="pfst" aria-label="ขั้นตอนสร้างโครงการ" data-tour-a="f0"><template data-k="for" list="{{ pf.steps }}" as="x" hint-placeholder-count="3"><li><template data-k="if" value="{{ x.line }}" hint-placeholder-val="{{ true }}"><span class="ln" aria-hidden="true"></span></template><button onClick="{{ x.go }}" aria-current="{{ x.cur }}" disabled="{{ x.dis }}"><span class="nb" style="background: {{ x.nb }}">{{ x.n }}</span><span style="font-size: 14px; font-weight: {{ x.fw }}">{{ x.t }}</span><span style="font-size: 12px; color: #5B6577; text-align: center; line-height: 1.4">{{ x.sum }}</span></button></li></template></ol>
+        <template data-k="if" value="{{ pf.s1 }}" hint-placeholder-val="{{ true }}">
+          <div><strong style="font-size: 15px">ขั้นที่ 1 · ลดเรื่องอะไร</strong><p style="margin: 4px 0 0; font-size: 13px; color: #5B6577">ประเภทโครงการกำหนดกิจกรรมที่ผูกได้ คลังทางเลือกการลด ตัวชี้วัดเฉพาะเรื่อง และหลักฐานที่ต้องเก็บ · ตัวเลขคือการปล่อยจริง 12 เดือนล่าสุดของกิจกรรมที่เกี่ยวข้อง</p></div>
+          <div class="pfcards" role="radiogroup" aria-label="ประเภทโครงการ"><template data-k="for" list="{{ pf.tyCards }}" as="x" hint-placeholder-count="6"><button role="radio" aria-checked="{{ x.on }}" onClick="{{ x.pick }}" class="pfcard" style="border-color: {{ x.bd }}; background: {{ x.bg }}; opacity: {{ x.dim }}">
+            <span style="display: flex; gap: 10px; align-items: center"><span class="pfic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ x.ic }}"></path></svg></span><strong style="font-size: 15px; flex: 1">{{ x.l }}</strong></span>
+            <span style="font-size: 13px; color: #3A4352; line-height: 1.5">{{ x.d }}</span>
+            <span class="pill2" style="background: #EEF1F5; color: #3A4352; align-self: flex-start; white-space: normal">{{ x.sc }}</span>
+            <span style="font-size: 12px; color: #5B6577; line-height: 1.5">ตัวอย่าง: {{ x.ex }}</span>
+            <span style="font-size: 12px; color: #5B6577">ตัวชี้วัด: {{ x.kpi }}</span>
+            <span style="font-size: 13px; font-weight: 600; color: #1F6B55; margin-top: auto">{{ x.emL }}</span>
+          </button></template></div>
+        </template>
+        <template data-k="if" value="{{ pf.s2 }}" hint-placeholder-val="{{ false }}">
+          <div><strong style="font-size: 15px">ขั้นที่ 2 · วางแผนแบบไหน</strong><p style="margin: 4px 0 0; font-size: 13px; color: #5B6577">รูปแบบแผนกำหนดวิธีจัดชุดมาตรการ และหน้าตาแท็บแผนจำลอง · {{ pf.recL }} · เปลี่ยนภายหลังได้</p></div>
+          <div class="pfcards" role="radiogroup" aria-label="รูปแบบแผน"><template data-k="for" list="{{ pf.moCards }}" as="x" hint-placeholder-count="5"><button role="radio" aria-checked="{{ x.on }}" onClick="{{ x.pick }}" class="pfcard" style="border-color: {{ x.bd }}; background: {{ x.bg }}">
+            <span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 15px; flex: 1">{{ x.l }}</strong><template data-k="if" value="{{ x.rec }}" hint-placeholder-val="{{ false }}"><span class="pill2" style="background: #E3F5EF; color: #0B7A6D">แนะนำ</span></template></span>
+            <svg class="pfth" viewBox="0 0 96 44" aria-hidden="true"><path d="{{ x.th0 }}" stroke="#C9CFD8" stroke-width="2" stroke-dasharray="4 3" fill="none"></path><path d="{{ x.th1 }}" stroke="#0B9485" stroke-width="5" stroke-linecap="round" fill="none"></path><path d="{{ x.th2 }}" stroke="#041F3F" stroke-width="2" stroke-dasharray="3 3" fill="none"></path></svg>
+            <span style="font-size: 13px; color: #3A4352; line-height: 1.5">เหมาะกับ: {{ x.fit }}</span>
+            <span style="font-size: 12px; color: #5B6577; line-height: 1.5">กรอก: {{ x.need }}</span>
+          </button></template></div>
+        </template>
+        <template data-k="if" value="{{ pf.s3 }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tyb">{{ pf.tyL }}</span><span class="mob">{{ pf.moL }}</span></div>
+        <template data-k="if" value="{{ pf.tverHint }}" hint-placeholder-val="{{ false }}"><div class="gxinfo">{{ pf.tverHintL }}</div></template>
         <span style="font-size: 14px; color: #5B5B5B">ฟอร์มเดียวสำหรับทุกโครงการ · เลือกด้านล่างว่าจะยื่น T-VER หรือบันทึกในระบบอย่างเดียว</span>
         <div class="lgfg">
           <label class="lgff" style="grid-column: 1 / -1"><span>ชื่อโครงการ <span style="color: #D9453B">*</span></span><input class="lgin" data-pferr="name" aria-invalid="{{ pf.miss }}" style="border-color: {{ pf.nameBd }}" value="{{ pf.name }}" onInput="{{ pf.onName }}" placeholder="เช่น ประหยัดพลังงานสำนักงานใหญ่ 2027"><template data-k="if" value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><span class="ferr">กรอกชื่อโครงการ</span></template></label>
@@ -2333,8 +2619,9 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
         </fieldset>
         <template data-k="if" value="{{ pf.tver }}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 18px; background: #F7F7F7; border-radius: 4px; font-size: 13px; color: #0B7A6D; line-height: 1.7"><strong>หลังบันทึก:</strong> ① ระบบร่างรายงานแจ้งความประสงค์สำหรับยื่น อบก. ② ผู้ทวนสอบตรวจคำขอแล้วส่งต่อ อบก. ③ อบก. พิจารณาขึ้นทะเบียน ④ ผู้ทวนสอบเก็บข้อมูลปริมาณที่ลดได้จริง ⑤ รับรองคาร์บอนเครดิต</div></template>
         <template data-k="if" value="{{ pf.miss }}" hint-placeholder-val="{{ false }}"><div role="alert" class="errsum"><strong>ยังบันทึกไม่ได้ · ต้องแก้ 1 รายการ</strong><span>ชื่อโครงการ — กรอกชื่อโครงการ</span></div></template>
+        </template>
       </div>
-      <div class="lgdf"><button class="lgbtn2" onClick="{{ pf.close }}">ยกเลิก</button><button class="lgbtn" onClick="{{ pf.save }}">{{ pf.saveL }}</button></div>
+      <div class="lgdf"><button class="lgbtn2" onClick="{{ pf.close }}">ยกเลิก</button><span style="flex: 1"></span><template data-k="if" value="{{ pf.notS1 }}" hint-placeholder-val="{{ false }}"><button class="lgbtn2" onClick="{{ pf.back }}">‹ ย้อนกลับ</button></template><template data-k="if" value="{{ pf.notS3 }}" hint-placeholder-val="{{ true }}"><button class="lgbtn" onClick="{{ pf.next }}" disabled="{{ pf.noNext }}">ถัดไป ›</button></template><template data-k="if" value="{{ pf.s3 }}" hint-placeholder-val="{{ false }}"><button class="lgbtn" onClick="{{ pf.save }}">{{ pf.saveL }}</button></template></div>
     </div></div>
   </template>
 
@@ -2563,8 +2850,13 @@ class Component extends DCLogic {
       screen: 'dash', role: 'hq', demoOpen: false, flash: '', helpOpen: false, rAll: false, hAll: false, dTab: 'res',
       measures: this.seedMeasures(), emEdits: { 'EM-2605-E0201': { v: 2, d: 40, at: '20/11/2026 09:15', by: 'สุภาพร ร. (สาขาโล-คาร์บ)', note: 'แก้ตามใบแจ้งหนี้ฉบับแก้ไขของการไฟฟ้า' } },
       projects: [
-        { id: 'PJ-001', name: 'ประหยัดพลังงานสำนักงานใหญ่ 2026', org: 'สำนักงานใหญ่', owner: 'วิภา ส. (ฝ่ายอาคาร)', progress: 70, period: 'ม.ค.–ธ.ค. 2026', goalT: 4.5, goal: 'GS-001', tver: false, tverStep: 0, pOnly: [['งบประมาณโครงการ', '420,000 บาท'], ['ผู้รับเหมา', 'บริษัท ไลท์ติ้ง จำกัด (ตัวอย่าง)'], ['ค่าที่ปรึกษาโครงการ', '35,000 บาท']] },
-        { id: 'PJ-002', name: 'สาขาสีเขียว 2026', org: 'สาขาโล-คาร์บ', owner: 'สุภาพร ร. (สาขาโล-คาร์บ)', progress: 40, period: 'เม.ย. 2026 – มี.ค. 2027', goalT: 1.2, goal: 'GS-001', tver: true, tverStep: 2, pOnly: [['งบประมาณโครงการ', '180,000 บาท'], ['ผู้ประสานงานสาขา', '2 คน']] }
+        { id: 'PJ-001', name: 'ประหยัดพลังงานสำนักงานใหญ่ 2026', org: 'สำนักงานใหญ่', owner: 'วิภา ส. (ฝ่ายอาคาร)', progress: 70, period: 'ม.ค.–ธ.ค. 2026', goalT: 4.5, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'eff', pmode: 'goal', air: true, pOnly: [['งบประมาณโครงการ', '420,000 บาท'], ['ผู้รับเหมา', 'บริษัท ไลท์ติ้ง จำกัด (ตัวอย่าง)'], ['ค่าที่ปรึกษาโครงการ', '35,000 บาท']] },
+        { id: 'PJ-002', name: 'สาขาสีเขียว 2026', org: 'สาขาโล-คาร์บ', owner: 'สุภาพร ร. (สาขาโล-คาร์บ)', progress: 40, period: 'เม.ย. 2026 – มี.ค. 2027', goalT: 1.2, goal: 'GS-001', tver: true, tverStep: 2, ptype: 'eff', pmode: 'goal', air: true, pOnly: [['งบประมาณโครงการ', '180,000 บาท'], ['ผู้ประสานงานสาขา', '2 คน']] },
+        { id: 'PJ-003', name: 'เปลี่ยนรถส่วนกลางเป็น EV 2027–2029', org: 'สำนักงานใหญ่', owner: 'ฝ่ายธุรการ', progress: 0, period: 'ม.ค. 2027 – ธ.ค. 2029', goalT: 0, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'veh', pmode: 'phase', sample: true, srcIds: ['SRC-F-0101'], pOnly: [['งบประมาณโครงการ', '1,500,000 บาท (ค่าตัวอย่าง)'], ['ส่วนต่างราคารถ', '300,000 บาท/คัน (ค่าตัวอย่าง)']] },
+        { id: 'PJ-004', name: 'โซลาร์รูฟท็อปสาขา (นำร่อง → ขยาย 4 สาขา)', org: 'สาขานำร่อง', owner: 'กิตติ พ. (สาขานำร่อง)', progress: 30, period: 'มิ.ย. 2026 – ธ.ค. 2027', goalT: 0, goal: 'GS-002', goal2: 'GS-001', tver: true, tverStep: 1, ptype: 're', pmode: 'pilot', sample: true, srcIds: ['SRC-E-0301', 'SRC-E-0305'], pOnly: [['งบประมาณโครงการ', '1,650,000 บาท (ค่าตัวอย่าง)'], ['เป้าหมายที่เชื่อมเพิ่ม', 'GS-001']] },
+        { id: 'PJ-005', name: 'สำนักงานไร้กระดาษและลดขยะ 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายธุรการ', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: 'GS-004', tver: false, tverStep: 0, ptype: 'waste', pmode: 'budget', sample: true, budget: 80000, srcIds: [], pOnly: [['งบประมาณโครงการ', '80,000 บาท (ค่าตัวอย่าง)']] },
+        { id: 'PJ-006', name: 'ลดการเดินทางด้วยเครื่องบิน 30% ภายในปี 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายบุคคล', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: 'GS-004', tver: false, tverStep: 0, ptype: 'trav', pmode: 'goal', sample: true, srcIds: ['SRC-T-0101'], pOnly: [['งบประมาณโครงการ', '25,000 บาท (ค่าตัวอย่าง)']] },
+        { id: 'PJ-007', name: 'เปลี่ยนเป็น LED และตั้งเวลาปิดไฟทุกสาขา', org: 'สำนักงานใหญ่', orgsL: 'ทุกองค์กรย่อย', owner: 'ฝ่ายอาคาร', progress: 0, period: 'ม.ค. 2027 – ธ.ค. 2029', goalT: 0, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'eff', pmode: 'excl', sample: true, srcIds: ['SRC-E-0101', 'SRC-E-0201', 'SRC-E-0301'], pOnly: [['งบประมาณโครงการ', '60,000 บาท (ค่าตัวอย่าง)']] }
       ],
       selM: 'RM-01', mTab: 'res', drawer: null, wz: null, pk: null, lnk: null, addP: null, rv: null, xAT: [], rf: { tab: 'all', org: 'all', mid: 'all', page: 1 }, rsel: [], mrx: null, nra: null, rjx: null,
       fm: { q: '', org: 'all', tab: 'all', goal: 'all', sort: 'act', dir: 1, page: 1, size: 10 },
@@ -2576,6 +2868,7 @@ class Component extends DCLogic {
     };
     this.state.measures = this.finalizeSeeds(this.state.measures);
     this.state.closes = this.seedCloses(this.state.measures);
+    { const GS = this.genSeed(); this.state.projects = this.state.projects.map((x) => ({ ...x, evidSt: {}, ...(GS[x.id] ? { gen: GS[x.id] } : {}) })); const sim = { ...this.state.sim }; this.state.projects.forEach((x) => { if (!sim[x.id]) sim[x.id] = this.defSim(x); }); this.state.sim = sim; }
   }
 
   /* ---------------- reference data (mock) ---------------- */
@@ -2603,6 +2896,7 @@ class Component extends DCLogic {
       { id: 'SRC-E-0106', org: 'สำนักงานใหญ่', asset: 'จุดชาร์จ EV', group: 'พลังงาน', name: 'ไฟฟ้าจากระบบสายส่ง · ไฟชาร์จ EV', scope: 'Scope 2', unit: 'kWh', at: 'AT-0012 การใช้ไฟฟ้า (รายเดือน)', ef: EFG, base: 420, loc: 'ลานจอดอาคาร A (มิเตอร์แยก)', meter: 'gross', behind: [] },
       { id: 'SRC-E-0201', org: 'สาขาโล-คาร์บ', asset: 'อาคารสาขา', group: 'พลังงาน', name: 'ไฟฟ้าจากระบบสายส่ง · มิเตอร์สาขา', scope: 'Scope 2', unit: 'kWh', at: 'AT-0012 การใช้ไฟฟ้า (รายเดือน)', ef: EFG, base: 700, loc: 'อาคารสาขาโล-คาร์บ', meter: 'gross', behind: [] },
       { id: 'SRC-E-0301', org: 'สาขานำร่อง', asset: 'อาคารนำร่อง', group: 'พลังงาน', name: 'ไฟฟ้าจากระบบสายส่ง · มิเตอร์นำร่อง', scope: 'Scope 2', unit: 'kWh', at: 'AT-0012 การใช้ไฟฟ้า (รายเดือน)', ef: { code: 'EF-PILOT', ver: 'สมมติ v0 (รอยืนยัน)', val: 0.5, unit: 'kgCO₂e/kWh', valid: 'ยังไม่กำหนด', ref: 'ค่าสมมติสำหรับนำร่อง' }, base: 300, loc: 'อาคารนำร่อง', meter: 'gross', behind: [] },
+      { id: 'SRC-E-0305', org: 'สาขานำร่อง', asset: 'หลังคาสาขานำร่อง', group: 'พลังงาน', name: 'โซลาร์เซลล์ (พลังงานหมุนเวียน) · นำร่อง 10 kWp สาขานำร่อง', scope: 'Scope 2', unit: 'kWh', at: 'AT-0015 ไฟฟ้าพลังงานหมุนเวียน', re: true, loc: 'หลังคาสาขานำร่อง', ef: { code: 'RE-SELF', ver: '—', val: 0, unit: 'kgCO₂e/kWh', valid: '—', ref: 'ไฟฟ้าหมุนเวียน' }, base: 950 },
       { id: 'SRC-F-0101', org: 'สำนักงานใหญ่', asset: 'รถส่วนกลาง', group: 'เชื้อเพลิง', name: 'รถยนต์ กข 9886 · น้ำมันดีเซล', scope: 'Scope 1', unit: 'ลิตร', at: 'AT-0003 เชื้อเพลิงยานพาหนะ', ef: { code: 'TGO-EF-DSL-MOB', ver: 'v2024.1', val: 2.7406, unit: 'kgCO₂e/ลิตร', valid: '01/01/2024 – 31/12/2026', ref: 'TGO' }, base: 150 },
       { id: 'SRC-R-0101', org: 'สำนักงานใหญ่', asset: 'แอร์อาคาร A', group: 'สารทำความเย็น', name: 'สารทำความเย็นที่เติม · แอร์อาคาร A', scope: 'Scope 1', unit: 'กก.', at: 'AT-0021 สารทำความเย็นรั่วไหล', gas: 'R-32', ef: { code: 'GWP-R32', ver: 'IPCC AR5', val: 677, unit: 'kgCO₂e/กก.', valid: '—', ref: 'ค่าศักยภาพทำให้โลกร้อน (GWP) ของ R-32' }, base: 0 },
       { id: 'SRC-T-0101', org: 'สำนักงานใหญ่', asset: 'พนักงาน', group: 'การเดินทางเพื่อธุรกิจ', name: 'เครื่องบินภายในประเทศ', scope: 'Scope 3', unit: 'pkm', at: 'AT-0031 การเดินทางทางอากาศ', ef: { code: 'TGO-EF-AIR-DOM', ver: 'v2024.1', val: 0.1543, unit: 'kgCO₂e/pkm', valid: '01/01/2024 – 31/12/2026', ref: 'TGO' }, base: 3000 }
@@ -2618,6 +2912,7 @@ class Component extends DCLogic {
     if (s.id === 'SRC-E-0101') { if (ym === '2026-03') q *= 0.93; if (ym >= '2026-04') q *= (220 / 260) * 0.84; if (ym >= '2026-07') q *= 0.95; }
     if (s.id === 'SRC-E-0102') { if (ym >= '2026-04') q *= 220 / 260; }
     if (s.id === 'SRC-E-0105') { if (ym < '2026-07') return null; q = 600; }
+    if (s.id === 'SRC-E-0305') { const V = { '2026-07': 950, '2026-08': 955, '2026-09': 955, '2026-10': 960 }; return V[ym] === undefined ? null : V[ym]; }
     if (s.id === 'SRC-E-0201') { if (ym >= '2026-05') q *= 0.9; }
     if (s.id === 'SRC-E-0301') { if (ym === '2026-08') return null; if (ym >= '2026-06') q *= 0.85; }
     if (s.id === 'SRC-F-0101') { if (ym >= '2026-08') return 0; q = s.base * (1 + (((m * 7) % 5) - 2) * 0.03) * (ym === '2026-07' ? 0.55 : 1); }
@@ -2677,6 +2972,10 @@ class Component extends DCLogic {
       { id: 'RM-07', name: 'เปลี่ยนหลอด LED อาคาร B', org: 'สำนักงานใหญ่', type: 'A', start: '2027-02-01', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '20/11/2026 13:00', work: 'วางแผน', proj: null, goals: ['GS-001'],
         links: [L('SRC-E-0102')], bl: { st: 'draft' }, res: {}, nra: {}, sold: [],
         chg: null, exp: { basis: 'annual', before: 0.28, after: 0.17 }, fin: { capex: 12000, life: 10, opex: 0, save: 990 }, evid: [] }
+      ,{ id: 'RM-08', name: 'นำร่อง Solar rooftop 10 kWp สาขานำร่อง', org: 'สาขานำร่อง', type: 'solar', start: '2026-06-20', owner: 'กิตติ พ. (สาขานำร่อง)', by: 'กิตติ พ.', created: '01/06/2026 09:00', work: 'ดำเนินการแล้ว', proj: 'PJ-004', goals: ['GS-002', 'GS-001'],
+        links: [L('SRC-E-0305', { dir: 'RENEWABLE_GEN' })], bl: { st: 'na' },
+        res: { '2026-07': OK('ธนา ก.', '12/08/2026 09:40') }, nra: {}, sold: [],
+        chg: null, exp: { basis: 'annual', red: 6.4987, note: '10 kWp × 1,300 kWh/kWp/ปี × 0.4999 (ค่าตัวอย่าง)' }, fin: { capex: 300000, life: 25, opex: 3000, save: 54340 }, evid: ['ใบรับรองการติดตั้ง PV สาขานำร่อง.pdf'] }
     ].map((m) => ({ ...m, srcId: m.links[0].at }));
   }
   finalizeSeeds(ms) {
@@ -2705,7 +3004,155 @@ class Component extends DCLogic {
         plans: { A: { name: 'ปรับอุณหภูมิ + ลดชั่วโมง', opts: ['temp', 'hrs'], on: ['RM-03'] }, B: { name: 'เปลี่ยนเป็นอินเวอร์เตอร์', opts: ['inv'], on: ['RM-03'] } } }
     };
   }
+  PTYPES() {
+    const K = (S) => S.group === 'พลังงาน' && S.unit === 'kWh';
+    return [
+      { k: 'eff', l: 'ประสิทธิภาพพลังงาน', d: 'ลดการใช้ไฟฟ้าและพลังงานของอาคารและอุปกรณ์', sc: 'Scope 2 (บางส่วน Scope 1)', ic: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z', ex: ['เปลี่ยนหลอด LED', 'ติดเซนเซอร์แสงสว่าง', 'เปลี่ยนปั๊มน้ำ/มอเตอร์ประสิทธิภาพสูง', 'ตั้งเวลาปิดอุปกรณ์สำนักงาน'], kpi: 'kWh ที่ลด/ปี', grp: 'พลังงาน', of: (S) => K(S) && !S.re, kind: 'elec', tver: true, rec: 'goal',
+        evid: [['ค่ามิเตอร์ไฟฟ้ารายเดือน', 'รายเดือน'], ['ใบส่งมอบงานติดตั้ง', 'ครั้งเดียว'], ['รายการอุปกรณ์ก่อน–หลังเปลี่ยน', 'ครั้งเดียว']] },
+      { k: 're', l: 'พลังงานหมุนเวียน', d: 'ผลิตหรือซื้อไฟฟ้าหมุนเวียนแทนไฟจากระบบสายส่ง', sc: 'Scope 2', ic: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', ex: ['Solar rooftop', 'ซื้อไฟสะอาด UGT/REC (ระยะถัดไป · RE-SELF)', 'PPA'], kpi: 'kWh ที่ผลิต/ซื้อ · % ไฟฟ้าหมุนเวียน (GS-002)', grp: 'พลังงาน', of: (S) => K(S), kind: 'elec', tver: true, rec: 'pilot',
+        evid: [['ค่ามิเตอร์อินเวอร์เตอร์ (kWh ที่ผลิต)', 'รายเดือน'], ['ใบรับรองการติดตั้งระบบ', 'ครั้งเดียว'], ['ใบรับรองไฟฟ้าหมุนเวียน (ถ้าซื้อ)', 'รายปี']] },
+      { k: 'veh', l: 'ยานพาหนะและเชื้อเพลิง', d: 'ลดหรือเปลี่ยนเชื้อเพลิงของรถและเครื่องจักร', sc: 'Scope 1 (มีผล Scope 2 เมื่อเป็น EV)', ic: 'M5 17h14M3 17v-5l2-5h14l2 5v5M7 17v2M17 17v2M6.5 13h.01M17.5 13h.01', ex: ['เปลี่ยนรถเป็น EV', 'ไฮบริด', 'ใช้ไบโอดีเซล B20', 'วางแผนเส้นทาง', 'อบรมขับขี่ประหยัด'], kpi: 'ลิตรที่ลด · จำนวนคันที่เปลี่ยน', grp: 'เชื้อเพลิง', of: (S) => S.group === 'เชื้อเพลิง', kind: 'fuel', tver: true, rec: 'phase',
+        evid: [['ใบเสร็จน้ำมัน', 'รายเดือน'], ['เลขไมล์', 'รายเดือน'], ['ค่าไฟชาร์จ (ถ้าเป็น EV)', 'รายเดือน'], ['เอกสารซื้อหรือเช่ารถ', 'ครั้งเดียว']] },
+      { k: 'trav', l: 'การเดินทางและพฤติกรรม', d: 'ลดการเดินทางเพื่อธุรกิจและการเดินทางของพนักงาน', sc: 'Scope 3', ic: 'M3 12l18-7-7 18-2-8z', ex: ['ประชุมออนไลน์แทนบิน', 'เปลี่ยนไปรถไฟ', 'รถรับส่งพนักงาน', 'ทำงานที่บ้านบางวัน'], kpi: 'เที่ยวบินที่ลด · pkm ที่ลด', grp: 'การเดินทางเพื่อธุรกิจ', of: (S) => S.group === 'การเดินทางเพื่อธุรกิจ', kind: 'flight', tver: false, rec: 'goal',
+        evid: [['รายงานเบิกค่าเดินทาง', 'รายเดือน'], ['ข้อมูลจากระบบจองตั๋ว', 'รายเดือน'], ['นโยบายการเดินทาง', 'ครั้งเดียว']] },
+      { k: 'waste', l: 'ของเสียและทรัพยากร', d: 'ลดขยะฝังกลบ กระดาษ และพลาสติก', sc: 'Scope 3 หมวด 5 (กระดาษ หมวด 1)', ic: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6', ex: ['คัดแยกรีไซเคิล', 'หมักเศษอาหาร', 'เอกสารอิเล็กทรอนิกส์', 'ลดพลาสติกใช้ครั้งเดียว'], kpi: 'kg ที่ลดการฝังกลบ · รีมกระดาษที่ลด', grp: 'ของเสีย', of: (S) => S.group === 'ของเสีย', kind: 'waste', tver: true, rec: 'budget',
+        evid: [['ใบชั่งน้ำหนักขยะ', 'รายเดือน'], ['ใบรับซื้อรีไซเคิล', 'รายเดือน'], ['ใบสั่งซื้อกระดาษ', 'รายเดือน']] },
+      { k: 'custom', l: 'กำหนดเอง', d: 'เลือกกิจกรรมจากเมนูการปล่อยเองได้ทุกขอบเขต', sc: 'ทุกขอบเขต', ic: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4', ex: ['ลดปริมาณ', 'ใช้ตัวคูณการปล่อยที่ต่ำลง', 'ย้ายกิจกรรม', 'ประมาณการทางวิศวกรรม'], kpi: 'ปริมาณกิจกรรมที่ลด', grp: 'all', of: () => true, kind: 'any', tver: false, rec: null,
+        evid: [['ข้อมูลกิจกรรมก่อน–หลัง', 'รายเดือน'], ['เอกสารประกอบมาตรการ', 'ครั้งเดียว']] }
+    ];
+  }
+  PMODES() {
+    return [
+      { k: 'goal', l: 'ตามเป้าหมาย', fit: 'รู้ว่าต้องลดกี่ตัน', need: 'เป้าลด tCO₂e/ปี หรือ % จากฐาน', th: ['M6 38H90', 'M14 38V26M30 38V20M46 38V14M62 38V10', 'M6 9H90'] },
+      { k: 'budget', l: 'ตามงบประมาณ', fit: 'มีงบจำกัด อยากได้ผลมากที่สุด', need: 'งบลงทุน (บาท)', th: ['M6 38H90', 'M18 38V24M34 38V18M50 38V22M66 38V16', 'M6 12H90'] },
+      { k: 'phase', l: 'ทยอยทำเป็นระยะ', fit: 'งานใหญ่ที่ต้องแบ่งงบหลายปี', need: 'ปีเริ่ม–ปีจบ และจำนวนหน่วยที่ทำแต่ละปี', th: ['M6 10H90', 'M6 10H26V18H46V27H66V34H90', 'M6 10L90 30'] },
+      { k: 'pilot', l: 'นำร่องแล้วขยายผล', fit: 'ไม่แน่ใจว่าได้ผลจริงแค่ไหน อยากลองจุดเดียวก่อน', need: 'จุดนำร่อง จุดที่จะขยาย และเกณฑ์ตัดสินใจขยาย', th: ['M6 38H90', 'M14 38V30', 'M34 38V16M50 38V20M66 38V12M82 38V18'] },
+      { k: 'excl', l: 'เทียบทางเลือกที่ต้องเลือกอย่างเดียว', fit: 'มีทางเลือกที่ทำพร้อมกันไม่ได้ เช่น EV หรือไฮบริด', need: 'กลุ่มทางเลือก (เลือกได้ 1 ในกลุ่ม)', th: ['M6 24H90', 'M6 36L90 8', 'M6 30L90 16'] }
+    ];
+  }
+  // คลังตัวคูณการปล่อย: ดึงจากกิจกรรมในระบบ · ค่าที่ยังไม่มีคืน null แล้วแสดง “รอค่า EF” โดยไม่คำนวณ
+  EFLIB() {
+    const SM = this.srcMap(); const pick = (id) => { const S = SM[id]; return S ? { ...S.ef } : null; };
+    return { grid: { l: 'ไฟฟ้าระบบสายส่ง', unit: 'kWh', ef: this.gridEF() }, diesel: { l: 'น้ำมันดีเซล (ยานพาหนะ)', unit: 'ลิตร', ef: pick('SRC-F-0101') }, flight: { l: 'เครื่องบินภายในประเทศ', unit: 'pkm', ef: pick('SRC-T-0101') },
+      rail: { l: 'รถไฟ', unit: 'pkm', ef: null }, bus: { l: 'รถโดยสาร/รถรับส่ง', unit: 'pkm', ef: null }, b20: { l: 'ไบโอดีเซล B20', unit: 'ลิตร', ef: null },
+      landfill: { l: 'ขยะทั่วไปฝังกลบ', unit: 'kg', ef: null }, compost: { l: 'การหมักเศษอาหาร', unit: 'kg', ef: null }, paper: { l: 'กระดาษ A4', unit: 'รีม', ef: null }, pet: { l: 'ขวดพลาสติก PET', unit: 'ขวด', ef: null } };
+  }
+  efOf(key) { if (key && key.startsWith('src:')) { const S = this.srcMap()[key.slice(4)]; return S ? { l: S.name, unit: S.unit, ef: S.re ? null : S.ef } : { l: key, ef: null }; } return this.EFLIB()[key] || { l: key, ef: null }; }
+  // โครงการตัวอย่าง PJ-003 ถึง PJ-007 (ค่าตัวอย่างทั้งหมด)
+  genSeed() {
+    const flight = this.emBase().filter((r) => r.srcId === 'SRC-T-0101' && r.ym > '2025-10' && r.ym <= '2026-10').reduce((a, r) => a + r.qty, 0);
+    return {
+      'PJ-003': { bases: { dsl: { l: 'น้ำมันดีเซลรถส่วนกลาง 5 คัน (15,000 กม./คัน/ปี · 11 กม./ลิตร)', unit: 'ลิตร', qty: 5 * 15000 / 11, efKey: 'diesel', scope: 'Scope 1', price: 32, units: 5, unitL: 'คัน' } },
+        opts: [{ id: 'ev', l: 'เปลี่ยนเป็นรถไฟฟ้า (EV)', perUnit: true, capex: 300000, life: 10, rate: [{ b: 'dsl', r: 0.2 }], extra: [{ l: 'ไฟชาร์จรถ EV (0.18 kWh/กม.)', efKey: 'grid', scope: 'Scope 2', qty: 15000 * 0.18, unit: 'kWh', price: 4.18 }] }],
+        phase: { y0: 2027, y1: 2029, steps: [{ y: 2027, opt: 'ev', n: 1 }, { y: 2028, opt: 'ev', n: 2 }, { y: 2029, opt: 'ev', n: 2 }] },
+        note: 'ปี 2027 ทำต่อจาก RM-06 ที่เปลี่ยนไปแล้ว 1 คัน', solarHint: 'PJ-004' },
+      'PJ-004': { bases: { kwh: { l: 'ไฟฟ้าจากระบบสายส่ง ทุกองค์กรย่อย 12 เดือนล่าสุด', unit: 'kWh', qty: this.emBase().filter((r) => { const S = this.srcMap()[r.srcId]; return S && S.unit === 'kWh' && S.group === 'พลังงาน' && !S.re && r.ym > '2025-10' && r.ym <= '2026-10'; }).reduce((a, r) => a + r.qty, 0), efKey: 'grid', scope: 'Scope 2', price: 4.18 } },
+        opts: [{ id: 'pv', l: 'Solar rooftop 10 kWp (1,300 kWh/kWp/ปี)', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }, { id: 'ugt', l: 'ซื้อไฟสะอาด UGT/REC', next: true }],
+        pilot: { site: 'สาขานำร่อง', kwp: 10, mid: 'RM-08', pct: 80, months: 3, sites: [{ n: 'สาขาโล-คาร์บ', kwp: 12, real: true, on: true }, { n: 'สาขาสมมติ ก (ค่าตัวอย่าง)', kwp: 8, on: true }, { n: 'สาขาสมมติ ข (ค่าตัวอย่าง)', kwp: 15, on: true }, { n: 'สาขาสมมติ ค (ค่าตัวอย่าง)', kwp: 10, on: true }] } },
+      'PJ-005': { bases: { lf: { l: 'ขยะทั่วไปส่งฝังกลบ (300 kg/เดือน × 80%)', unit: 'kg', qty: 300 * 12 * 0.8, efKey: 'landfill', scope: 'Scope 3', price: 0 }, paper: { l: 'กระดาษ A4', unit: 'รีม', qty: 1200, efKey: 'paper', scope: 'Scope 3', price: 120 }, pet: { l: 'ขวดน้ำพลาสติกในห้องประชุม', unit: 'ขวด', qty: 6000, efKey: 'pet', scope: 'Scope 3', price: 7 } },
+        opts: [{ id: 'rec', l: 'คัดแยกรีไซเคิล', capex: 8000, life: 5, rate: [{ b: 'lf', r: 0.3 }] }, { id: 'cmp', l: 'หมักเศษอาหาร', capex: 35000, life: 7, rate: [{ b: 'lf', r: 0.4 }], extra: [{ l: 'การหมักเศษอาหาร', efKey: 'compost', scope: 'Scope 3', qty: 300 * 12 * 0.8 * 0.4, unit: 'kg', price: 0 }] },
+          { id: 'edoc', l: 'เอกสารอิเล็กทรอนิกส์', capex: 45000, life: 5, rate: [{ b: 'paper', r: 0.5 }] }, { id: 'pet', l: 'เลิกขวดพลาสติกในห้องประชุม (ตู้กดน้ำ)', capex: 12000, life: 5, rate: [{ b: 'pet', r: 1 }] }],
+        budget: 80000 },
+      'PJ-006': { bases: { fl: { l: 'การเดินทางด้วยเครื่องบิน 12 เดือนล่าสุด (ไป-กลับ 24 เที่ยว/ปี)', unit: 'pkm', qty: flight, efKey: 'flight', scope: 'Scope 3', perTrip: flight / 24, trips: 24, tripCost: 6500 } },
+        opts: [{ id: 'online', l: 'ประชุมออนไลน์แทน (ห้องประชุม)', capex: 25000, life: 5, rate: [{ b: 'fl', r: 0.25 }] }, { id: 'rail', l: 'เปลี่ยนเส้นทางใกล้เป็นรถไฟ', capex: 0, life: 1, rate: [{ b: 'fl', r: 0.15 }], extra: [{ l: 'เดินทางด้วยรถไฟแทน', efKey: 'rail', scope: 'Scope 3', qtyFromRate: 'fl', unit: 'pkm', priceTrip: 3500 }] },
+          { id: 'combine', l: 'รวมทริป', capex: 0, life: 1, rate: [{ b: 'fl', r: 0.15 }] }],
+        goal: { kind: 'pct', v: 30 } },
+      'PJ-007': { bases: { lt: { l: 'หลอดฟลูออเรสเซนต์ 36 W รวม 180 หลอด · 10 ชม./วัน · 260 วัน', unit: 'kWh', qty: 180 * 36 * 10 * 260 / 1000, efKey: 'grid', scope: 'Scope 2', price: 4.18 } },
+        opts: [{ id: 'a', l: 'ก) เปลี่ยน LED ทั้งหมดทีเดียว', capex: 180 * 150, life: 10, rate: [{ b: 'lt', r: 0.5 }] }, { id: 'b', l: 'ข) เปลี่ยน LED + เซนเซอร์ในห้องประชุม/ห้องน้ำ', capex: 180 * 150 + 20 * 1200, life: 10, rate: [{ b: 'lt', r: 0.5 }, { b: 'lt', r: 0.075 }] },
+          { id: 'c', l: 'ค) เปลี่ยนเฉพาะหลอดที่เสียตามรอบ (ครบใน 3 ปี)', capex: 0, life: 10, rate: [{ b: 'lt', r: 0.5 }], ramp: [1 / 3, 2 / 3, 1] }],
+        excl: { sel: 'a' } }
+    };
+  }
+  // คลังทางเลือกตามประเภท สำหรับโครงการที่สร้างใหม่ (อัตราและราคาเป็นค่าตัวอย่าง)
+  genLib(kind) {
+    return ({
+      elec: [['ac', 'ปรับปรุงแอร์เดิม (อินเวอร์เตอร์ · ตั้งเวลา · ปรับอุณหภูมิ)', 0.12, 112000], ['led', 'เปลี่ยนหลอด LED', 0.1, 60000], ['sensor', 'ติดเซนเซอร์แสงสว่าง', 0.03, 20000], ['motor', 'เปลี่ยนปั๊มน้ำ/มอเตอร์ประสิทธิภาพสูง', 0.08, 90000], ['timer', 'ตั้งเวลาปิดอุปกรณ์สำนักงาน', 0.05, 5000]],
+      fuel: [['ev', 'เปลี่ยนรถเป็น EV', 0.2, 300000, 'ev'], ['hyb', 'เปลี่ยนเป็นไฮบริด', 0.3, 150000], ['b20', 'ใช้ไบโอดีเซล B20', 0.2, 0, 'b20'], ['route', 'วางแผนเส้นทาง', 0.08, 10000], ['eco', 'อบรมขับขี่ประหยัด', 0.05, 15000]],
+      flight: [['online', 'ประชุมออนไลน์แทนบิน', 0.25, 25000], ['rail', 'เปลี่ยนไปรถไฟ', 0.15, 0, 'rail'], ['shuttle', 'รถรับส่งพนักงาน', 0.1, 0, 'bus'], ['wfh', 'ทำงานที่บ้านบางวัน', 0.05, 0]],
+      any: [['less', 'ลดปริมาณ', 0.1, 20000], ['move', 'ย้ายกิจกรรม', 0.1, 30000], ['eng', 'ประมาณการทางวิศวกรรม', 0.05, 10000]]
+    })[kind] || [];
+  }
+  genDefault(ptype, pmode, p, c) {
+    const T = this.PTYPES().find((x) => x.k === ptype) || this.PTYPES()[5]; const SM = this.srcMap(); const em = (c && c.em) || this.emCur(this.state.emEdits);
+    const ids = (p.srcIds || []).filter((id) => SM[id] && T.of(SM[id])); const bases = {};
+    ids.forEach((id) => { const S = SM[id]; const q = em.filter((r) => r.srcId === id && r.ym > '2025-10' && r.ym <= '2026-10').reduce((a, r) => a + r.qty, 0); bases[id] = { l: S.name, unit: S.unit, qty: q, efKey: 'src:' + id, scope: S.scope, price: S.unit === 'kWh' ? 4.18 : (S.unit === 'ลิตร' ? 32 : 0), org: S.org }; });
+    const bk = Object.keys(bases);
+    let opts = [];
+    if (ptype === 're') opts = [{ id: 'pv', l: 'Solar rooftop', yld: 1300, capexKwp: 30000, life: 25, kwp: 10 }, { id: 'ppa', l: 'PPA (สัญญาซื้อไฟหมุนเวียน)', capex: 0, life: 1, rate: bk.map((b) => ({ b, r: 0.3 })) }, { id: 'ugt', l: 'ซื้อไฟสะอาด UGT/REC', next: true }];
+    else opts = this.genLib(T.kind).map(([id, l, r, capex, ef]) => ({ id, l, capex, life: id === 'ev' ? 10 : 5, perUnit: id === 'ev', rate: bk.map((b) => ({ b, r })), extra: ef === 'ev' ? bk.map((b) => ({ l: 'ไฟชาร์จรถ EV', efKey: 'grid', scope: 'Scope 2', qtyPerL: 11 * 0.18, from: b, unit: 'kWh', price: 4.18 })) : (ef ? bk.map((b) => ({ l: this.efOf(ef).l, efKey: ef, scope: SM[b].scope, qtyFromRate: b, unit: SM[b].unit })) : []) }));
+    const y0 = +((p.period || '').match(/(20\d\d)/) || [0, 2027])[1]; const y1 = Math.max(y0 + 2, +(((p.period || '').match(/(20\d\d)(?!.*20\d\d)/) || [0, y0 + 2])[1]));
+    const g = { bases, opts, goal: { kind: p.goalT ? 't' : 'pct', v: p.goalT || 20 }, budget: p.budget || 100000, excl: { sel: (opts.find((o) => !o.next) || {}).id || '' } };
+    if (pmode === 'phase') g.phase = { y0, y1, steps: opts.filter((o) => !o.next && !o.yld).slice(0, y1 - y0 + 1).map((o, i) => ({ y: y0 + i, opt: o.id, n: 1 })) };
+    if (pmode === 'pilot') { const others = this.ORGS().filter((o) => o !== p.org); g.pilot = { site: p.org, kwp: 10, mid: (this.state.measures.find((m) => m.proj === p.id) || {}).id || null, pct: 80, months: 3, sites: others.map((n) => ({ n, kwp: 10, real: true, on: true })) }; }
+    return g;
+  }
+  // ประเมินชุดทางเลือก: รวมบนฐานเดียวกันด้วยสูตรคูณ ฐาน × Π(1 − r) · แยกผลตาม scope · ถ้าไม่มี EF ที่ต้องใช้ → red = null (รอค่า EF)
+  genEval(G, picks) {
+    const keep = {}; Object.keys(G.bases).forEach((b) => { keep[b] = 1; }); const extras = []; let capex = 0, ann = 0, fixedSave = 0; const ids = [];
+    const gens = [];
+    picks.forEach((pk) => { const o = G.opts.find((x) => x.id === pk.id); if (!o || o.next) return; const n = pk.n === undefined ? 1 : pk.n; const fr = pk.fr === undefined ? 1 : pk.fr; if (n <= 0) return; ids.push(o.id);
+      if (o.yld) { const kwp = (pk.kwp || o.kwp || 10) * n; gens.push(kwp * o.yld * fr); const cx = kwp * (o.capexKwp || 0); capex += cx; ann += cx / (o.life || 1); return; }
+      (o.rate || []).forEach((x) => { const rr = Math.min(1, x.r * (o.perUnit ? n : 1)) * fr; keep[x.b] = (keep[x.b] === undefined ? 1 : keep[x.b]) * (1 - rr); });
+      (o.extra || []).forEach((x) => extras.push({ x, n: o.perUnit ? n : 1, fr, o }));
+      const cx = (o.capex || 0) * (o.perUnit ? n : 1); capex += cx; ann += cx / (o.life || 1); });
+    const byScope = {}; const pend = new Set(); let known = true; const red = {}; let save = 0;
+    const add = (sc, kg) => { byScope[sc] = (byScope[sc] || 0) + kg; };
+    Object.keys(G.bases).forEach((b) => { const B = G.bases[b]; const q = B.qty * (1 - keep[b]); red[b] = q; if (q <= 0) return; const E = this.efOf(B.efKey); if (!E.ef) { known = false; pend.add(E.l); } else add(B.scope, q * E.ef.val); save += q * (B.price || 0); if (B.tripCost) save += q / B.perTrip * B.tripCost; });
+    gens.forEach((g) => { const E = this.efOf('grid'); if (!E.ef) { known = false; pend.add(E.l); } else add('Scope 2', g * E.ef.val); save += g * 4.18; red.gen = (red.gen || 0) + g; });
+    extras.forEach(({ x, n, fr, o }) => { let q = 0;
+      if (x.qty !== undefined) q = x.qty * n * fr;
+      else if (x.qtyFromRate) { const B = G.bases[x.qtyFromRate]; const sh = (o.rate || []).find((r) => r.b === x.qtyFromRate); q = B.qty * (sh ? sh.r : 0) * fr; }
+      else if (x.qtyPerL && x.from) { const B = G.bases[x.from]; const sh = (o.rate || []).find((r) => r.b === x.from); q = B.qty * Math.min(1, (sh ? sh.r : 0) * n) * fr * x.qtyPerL; }
+      if (!(q > 0)) return; const E = this.efOf(x.efKey); if (!E.ef) { known = false; pend.add(E.l); } else add(x.scope, -q * E.ef.val); save -= q * (x.price || 0);
+      if (x.priceTrip && x.qtyFromRate && G.bases[x.qtyFromRate].perTrip) save -= q / G.bases[x.qtyFromRate].perTrip * x.priceTrip; });
+    const kg = Object.values(byScope).reduce((a, v) => a + v, 0);
+    return { ids, red: known ? kg / 1000 : null, part: kg / 1000, byScope, pend: [...pend], capex, save, ann: ann - save, cpt: known && kg > 0 ? (ann - save) / (kg / 1000) : null, pb: capex <= 0 ? 0 : (save > 0 ? capex / save : null), qty: red };
+  }
+  scopeL(ev) { const sc = Object.keys(ev.byScope).sort(); if (sc.length < 2 || !sc.some((k) => ev.byScope[k] < 0)) return ''; return sc.map((k) => (ev.byScope[k] >= 0 ? 'ลด ' : 'เพิ่ม ') + k + ' ' + this.f(Math.abs(ev.byScope[k]) / 1000, 2)).join(' · ') + ' · สุทธิ ' + (ev.red === null ? 'รอค่า EF' : this.f(ev.red, 2)) + ' tCO₂e/ปี'; }
+  // ===== config ของประเภท “ประสิทธิภาพพลังงาน · แอร์” (ข้อมูลฐาน สูตรฐาน ทางเลือก ตัวคูณ ราคา อายุ) · เครื่องคำนวณขั้น 1–3 ใช้ร่วมกับทุกประเภท
+  airType(B, O, meter, EF) {
+    const A0 = B.seer > 0 ? B.n * B.btu * B.h * B.d / (B.seer * 1000) : 0;
+    const kOf = () => Math.min(O.btu.k, B.n);
+    const fac = {
+      inv: () => (O.inv.seer > 0 ? B.seer / O.inv.seer : 1),
+      btu: () => (B.n * B.btu > 0 ? (B.n * B.btu - kOf() * (B.btu - O.btu.btu)) / (B.n * B.btu) : 1),
+      hrs: () => (B.h > 0 ? O.hrs.h / B.h : 1),
+      temp: () => Math.max(0, 1 - O.temp.pct / 100 * (O.temp.t - B.temp)),
+      half: () => (B.n > 0 ? Math.min(O.half.m, B.n) / B.n : 1)
+    };
+    const capexOf = { inv: () => B.n * O.inv.cost, btu: () => kOf() * O.btu.cost, hrs: () => B.n * O.hrs.cost, temp: () => 0, half: () => B.n * O.half.cost, solar: () => O.solar.kwp * O.solar.cost };
+    const opexOf = { solar: () => 0.01 * O.solar.kwp * O.solar.cost };
+    const lifeOf = { inv: 10, btu: 10, hrs: 5, temp: 10, half: 5, solar: 25 };
+    const evalSet = (keys) => {
+      const has = (k) => keys.includes(k);
+      let f = 1; ['inv', 'btu', 'hrs', 'temp'].forEach((k) => { if (has(k)) f *= fac[k](); });
+      let acAfter = A0 * f; let fan = 0;
+      if (has('half')) { acAfter *= fac.half(); fan = B.n * O.half.fanW * (has('hrs') ? O.hrs.h : B.h) * B.d / 1000; }
+      const acRed = A0 - acAfter - fan;
+      const gen = has('solar') ? O.solar.kwp * O.solar.yld : 0;
+      const solRed = Math.max(0, Math.min(gen, meter - Math.max(0, acRed)));
+      const kwh = acRed + solRed;
+      const capex = keys.reduce((a, k) => a + capexOf[k](), 0);
+      const opex = keys.reduce((a, k) => a + (opexOf[k] ? opexOf[k]() : 0), 0);
+      const life = capex > 0 ? keys.reduce((a, k) => a + capexOf[k]() * lifeOf[k], 0) / capex : (keys.length ? Math.max(...keys.map((k) => lifeOf[k])) : 1);
+      return { kwh, t: kwh * EF / 1000, capex, opex, save: kwh * B.tariff, life };
+    };
+    const DEF = [
+      { k: 'inv', t: 'เปลี่ยนเป็นแอร์อินเวอร์เตอร์', d: 'เปลี่ยนทุกเครื่องเป็นรุ่นอินเวอร์เตอร์ ค่า SEER สูงขึ้น', ip: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9', f: [['seer', 'SEER ใหม่', '', 0.5], ['cost', 'ราคา/เครื่อง', 'บาท', 1000]], fx: 'สูตร: kWh แอร์ × SEER เดิม ÷ SEER ใหม่', chg: () => 'SEER ' + this.f(B.seer, 1) + ' → ' + this.f(O.inv.seer, 1) },
+      { k: 'btu', t: 'ลดขนาด BTU ให้พอดีห้อง', d: 'เปลี่ยนบางเครื่องที่ใหญ่เกินห้องเป็น BTU ที่เล็กลง', ip: 'M4 5h16v9H4zM8 19h8M7.5 9.5h5', f: [['k', 'เครื่องที่เปลี่ยน', 'เครื่อง', 1], ['btu', 'BTU ใหม่', 'BTU', 1000], ['cost', 'ราคา/เครื่อง', 'บาท', 1000]], fx: 'สูตร: kWh แอร์ × BTU รวมหลังเปลี่ยน ÷ BTU รวมเดิม', warn: 'ใช้ได้เฉพาะห้องที่แอร์ใหญ่เกินภาระความร้อนจริง ถ้า BTU ไม่พอ เครื่องจะทำงานตลอดและอาจไม่ประหยัด · ตรวจขนาดห้องก่อน', chg: () => kOf() + ' เครื่อง ' + this.f(B.btu, 0) + ' → ' + this.f(O.btu.btu, 0) + ' BTU' },
+      { k: 'hrs', t: 'ลดชั่วโมงเปิดแอร์', d: 'ตั้งเวลาเปิด–ปิดให้ตรงกับเวลาใช้งานจริง', ip: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2', f: [['h', 'ชม./วัน ใหม่', 'ชม.', 0.5], ['cost', 'ตัวตั้งเวลา/เครื่อง', 'บาท', 500]], fx: 'สูตร: kWh แอร์ × ชม.ใหม่ ÷ ชม.เดิม', chg: () => this.f(B.h, 1) + ' → ' + this.f(O.hrs.h, 1) + ' ชม./วัน' },
+      { k: 'temp', t: 'ปรับอุณหภูมิให้สูงขึ้น', d: 'ตั้งอุณหภูมิสูงขึ้น ไม่ต้องลงทุน', ip: 'M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0zM12 10v6', f: [['t', 'อุณหภูมิใหม่', '°C', 0.5], ['pct', 'ประหยัดต่อ 1°C', '%', 1]], fx: 'สูตร: kWh แอร์ × (1 − % ต่อองศา × องศาที่เพิ่ม) · % ต่อองศาเป็นค่าสมมติ รอยืนยัน', chg: () => this.f(B.temp, 1) + ' → ' + this.f(O.temp.t, 1) + ' °C' },
+      { k: 'half', t: 'เปิดแอร์บางเครื่อง + ใช้พัดลม', d: 'เปิดแอร์น้อยลง แล้วใช้พัดลมช่วย · คิดไฟพัดลมเพิ่มด้วย', ip: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM12 10c0-4 1-7 4-7M14 12c4 0 7 1 7 4M12 14c0 4-1 7-4 7M10 12c-4 0-7-1-7-4', f: [['m', 'แอร์ที่ยังเปิด', 'เครื่อง', 1], ['fanW', 'พัดลม', 'W/ตัว', 5], ['cost', 'ราคาพัดลม/ตัว', 'บาท', 100]], fx: 'สูตร: kWh แอร์ × เครื่องที่เปิด ÷ ทั้งหมด + ไฟพัดลม (1 ตัวต่อแอร์ 1 เครื่อง)', chg: () => 'เปิด ' + Math.min(O.half.m, B.n) + ' จาก ' + B.n + ' เครื่อง + พัดลม' },
+      { k: 'solar', t: 'ติดโซลาร์รูฟท็อปเพิ่ม', d: 'เปลี่ยนไฟจากระบบสายส่งเป็นไฟโซลาร์ที่ผลิตใช้เอง', ip: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', f: [['kwp', 'ขนาดระบบ', 'kWp', 0.5], ['yld', 'ผลิตไฟได้', 'kWh/kWp/ปี', 50], ['cost', 'ราคา/kWp', 'บาท', 1000]], fx: 'สูตร: kWp × kWh ต่อ kWp ต่อปี (ไม่เกินไฟที่ใช้จริง) · ค่าบำรุงรักษา 1% ของเงินลงทุน/ปี', chg: () => this.f(O.solar.kwp, 1) + ' kWp' }
+    ];
+    const fields = [['n', 'จำนวนแอร์', 'เครื่อง', 1], ['btu', 'ขนาด', 'BTU/ชม.', 1000], ['seer', 'ประสิทธิภาพ (SEER)', '', 0.5], ['h', 'เปิดต่อวัน', 'ชม.', 0.5], ['d', 'วันทำการต่อปี', 'วัน', 1], ['temp', 'อุณหภูมิที่ตั้ง', '°C', 0.5], ['tariff', 'ค่าไฟเฉลี่ย', 'บาท/kWh', 0.01]];
+    return { A0, kOf, fac, capexOf, opexOf, lifeOf, evalSet, DEF, fields };
+  }
   defSim(p) {
+    if (p.gen && !p.air) { const ids = p.gen.opts.filter((o) => !o.next).map((o) => o.id); return { gen: true, cmp: ids.slice(0, 4), picks: null, cur: 'A', cmpP: ['A'], plans: { A: { name: 'แผนแรก', opts: ids.slice(0, 1), on: [] } } }; }
+    return this.defSimAir(p);
+  }
+  defSimAir(p) {
     const src = this.srcs().find((x) => x.org === p.org && x.group === 'พลังงาน' && x.unit === 'kWh' && !x.re) || this.srcs()[0];
     return { src: src.id, room: src.asset, b: { n: 3, btu: 12000, seer: 11, h: 8, d: 250, temp: 25, tariff: 4.18 }, o: this.simO({ half: { m: 1, fanW: 45, cost: 1500 }, btu: { k: 1, btu: 9000, cost: 15000 } }), cmp: ['inv', 'hrs', 'temp', 'half'], cur: 'A', cmpP: ['A'], plans: { A: { name: 'แผนแรก', opts: ['temp'], on: [] } } };
   }
@@ -2803,10 +3250,30 @@ class Component extends DCLogic {
     const tAll = { act: sum(SCC.map(([k]) => tot[k].act)), base: sum(SCC.map(([k]) => tot[k].base)), red: sum(SCC.map(([k]) => tot[k].red)), prev: sum(SCC.map(([k]) => tot[k].prev)) };
     const bestI = mT.reduce((b, r, i) => (r.red > mT[b].red ? i : b), 0);
     const scT = (k) => (SMo.hasM[k] ? T(tot[k].red) + ' t' : 'ยังไม่มีมาตรการ');
+    // ===== มุมมอง “ลดได้เท่าไร” แบบกราฟย่อยแยกขอบเขต (ทุกแถวใช้สเกลเดียวกัน)
+    const NM = SMo.months.length; const PHp = 100, HUp = PHp + 20; const fmt2 = (v) => String(+v.toFixed(2)); const hasV = (k, i) => SMo.hasM[k] && Math.abs(mT[i][k].red) >= 0.005;
+    const maxPos = Math.max(0, ...SCC.flatMap(([k]) => SMo.months.map((_, i) => (SMo.hasM[k] ? mT[i][k].red : 0)))); const minNeg = Math.min(0, ...SCC.flatMap(([k]) => SMo.months.map((_, i) => (SMo.hasM[k] ? mT[i][k].red : 0))));
+    const LAD = [0.1, 0.2, 0.4, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500]; const sTop = LAD.find((x) => x >= maxPos - 1e-9) || Math.ceil(maxPos);
+    const negPx = minNeg < -0.0049 ? Math.ceil(-minNeg / sTop * PHp) + 16 : 0; const plotH = HUp + negPx;
+    const firstI = (k) => { for (let i = 0; i < NM; i++) if (hasV(k, i)) return i; return -1; };
+    const smRow = (k, l, col, ngc) => { const x = scC.find((z) => z.k === k) || {}; const has = SMo.hasM[k]; const base = { k, l, col, isChart: has, isCompact: !has };
+      if (!has) return { ...base, nameL: l + ' · ยังไม่มีมาตรการ · ลดได้ 0.00 t', mk: x.mk, canMk: !!x.canMk };
+      return { ...base, tL: 'ลดได้ ' + T(tot[k].red) + ' t', plotH: plotH + 'px', g1: '20px', g2: (20 + PHp / 2) + 'px', g0: HUp + 'px', t1: fmt2(sTop), t2: fmt2(sTop / 2),
+        cells: SMo.months.map((mm, i) => { const v = mT[i][k].red; const has2 = hasV(k, i); const pos = has2 && v > 0; const neg = has2 && v < 0; const ml = this.TM()[+mm - 1] + ' ' + ay;
+          return { on: i === selI ? 'true' : 'false', aria: l + ' · ' + ml + ': ' + (has2 ? (v > 0 ? 'ลดได้ ' + this.f(v, 2) + ' ตัน' : 'เพิ่มขึ้นสุทธิ ' + this.f(-v, 2) + ' ตัน') : 'ยังไม่มีค่า'), pick: () => this.setState({ dbSel: mm }),
+            upH: HUp + 'px', hasPos: pos, posH: pos ? Math.max(2, v / sTop * PHp).toFixed(1) + 'px' : '0px', posL: pos ? '−' + this.f(v, 2) : '', dnH: negPx + 'px', hasNeg: neg, negBarH: neg ? Math.max(2, -v / sTop * PHp).toFixed(1) + 'px' : '0px', negL: neg ? '+' + this.f(-v, 2) : '' }; }) }; };
+    const smAll = SCC.map(([k, l, , col]) => smRow(k, l, col));
+    let lastChart = -1; smAll.forEach((r, i) => { if (r.isChart) lastChart = i; });
+    const smA = smAll.slice(0, lastChart + 1), smB = smAll.slice(lastChart + 1);
+    const smAxis = SMo.months.map((mm, i) => ({ l: this.TM()[+mm - 1], on: i === selI ? 'true' : 'false', fw: i === selI ? '700' : '400', pend: SMo.pend[i].n > 0, pendL: '● รอข้อมูล ' + SMo.pend[i].n, pick: () => this.setState({ dbSel: mm }), aria: this.TM()[+mm - 1] + ' ' + ay + ' เลือกเดือนนี้', tot: Math.abs(mT[i].red) >= 0.005 ? (mT[i].red > 0 ? '−' : '+') + this.f(Math.abs(mT[i].red), 2) : '–' }));
+    const redSum = (() => { const parts = SCC.map(([k, l]) => ({ k, l, f: firstI(k) })).sort((a, b) => (a.f < 0) - (b.f < 0) || a.f - b.f || a.k.localeCompare(b.k)).map((x) => (x.f < 0 ? x.l + ' ยังไม่มีมาตรการ' : x.l + (x.f === 0 ? ' ลดได้ต่อเนื่องตั้งแต่ ' : ' เริ่มลดได้ตั้งแต่ ') + this.TM()[+SMo.months[x.f] - 1])).join(' · ');
+      return per + ' ลดได้รวม ' + T(tAll.red) + ' t' + (parts ? ' · ' + parts : '') + (tAll.red ? ' · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+SMo.months[bestI] - 1] + ' (' + this.f(mT[bestI].red, 2) + ' t)' : ''); })();
+    const sm2 = { n: String(NM), i: String(selI), a: smA, b: smB, hasB: smB.length > 0, hasAxis: lastChart >= 0, axis: smAxis, plotH: plotH + 'px', ax: smAxis, totRowAria: 'รวมทั้งเดือน' };
     const VW = { ba: ['การปล่อยรายเดือน แยกตามขอบเขต', 'ก่อนมีมาตรการ (ถ้าไม่ทำ) เทียบกับหลังมีมาตรการ (ปล่อยจริง)', per + ' ถ้าไม่ทำมาตรการจะปล่อย ' + T(tAll.base) + ' t · หลังมีมาตรการปล่อยจริง ' + T(tAll.act) + ' t · ลดได้ ' + T(tAll.red) + ' t (' + this.f(tAll.base ? tAll.red / tAll.base * 100 : 0, 1) + '%) · ขอบเขตที่ 1 ' + scT('Scope 1') + ' · ขอบเขตที่ 2 ' + scT('Scope 2') + ' · ขอบเขตที่ 3 ' + scT('Scope 3')],
-      red: ['ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต', 'ส่วนต่างระหว่างถ้าไม่ทำมาตรการกับปล่อยจริง', per + ' ลดได้รวม ' + T(tAll.red) + ' t · ขอบเขตที่ 1 ' + scT('Scope 1') + ' · ขอบเขตที่ 2 ' + scT('Scope 2') + (tot['Scope 2'].inc ? ' (สุทธิหลังหักกิจกรรมที่เพิ่มขึ้น เช่น ไฟชาร์จรถ EV)' : '') + ' · ขอบเขตที่ 3 ' + scT('Scope 3') + (tAll.red ? ' · เดือนที่ลดได้มากที่สุดคือ ' + this.TM()[+SMo.months[bestI] - 1] + ' (' + this.f(mT[bestI].red, 2) + ' t)' : '')],
+      red: ['ปริมาณที่ลดได้รายเดือน แยกตามขอบเขต', 'ส่วนต่างระหว่างถ้าไม่ทำมาตรการกับปล่อยจริง', redSum],
       yoy: ['การปล่อยรายเดือน ' + ay + ' เทียบปี ' + (ay - 1), 'การเปลี่ยนแปลงจากทุกสาเหตุ ไม่ใช่จากมาตรการอย่างเดียว', per + ' ปล่อยรวม ' + T(tAll.act) + ' t ' + (tAll.act <= tAll.prev ? 'ลดลง ' : 'เพิ่มขึ้น ') + this.f(Math.abs(tAll.prev ? (tAll.act - tAll.prev) / tAll.prev * 100 : 0), 1) + '% จาก ' + perP + ' (' + T(tAll.prev) + ' t) · ' + (tAll.act <= tAll.prev ? 'ลดลง' : 'เปลี่ยนแปลง') + 'จากทุกสาเหตุ ไม่ใช่จากมาตรการอย่างเดียว'] };
-    const vLeg = view === 'ba' ? SCC.map(([, l, , col, lt]) => ({ a: lt, b: col, l, two: true })) : (view === 'red' ? [...SCC.map(([, l, , col]) => ({ a: col, b: col, l, two: false })), { a: '', b: '', l: 'ตัวเลขบนแท่ง = ลดได้รวมทั้งเดือน', two: false, txt: true }] : [{ a: '#CBD2DA', b: '#CBD2DA', l: 'ปี ' + (ay - 1), two: false }, ...SCC.map(([, l, , col]) => ({ a: col, b: col, l: l + ' (' + ay + ')', two: false }))]);
+    const vLeg0 = view === 'ba' ? SCC.map(([, l, , col, lt]) => ({ a: lt, b: col, l, two: true })) : (view === 'red' ? [...SCC.map(([, l, , col]) => ({ a: col, b: col, l, two: false })), { a: '', b: '', l: 'ตัวเลขบนแท่ง = ลดได้รวมทั้งเดือน', two: false, txt: true }] : [{ a: '#CBD2DA', b: '#CBD2DA', l: 'ปี ' + (ay - 1), two: false }, ...SCC.map(([, l, , col]) => ({ a: col, b: col, l: l + ' (' + ay + ')', two: false }))]);
+    const vLeg = view === 'red' ? [] : vLeg0;
     const views = [['ba', 'ก่อน–หลังมีมาตรการ'], ['red', 'ลดได้เท่าไร'], ['yoy', 'เทียบปีก่อน']].map(([k, l]) => ({ l, on: view === k ? 'true' : 'false', go: () => this.setState({ dbView: k }) }));
     // แผงรายละเอียดเดือน
     const sr0 = mT[selI]; const smm = SMo.months[selI];
@@ -2830,7 +3297,7 @@ class Component extends DCLogic {
       tabs: [['all', 'ทุกขอบเขต'], ['Scope 1', 'ขอบเขตที่ 1'], ['Scope 2', 'ขอบเขตที่ 2'], ['Scope 3', 'ขอบเขตที่ 3']].map(([k, l]) => ({ l, on: wfS === k ? 'true' : 'false', go: () => this.setState({ wfS: k }) })),
       boxes: [['มาจากมาตรการ', this.f(wY, 2) + ' t', drop > 0 ? '(' + this.f(wY / drop * 100, 1) + '% ของที่ลดลง)' : '', '#1F6B55'], ['มาจากปัจจัยอื่น', this.f(-wO, 2) + ' t', drop > 0 ? '(' + this.f(-wO / drop * 100, 1) + '%)' : '', '#334155'], [drop >= 0 ? 'การปล่อยลดลงรวม' : 'การปล่อยเพิ่มขึ้นรวม', this.f(Math.abs(drop), 2) + ' t', wB ? '(' + this.f(Math.abs(drop) / wB * 100, 1) + '%)' : '', '#334155']].map(([k, v, u, col]) => ({ k, v, u, col })),
       check: { b: wB, y: wY, o: wO, a: wA } };
-        return { SMo, scC, cross, views, view, VW, vLeg, chart, ticks, H, negH, det, wf, tot };
+        return { SMo, scC, cross, views, view, VW, vLeg, sm2, chart, ticks, H, negH, det, wf, tot };
     })();
     return { db: {
       org, onOrg: (e) => this.setState({ dbOrg: e.target.value }), per,
@@ -2838,7 +3305,7 @@ class Component extends DCLogic {
       onFrom: (e) => { const v = +e.target.value; this.setState({ dbFrom: v, dbTo: Math.max(v, mT) }); }, onTo: (e) => { const v = +e.target.value; this.setState({ dbTo: v, dbFrom: Math.min(v, mF) }); },
       rgAll: mF === 1 && mT === nM, rgReset: () => this.setState({ dbFrom: 1, dbTo: nM }), orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })),
       upd: this.now(), exp: () => this.setState({ flash: 'ต้นแบบ: ปุ่มส่งออกจะดาวน์โหลดหน้าภาพรวมนี้เป็น PDF/Excel เหมือนหน้าแดชบอร์ดเดิม' }),
-      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
+      kpis, sm: OV.SMo, scC: OV.scC, cross: OV.cross, hasCross: OV.cross.length > 0, views: OV.views, view: OV.view, isRedV: OV.view === 'red', notRedV: OV.view !== 'red', hasLeg: OV.vLeg.length > 0, sm2: OV.sm2, vT: OV.VW[OV.view][0], vD: OV.VW[OV.view][1], vS: OV.VW[OV.view][2], vLeg: OV.vLeg, isBA: OV.view === 'ba', chart: OV.chart, ticks: OV.ticks, chH: OV.H + 'px', negH: OV.negH + 'px', hasNeg: OV.negH > 0, det: OV.det, wf: OV.wf, totS: OV.tot,
       leg: [['ขอบเขตที่ 1', '#3D3BE8', '12px'], ['ขอบเขตที่ 2', '#E5534B', '12px'], ['ขอบเขตที่ 3', '#F4B13E', '12px'], ['รวมปี 2025', '#D6D6D6', '12px']].map(([l, cc, h]) => ({ l, c: cc, h })),
       yt: [mx, mx / 2, 0].map((v) => ({ l: this.f(v, 1), t: ((mx - v) / mx * H).toFixed(1) })),
       mon: mv.map((x) => ({ l: this.TM()[+x.mm - 1], hb: (x.prev / mx * H).toFixed(1), ht: (x.t / mx * H).toFixed(1), h1: x.t ? (x.s1 / x.t * 100).toFixed(1) : '0', h2: x.t ? (x.s2 / x.t * 100).toFixed(1) : '0', h3: x.t ? (x.s3 / x.t * 100).toFixed(1) : '0', tip: this.TM()[+x.mm - 1] + ' 2026: ' + this.f(x.t) + ' tCO₂e\nปี 2025: ' + this.f(x.prev) + ' tCO₂e' })),
@@ -2855,7 +3322,7 @@ class Component extends DCLogic {
     if (s.gForm) return 'gform';
     if (s.screen === 'dash') return 'dash';
     if (s.screen === 'ov') return s.ovTab === 'dash' ? 'goal' : 'goals';
-    if (s.screen === 'proj') return ({ ov: 'pov', sim: 'psim', tv: 'ptv' })[s.pTab] || 'plist';
+    if (s.screen === 'proj') return ({ ov: 'pov', sim: 'psim', ev: 'pov', tv: 'ptv' })[s.pTab] || 'plist';
     if (['meas', 'mdet', 'res', 'macc', 'em', 'rep'].includes(s.screen)) return s.screen;
     return 'legacy';
   }
@@ -2896,7 +3363,7 @@ class Component extends DCLogic {
       plist: { t: 'โครงการ · รายการ', nav: { screen: 'proj', pTab: 'list' }, what: 'โครงการคือแผนลดที่มีเป้าหมาย งบประมาณ และวันเริ่มและวันสิ้นสุด เป็นแกนหลักของการลดในระบบ',
         steps: [S('l1', 'ดูโครงการทั้งหมด', 'แต่ละการ์ดบอกการยื่น (T-VER หรือบันทึกในระบบ) สถานะ และปริมาณที่ลดได้เทียบเป้าโครงการ'),
           S('l2', 'อ่านตัวเลขในการ์ด', 'ความคืบหน้างาน (ทำไปกี่ %) แยกจากปริมาณที่ลดได้ จำนวนมาตรการ และจำนวนแผนจำลองของโครงการ'),
-          S('l3', 'สร้างโครงการใหม่', 'กด “สร้างโครงการ” กรอกฟอร์มเดียว แล้วเลือกว่าจะยื่น T-VER หรือบันทึกในระบบอย่างเดียว'),
+          S('l3', 'สร้างโครงการใหม่', 'กด “สร้างโครงการ” แล้วทำ 3 ขั้น: ลดเรื่องอะไร (ประเภทโครงการ) → วางแผนแบบไหน (รูปแบบแผน) → ข้อมูลโครงการและการยื่น T-VER'),
           S('l1', 'เปิดโครงการ', 'กด “เปิดโครงการ” หรือ “ไปที่แผนจำลอง” เพื่อเข้าไปในโครงการ', { screen: 'proj', pTab: 'ov' })] },
       pov: { t: 'โครงการ · ภาพรวม', nav: { screen: 'proj', pTab: 'ov' }, what: 'ข้อมูลและปริมาณที่ลดได้ของโครงการที่เลือก แท็บใต้หัวหน้าใช้สลับไปแผนจำลองและการยื่น T-VER',
         steps: [S('p1', 'หัวโครงการ', 'รหัส การยื่น สถานะ ชื่อ องค์กร ระยะเวลา และผู้รับผิดชอบ เปลี่ยนโครงการได้จากช่องด้านขวา แท็บด้านล่างคือส่วนต่างๆ ของโครงการ'),
@@ -2948,6 +3415,9 @@ class Component extends DCLogic {
         steps: [S('', 'กลับไปที่เมนูการลดก๊าซเรือนกระจก', 'ใช้เมนูด้านซ้าย หรือเลือกคู่มือของหน้าอื่นจากรายการด้านล่าง')] }
     };
     ['plist', 'pov', 'psim'].forEach((k) => { const x = TT[k]; x.spot = true; x.steps = x.steps.map((s, i) => ({ ...s, id: k + '-' + i, tg: s.m ? ['tm-' + s.m] : [] })).filter((s) => s.tg.length); });
+    const L4 = TT.plist.steps.pop();
+    TT.plist.steps.push({ id: 'plist-t', tg: ['plist-types'], m: '', t: 'ประเภทโครงการ', d: 'ป้ายสีฟ้าบอกว่าโครงการลดเรื่องอะไร (6 ประเภท) · ประเภทกำหนดกิจกรรมที่ผูกได้ คลังทางเลือก สูตรฐาน ตัวชี้วัดเฉพาะ และหลักฐานที่ต้องเก็บ · ดูตัวอย่าง PJ-003 ยานพาหนะ ถึง PJ-007 ประสิทธิภาพพลังงาน (ค่าตัวอย่าง) · กรองตามประเภทได้ที่ช่องข้างช่องค้นหา' },
+      { id: 'plist-m', tg: ['plist-modes'], m: '', t: 'รูปแบบแผน', d: 'ป้ายสีม่วงบอกวิธีวางแผน 5 แบบ: ตามเป้าหมาย ตามงบประมาณ ทยอยทำเป็นระยะ (PJ-003) นำร่องแล้วขยายผล (PJ-004) และเทียบทางเลือกที่ต้องเลือกอย่างเดียว (PJ-007) · รูปแบบกำหนดหน้าตาขั้นที่ 4 ของแผนจำลอง · เปลี่ยนภายหลังได้ที่หัวโครงการ' }, L4);
     return TT;
   }
   vTut(c) {
@@ -3157,7 +3627,7 @@ class Component extends DCLogic {
       const gb = code === 'GS-003' ? g.base * g0.div[2025] : g.base, ga = code === 'GS-003' ? g.actual * g0.div[2026] : g.actual; ok('เป้าหมาย ' + code + ': ค่าฐานและค่าคาดการณ์ = getEmissions', near(gb, base, 1e-6) && near(ga, fc, 1e-6), gb.toFixed(4) + '/' + base.toFixed(4) + ' · ' + ga.toFixed(4) + '/' + fc.toFixed(4)); });
     const sc = v.db.scopes.reduce((t, x) => t + num(x.v), 0); ok('ขอบเขต 1 + 2 + 3 = การปล่อยรวม', near(sc, num(v.db.kpis[0].v), 0.011), sc.toFixed(2) + ' / ' + v.db.kpis[0].v);
     const en = this.getEnergy({ year: 2026, months: this.ytdMonths(), orgIds: R.orgs }, em); const reCard = v.tCards.find((x) => x.code === 'GS-002'); const rm5 = s.measures.find((m) => m.id === 'RM-05');
-    const solDone = AG['RM-05'].rows.filter((r) => r.st !== 'PENDING_DATA').reduce((t, r) => t + r.parts[0].act, 0); const solPD = AG['RM-05'].rows.filter((r) => r.st === 'PENDING_DATA').reduce((t, r) => t + ((emMap[this.emId('SRC-E-0105', r.ym)] || {}).qty || 0), 0);
+    const reMs = s.measures.filter((m) => m.type === 'solar' && R.orgs.includes(m.org)); const solDone = reMs.reduce((tt, m) => tt + AG[m.id].rows.filter((r) => r.st !== 'PENDING_DATA').reduce((t, r) => t + r.parts[0].act, 0), 0); const solPD = reMs.reduce((tt, m) => tt + AG[m.id].rows.filter((r) => r.st === 'PENDING_DATA').reduce((t, r) => t + ((emMap[this.emId(m.links[0].at, r.ym)] || {}).qty || 0), 0), 0);
     ok('สัดส่วนไฟฟ้าหมุนเวียนตรงกันทุกหน้า', reCard && near(num(reCard.main), 100 - en.re / en.tot * 100, 0.051) && near(num(reCard.kp[0].v), en.re, 0.5) && near(solDone + solPD, en.re, 0.5) && rm5, reCard.kp[0].v + ' kWh = ' + solDone + ' (คำนวณแล้ว) + ' + solPD + ' (รอข้อมูล) · ขาด ' + reCard.main + ' จุด %');
     const rsN = +(/^(\d+)/.exec(v.rs.sum[1].v) || [0, -1])[1]; const rsT = tabN(v.rs.tabs[2].l); ok('“ต้องตรวจ x เดือน” = จำนวนแถวในแท็บต้องตรวจ', rsN === rsT, rsN + ' / ' + rsT);
     // ภาพรวมแยกตามขอบเขต (getScopeMonthly)
@@ -3297,7 +3767,7 @@ class Component extends DCLogic {
     };
   }
   DIRL() { return { REDUCE: 'ลด', INCREASE: 'เพิ่ม', RENEWABLE_GEN: 'ผลิตใช้เอง', EST: 'ประมาณ' }; }
-  atNo(id) { const M = { 'SRC-E-0101': 'ไฟฟ้า อาคาร A', 'SRC-E-0102': 'ไฟฟ้า อาคาร B', 'SRC-E-0105': 'โซลาร์ อาคาร A', 'SRC-E-0106': 'ไฟชาร์จรถ EV', 'SRC-E-0201': 'ไฟฟ้า สาขาโล-คาร์บ', 'SRC-E-0301': 'ไฟฟ้า สาขานำร่อง', 'SRC-F-0101': 'น้ำมันรถ กข 9886', 'SRC-T-0101': 'เดินทางเครื่องบิน', 'SRC-R-0101': 'สารทำความเย็น แอร์อาคาร A' }; const S = this.srcMap()[id]; return M[id] || (S && S.asset) || id; }
+  atNo(id) { const M = { 'SRC-E-0101': 'ไฟฟ้า อาคาร A', 'SRC-E-0102': 'ไฟฟ้า อาคาร B', 'SRC-E-0105': 'โซลาร์ อาคาร A', 'SRC-E-0106': 'ไฟชาร์จรถ EV', 'SRC-E-0201': 'ไฟฟ้า สาขาโล-คาร์บ', 'SRC-E-0301': 'ไฟฟ้า สาขานำร่อง', 'SRC-E-0305': 'โซลาร์ สาขานำร่อง', 'SRC-F-0101': 'น้ำมันรถ กข 9886', 'SRC-T-0101': 'เดินทางเครื่องบิน', 'SRC-R-0101': 'สารทำความเย็น แอร์อาคาร A' }; const S = this.srcMap()[id]; return M[id] || (S && S.asset) || id; }
   atL(id) { const S = this.srcMap()[id]; return S ? S.name : id; }
   gridEF() { return this.srcMap()['SRC-E-0101'].ef; }
   TODAY() { return '2026-12'; }
@@ -3613,7 +4083,7 @@ class Component extends DCLogic {
     const AG = {}; ms.forEach((m) => { AG[m.id] = this.agg(m, emMap); });
     const G = [...this.goalsDef(), ...(s.xGoals || [])].map((g) => this.goalEnrich(g, em));
     const ctx = { s, em, emMap, R, canSee, ms, AG, G };
-    const base = Object.assign({}, this.vCommon(ctx), this.vTargets(ctx), this.vMeas(ctx), this.vWz(ctx), this.vP1(ctx), this.vEm(ctx), this.vHelp(ctx));
+    const base = Object.assign({}, this.vCommon(ctx), this.vTargets(ctx), this.vMeas(ctx), this.vWz(ctx), this.vP1(ctx), this.vGenAir(ctx), this.vEm(ctx), this.vHelp(ctx));
     Object.assign(base, this.vRx(ctx, base));
     Object.assign(base, this.vDash(ctx, base));
     base.gl = this.GL();
@@ -3629,7 +4099,7 @@ class Component extends DCLogic {
     const navDef = [['dash', 'ภาพรวม', ''], ['ov', 'เป้าหมาย', ''], ['meas', 'มาตรการลด', ''], ['res', 'ผลรายเดือน', nWait ? String(nWait) : ''], ['proj', 'โครงการ', '']];
     const onIn = (k) => s.screen === k || (k === 'meas' && s.screen === 'mdet');
     const nav = navDef.map(([k, l, b]) => ({ label: l, badge: b, hasBadge: !!b, isP1: b === 'ระยะถัดไป', go: () => this.go(k), current: onIn(k) ? 'page' : 'false', bg: onIn(k) ? '#2F7A6B' : 'transparent', fg: onIn(k) ? '#FFFFFF' : '#D6DEEA', fw: onIn(k) ? '600' : '400' }));
-    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ผลรายเดือน'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง', tv: 'การยื่น T-VER' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
+    const TT = { dash: ['การลดก๊าซเรือนกระจก', 'ภาพรวม'], ov: s.ovTab === 'dash' ? ['การลดก๊าซเรือนกระจก / เป้าหมาย', s.tSel || 'รายละเอียด'] : ['การลดก๊าซเรือนกระจก', 'เป้าหมาย'], meas: ['การลดก๊าซเรือนกระจก', 'มาตรการลด'], res: ['การลดก๊าซเรือนกระจก', 'ผลรายเดือน'], mdet: ['การลดก๊าซเรือนกระจก / มาตรการลด', s.selM || ''], proj: ['ov', 'sim', 'ev', 'tv'].includes(s.pTab) ? ['การลดก๊าซเรือนกระจก / โครงการ / ' + (s.projSel || ''), ({ sim: 'แผนจำลอง', ev: 'หลักฐานที่ต้องเก็บ', tv: 'การยื่น T-VER' })[s.pTab] || 'ภาพรวม'] : ['การลดก๊าซเรือนกระจก', 'โครงการ'], macc: ['การลดก๊าซเรือนกระจก', 'ความคุ้มค่า (MACC)'], scen: ['การลดก๊าซเรือนกระจก', 'แผนจำลอง'], em: ['การปล่อยก๊าซเรือนกระจก', 'เพิ่มข้อมูล'], rep: ['รายงาน', 'รายงานการลดก๊าซเรือนกระจก'] };
     const nw = !s.wz;
     const tt = s.wz ? ['การลดก๊าซเรือนกระจก / มาตรการลด', s.wz.mode === 'new' ? 'สร้างมาตรการ' : (s.wz.mid || '')] : (TT[s.screen] || ['', '']);
     const demoSteps = [
@@ -3714,7 +4184,8 @@ class Component extends DCLogic {
       emNavBg: s.screen === 'em' ? '#2F7A6B' : 'transparent', emNavFg: s.screen === 'em' ? '#FFFFFF' : '#D6DEEA', emCurA: s.screen === 'em' ? 'page' : 'false', goEm: () => this.go('em'),
       repNavBg: s.screen === 'rep' ? '#2F7A6B' : 'transparent', repNavFg: s.screen === 'rep' ? '#FFFFFF' : '#D6DEEA', repCurA: s.screen === 'rep' ? 'page' : 'false', goRep: () => this.go('rep'),
       legacy: () => this.setState({ flash: 'เมนูนี้คงเดิมในระบบ CarbonCal — ต้นแบบนี้จำลองเฉพาะส่วนที่เชื่อมกับการลดก๊าซเรือนกระจก' }),
-      isRed: !s.wz && ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'macc', 'scen'].includes(s.screen), subnav: navDef.map(([k, l, b]) => ({ label: l, ic: ({ dash: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z', ov: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 11.5v1', meas: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', proj: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z', macc: 'M3 20h18M6 20V10M11 20V5M16 20v-7M20 20v-3', res: 'M4 19h16M7 16V9M12 16V5M17 16v-4M5 5l3 3 3-3', scen: 'M3 17l6-6 4 4 8-8M15 7h6v6' })[k], p1: false, cnt: b && b !== 'ระยะถัดไป' ? b : '', hasCnt: !!b && b !== 'ระยะถัดไป', go: () => this.go(k), cur: onIn(k) ? 'page' : 'false', fg: onIn(k) ? '#FFFFFF' : '#5B6577', bg: onIn(k) ? '#0D1F3C' : 'transparent', bd: 'transparent', fw: onIn(k) ? '600' : '500' })),
+      isRed: !s.wz && ['dash', 'ov', 'meas', 'mdet', 'res', 'proj', 'macc', 'scen'].includes(s.screen),
+      showSubnav: !s.wz && ['dash', 'meas', 'res', 'macc', 'scen'].includes(s.screen) || (s.screen === 'ov' && s.ovTab !== 'dash') || (s.screen === 'proj' && !['ov', 'sim', 'ev', 'tv'].includes(s.pTab)), subnav: navDef.map(([k, l, b]) => ({ label: l, ic: ({ dash: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z', ov: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 11.5v1', meas: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', proj: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5z', macc: 'M3 20h18M6 20V10M11 20V5M16 20v-7M20 20v-3', res: 'M4 19h16M7 16V9M12 16V5M17 16v-4M5 5l3 3 3-3', scen: 'M3 17l6-6 4 4 8-8M15 7h6v6' })[k], p1: false, cnt: b && b !== 'ระยะถัดไป' ? b : '', hasCnt: !!b && b !== 'ระยะถัดไป', go: () => this.go(k, ({ proj: { pTab: 'list', projChild: null, pForm: null }, ov: { ovTab: 'goals' } })[k]), cur: onIn(k) ? 'page' : 'false', fg: onIn(k) ? '#FFFFFF' : '#5B6577', bg: onIn(k) ? '#0D1F3C' : 'transparent', bd: 'transparent', fw: onIn(k) ? '600' : '500' })),
       hasFlash: !!s.flash, flash: s.flash, clearFlash: () => this.setState({ flash: '' }),
       role: s.role, roleLabel: c.R.label, persona: { name: c.R.name, roleL: c.R.roleL, ini: c.R.ini }, onRole: (e) => this.setState({ role: e.target.value, drawer: null, wz: null, pk: null, rsel: [], flash: 'สลับผู้ใช้สาธิตเป็น ' + this.roles()[e.target.value].label + ' — ปุ่มอนุมัติและการแก้ไขเปลี่ยนตามบทบาท' }),
       demoOpen: s.demoOpen, toggleDemo: () => this.setState({ demoOpen: !s.demoOpen }), demoSteps,
@@ -4256,8 +4727,204 @@ class Component extends DCLogic {
       saveDraft: () => this.saveWz(false), submit: () => this.saveWz(true), canSubmit: !!bl && !bl.tooFew && !chk.err, noSubmit: !(!!bl && !bl.tooFew && !chk.err), saveSolar: () => this.saveWz(false)
     } };
   }
-  newPForm() { return { name: '', org: 'สำนักงานใหญ่', owner: '', start: '2027-01', end: '2027-12', budget: '', goalT: '', goal: 'GS-001', tver: false, tried: false }; }
+  newPForm() { return { name: '', org: 'สำนักงานใหญ่', owner: '', start: '2027-01', end: '2027-12', budget: '', goalT: '', goal: 'GS-001', tver: false, tried: false, step: 1, ptype: '', pmode: '' }; }
 
+  vGen(c) {
+    // ประเภทโครงการ + รูปแบบแผน (V3): ขั้น 1 และขั้น 4 ของแผนจำลอง · ตัวชี้วัดเฉพาะ · หลักฐาน · เปลี่ยนประเภท/รูปแบบ
+    const s = c.s; const out = {}; const P = s.projects; const ps = P.find((x) => x.id === s.projSel) || P[0]; const SM = this.srcMap();
+    const TY = this.PTYPES(); const MO = this.PMODES(); const tyOf = (k) => TY.find((x) => x.k === k) || TY[5]; const moOf = (k) => MO.find((x) => x.k === k) || MO[0];
+    const t2 = (v) => (v === null || v === undefined ? 'รอค่า EF' : this.f(v, 2)); const B0 = (v) => this.f(v, 0);
+    const updP = (o) => this.setState({ projects: P.map((x) => (x.id === ps.id ? { ...x, ...o } : x)) });
+    const G = ps.gen; const ty = tyOf(ps.ptype); const mo = moOf(ps.pmode); const pendAll = new Set();
+    const goal = c.G.find((g) => g.code === ps.goal);
+    const ev1 = (o) => this.genEval(G, [{ id: o.id, n: o.perUnit ? 1 : undefined }]);
+    const optRows = (list) => list.map((o) => { if (o.next) return { l: o.l, red: 'ระยะถัดไป · RE-SELF', capex: '—', save: '—', cpt: '—', sc: '', hasSc: false, pend: false, pendL: '', next: true };
+      const e = ev1(o); e.pend.forEach((x) => pendAll.add(x)); const sc = this.scopeL(e);
+      return { l: o.l + (o.perUnit ? ' (ต่อ 1 ' + ((Object.values(G.bases)[0] || {}).unitL || 'หน่วย') + ')' : ''), red: t2(e.red), capex: B0(e.capex), save: B0(e.save), cpt: e.cpt === null ? '—' : B0(e.cpt), cptNeg: e.cpt !== null && e.cpt < 0, sc, hasSc: !!sc, pend: e.red === null, pendL: 'รอค่า EF: ' + e.pend.join(', '), next: false }; });
+    out.gx = { my: { opts: [], kv: [], useSet: [] }, on: !!G && !ps.air, off: !(G && !ps.air), air: !!ps.air, ty: ty.l, mo: mo.l, moFit: mo.fit, bases: [], opts: [], sets: [], excl: [], phRows: [], ph: { ticks: [], yrs: [], dots: [] }, pi: { months: [], sites: [], tot: {}, re: {} }, ex: { cols: [], rows: [], lines: [], dots: [], yrs: [], ticks: [] }, isGoal: false, isBudget: false, isPhase: false, isPilot: false, isExcl: false, sample: !!ps.sample };
+    let summ = null; // { red, save, capex, kpis: [[k,v]] }
+    if (G && !ps.air) {
+      const bases = Object.keys(G.bases).map((k) => ({ k, ...G.bases[k] }));
+      const baseT = bases.reduce((a, b) => { const E = this.efOf(b.efKey); if (!E.ef) { pendAll.add(E.l); return a; } return a + b.qty * E.ef.val / 1000; }, 0);
+      const baseKnown = bases.every((b) => this.efOf(b.efKey).ef) && bases.length > 0;
+      out.gx.bases = bases.map((b) => { const E = this.efOf(b.efKey); return { l: b.l, q: this.f(b.qty, 0) + ' ' + b.unit + '/ปี', ef: E.ef ? E.ef.val + ' ' + E.ef.unit + ' · ' + (E.ef.code || '') + ' ' + (E.ef.ver || '') : 'รอค่า EF (' + E.l + ')', t: E.ef ? this.f(b.qty * E.ef.val / 1000, 2) + ' tCO₂e/ปี' : 'รอค่า EF', pend: !E.ef, sc: b.scope }; });
+      out.gx.noBase = bases.length === 0 || bases.every((b) => !(b.qty > 0)) && ps.pmode !== 'pilot';
+      out.gx.noBaseL = 'ยังไม่มีกิจกรรมของประเภทนี้ในเมนูการปล่อยก๊าซเรือนกระจก · เพิ่มกิจกรรมก่อน แล้วระบบคำนวณแผนจำลองให้';
+      out.gx.baseL = baseKnown ? 'ฐานรวม ' + this.f(baseT, 2) + ' tCO₂e/ปี' : 'ฐานรวม รอค่า EF';
+      out.gx.opts = optRows(G.opts);
+      // ===== ตามเป้าหมาย / ตามงบประมาณ: ระบบจัดชุด 3 แบบตามกติกา
+      if (ps.pmode === 'goal' || ps.pmode === 'budget') {
+        const isG = ps.pmode === 'goal'; out.gx.isGoal = isG; out.gx.isBudget = !isG;
+        const C = G.opts.filter((o) => !o.next && !o.yld).map((o) => ({ o, e: ev1(o) }));
+        const gl = G.goal || { kind: 'pct', v: 20 }; const req = isG ? (gl.kind === 'pct' ? (baseKnown ? baseT * gl.v / 100 : null) : gl.v) : null; const budget = G.budget || 0;
+        const allUnknown = C.every((x) => x.e.red === null);
+        const cpt = (x) => (x.e.cpt === null ? Infinity : x.e.cpt);
+        const RULES = isG ? [['ต้นทุนต่อตันต่ำสุดก่อน', (a, b) => cpt(a) - cpt(b)], ['ลงทุนน้อยที่สุดก่อน', (a, b) => a.e.capex - b.e.capex || cpt(a) - cpt(b)], ['ลดได้มากที่สุดก่อน', (a, b) => (b.e.red || 0) - (a.e.red || 0)]]
+          : (allUnknown ? [['ประหยัดเงินได้มากที่สุดภายในงบ', (a, b) => b.e.save - a.e.save], ['ลด ' + (bases[0] ? bases[0].unit : '') + ' ของ' + (bases[0] ? bases[0].l.split(' (')[0] : 'ฐานหลัก') + 'ได้มากที่สุดภายในงบ', (a, b) => ((b.e.qty[bases[0] && bases[0].k] || 0) - (a.e.qty[bases[0] && bases[0].k] || 0)) || a.e.capex - b.e.capex], ['ใช้งบน้อยที่สุดก่อน', (a, b) => a.e.capex - b.e.capex || b.e.save - a.e.save]]
+            : [['คุ้มที่สุดภายในงบ', (a, b) => cpt(a) - cpt(b)], ['ลดได้มากที่สุดภายในงบ', (a, b) => (b.e.red || 0) - (a.e.red || 0)], ['ใช้งบน้อยที่สุดก่อน', (a, b) => a.e.capex - b.e.capex]]);
+        const pool = isG ? C.filter((x) => x.e.red !== null && x.e.red > 0) : C;
+        const build = (cmp) => { const pick = []; let cur = this.genEval(G, []);
+          for (const x of pool.slice().sort(cmp)) { if (isG && req !== null && cur.red !== null && cur.red >= req - 1e-9) break; const nx = this.genEval(G, [...pick, { id: x.o.id }].map((z) => ({ id: z.id })));
+            if (!isG && nx.capex > budget + 1e-6) continue; if (isG && nx.red !== null && cur.red !== null && nx.red - cur.red <= 1e-6) continue; pick.push({ id: x.o.id }); cur = nx; }
+          return cur; };
+        const sets = RULES.map(([l, cmp]) => ({ l, e: build(cmp) }));
+        const ok = (e) => (isG ? req !== null && e.red !== null && e.red >= req - 1e-9 : e.capex <= budget + 1e-6 && e.ids.length > 0);
+        let best = -1; sets.forEach((x, i) => { if (!ok(x.e)) return; if (best < 0) { best = i; return; } const b = sets[best].e;
+          if (isG) { if (x.e.capex < b.capex - 1e-6) best = i; } else if (!allUnknown ? (x.e.red || 0) > (b.red || 0) + 1e-9 : false) best = i; });
+        const nm = (id) => (G.opts.find((o) => o.id === id) || {}).l;
+        out.gx.req = isG ? (req === null ? 'รอค่า EF' : this.f(req, 2) + ' tCO₂e/ปี') + (gl.kind === 'pct' ? ' (' + gl.v + '% จากฐาน)' : '') : '';
+        out.gx.budL = !isG ? B0(budget) + ' บาท' : '';
+        out.gx.goalUL = gl.kind === 'pct' ? 'เป้าลด (% จากฐาน)' : 'เป้าลด (tCO₂e/ปี)';
+        out.gx.goalV = String(gl.v); out.gx.onGoalV = (e) => updP({ gen: { ...G, goal: { ...gl, v: Math.max(0, +e.target.value || 0) } } });
+        out.gx.budV = String(budget); out.gx.onBudV = (e) => updP({ gen: { ...G, budget: Math.max(0, +e.target.value || 0) } });
+        out.gx.excl = isG ? C.filter((x) => x.e.red === null).map((x) => ({ l: x.o.l + ' · รอค่า EF (' + x.e.pend.join(', ') + ') จึงยังไม่นำมาจัดชุด' })) : [];
+        out.gx.hasExcl = out.gx.excl.length > 0;
+        out.gx.sets = sets.map((x, i) => { const e = x.e; let barW = 0, barC = '#0B9485', barL = '';
+          if (isG) { if (req && e.red !== null) { const pc = e.red / req * 100; barW = Math.min(100, pc); barC = pc >= 99.999 ? '#0B9485' : '#E0913F'; barL = pc >= 99.999 ? 'ถึงเป้า · ' + this.f(pc, 0) + '%' : 'ได้ ' + this.f(pc, 0) + '% ของเป้า · ยังขาด ' + this.f(req - e.red, 2) + ' t/ปี'; } else barL = req === null ? 'รอค่า EF' : 'ยังไม่มีชุดที่คำนวณได้'; }
+          else { const pc = budget > 0 ? e.capex / budget * 100 : 0; barW = Math.min(100, pc); barC = e.capex <= budget + 1e-6 ? '#2E7BB8' : '#D9453B'; barL = 'ใช้งบ ' + this.f(pc, 0) + '% · เหลือ ' + B0(budget - e.capex) + ' บาท'; }
+          const kpi = ps.ptype === 'waste' ? 'ลดฝังกลบ ' + this.f((e.qty.lf || 0), 0) + ' kg · กระดาษ ' + this.f(e.qty.paper || 0, 0) + ' รีม · ขวด ' + this.f(e.qty.pet || 0, 0) + ' ขวด' : '';
+          return { n: String(i + 1), l: x.l, best: i === best, list: e.ids.map((id) => ({ l: nm(id) })), none: e.ids.length === 0,
+            kv: [['ลดได้', t2(e.red) + (e.red === null ? '' : ' tCO₂e/ปี')], ['เงินลงทุน', B0(e.capex) + ' บาท'], ['ประหยัดได้', B0(e.save) + ' บาท/ปี'], ['ระยะคืนทุน', e.capex <= 0 ? 'ไม่ต้องลงทุน' : (e.pb === null ? 'ไม่คืนทุน' : this.f(e.pb, 1) + ' ปี')], ['ต้นทุนต่อตัน', e.cpt === null ? '—' : B0(e.cpt) + ' บาท/t' + (e.cpt < 0 ? ' (ได้เงินคืน)' : '')]].map(([k, v]) => ({ k, v })),
+            sc: this.scopeL(e), hasSc: !!this.scopeL(e), kpi, hasKpi: !!kpi, barW: barW.toFixed(1), barC, barL, bd: i === best ? '#0B9485' : '#E0E3E8' }; });
+        out.gx.verdict = best >= 0 ? (isG ? 'ชุดที่ ' + (best + 1) + ' (' + sets[best].l + ') ถึงเป้าด้วยเงินลงทุนน้อยที่สุด' : (allUnknown ? 'ทั้ง 3 ชุดไม่เกินงบ · ยังบอกไม่ได้ว่าชุดไหนลดได้มากสุด เพราะรอค่า EF ของ ' + [...pendAll].join(', ') + ' · ดูตัวชี้วัดเฉพาะในแต่ละชุดแทน' : 'ชุดที่ ' + (best + 1) + ' (' + sets[best].l + ') ลดได้มากที่สุดภายในงบ')) : (isG ? 'ยังไม่มีชุดไหนถึงเป้า' : 'ยังไม่มีชุดที่ไม่เกินงบ');
+        // ชุดของผู้ใช้: เริ่มจากชุดที่ดีที่สุด แล้วเลือกใส่/เอาออกเองได้ ผลเปลี่ยนทันที
+        const SG = s.sim[ps.id] || {}; const myIds = (SG.picks || (best >= 0 ? sets[best].e.ids : sets[0].e.ids)).filter((id) => C.some((x) => x.o.id === id));
+        const setPicks = (v) => this.setState({ sim: { ...s.sim, [ps.id]: { ...SG, picks: v } } });
+        const mine = this.genEval(G, myIds.map((id) => ({ id })));
+        let myW = 0, myC = '#0B9485', myL = '';
+        if (isG) { if (req && mine.red !== null) { const pc = mine.red / req * 100; myW = Math.min(100, pc); myC = pc >= 99.999 ? '#0B9485' : '#E0913F'; myL = pc >= 99.999 ? 'ถึงเป้า · ' + this.f(pc, 0) + '% ของเป้า' : 'ได้ ' + this.f(pc, 0) + '% ของเป้า · ยังขาด ' + this.f(req - mine.red, 2) + ' tCO₂e/ปี'; } else myL = mine.ids.length ? 'รอค่า EF' : 'ยังไม่ได้เลือกทางเลือก'; }
+        else { const pc = budget > 0 ? mine.capex / budget * 100 : 0; myW = Math.min(100, pc); myC = mine.capex <= budget + 1e-6 ? '#2E7BB8' : '#D9453B'; myL = mine.capex <= budget + 1e-6 ? 'ใช้งบ ' + this.f(pc, 0) + '% · เหลือ ' + B0(budget - mine.capex) + ' บาท' : 'เกินงบ ' + B0(mine.capex - budget) + ' บาท'; }
+        const myKpi = ps.ptype === 'waste' ? 'ลดฝังกลบ ' + this.f((mine.qty.lf || 0), 0) + ' kg · กระดาษ ' + this.f(mine.qty.paper || 0, 0) + ' รีม · ขวด ' + this.f(mine.qty.pet || 0, 0) + ' ขวด' : '';
+        out.gx.my = { opts: C.map((x) => { const on = myIds.includes(x.o.id); return { l: x.o.l, on, sub: (x.e.red === null ? 'รอค่า EF' : this.f(x.e.red, 2) + ' tCO₂e/ปี') + ' · ' + B0(x.e.capex) + ' บาท', tog: () => setPicks(on ? myIds.filter((z) => z !== x.o.id) : [...myIds, x.o.id]) }; }),
+          kv: [['ลดได้', t2(mine.red) + (mine.red === null ? '' : ' tCO₂e/ปี')], ['เงินลงทุน', B0(mine.capex) + ' บาท'], ['ประหยัดได้', B0(mine.save) + ' บาท/ปี'], ['ระยะคืนทุน', mine.capex <= 0 ? 'ไม่ต้องลงทุน' : (mine.pb === null ? 'ไม่คืนทุน' : this.f(mine.pb, 1) + ' ปี')], ['ต้นทุนต่อตัน', mine.cpt === null ? '—' : B0(mine.cpt) + ' บาท/t' + (mine.cpt < 0 ? ' (ได้เงินคืน)' : '')]].map(([k, v]) => ({ k, v })),
+          barW: myW.toFixed(1), barC: myC, barL: myL, sc: this.scopeL(mine), hasSc: !!this.scopeL(mine), kpi: myKpi, hasKpi: !!myKpi, custom: !!SG.picks, reset: () => setPicks(null),
+          useSet: sets.map((x, i) => ({ l: 'ใช้ชุดที่ ' + (i + 1), go: () => setPicks(x.e.ids.slice()) })) };
+        summ = { red: mine.red, save: mine.save, capex: mine.capex, e: mine, label: SG.picks ? 'ชุดที่เลือกเอง' : (best >= 0 ? 'ชุดที่ ' + (best + 1) : 'ชุดที่ 1') };
+      }
+      // ===== ทยอยทำเป็นระยะ
+      if (ps.pmode === 'phase') {
+        out.gx.isPhase = true; const PH = G.phase; const b0 = bases[0] || { unitL: '', l: '' }; const units = b0 ? (b0.units || null) : null;
+        const setPH = (o) => updP({ gen: { ...G, phase: { ...PH, ...o } } });
+        const steps = PH.steps.slice().sort((a, b) => a.y - b.y);
+        const totalUnits = (st) => st.filter((x) => (G.opts.find((o) => o.id === x.opt) || {}).perUnit).reduce((a, x) => a + x.n, 0);
+        const cumAt = (y) => { const upto = steps.filter((x) => x.y <= y); const agg = {}; upto.forEach((x) => { agg[x.opt] = (agg[x.opt] || 0) + x.n; }); return this.genEval(G, Object.keys(agg).map((id) => ({ id, n: agg[id] }))); };
+        const Y = []; for (let y = PH.y0 - 1; y <= PH.y1 + 1; y++) Y.push(y);
+        const bauT = baseKnown ? baseT : null;
+        const gObj = goal && goal.type === 'abs' ? goal : null;
+        const pathAt = (y) => (gObj && bauT !== null ? bauT * (1 - gObj.pct / 100 * Math.min(1, Math.max(0, (y - gObj.baseYear) / (gObj.targetYear - gObj.baseYear)))) : null);
+        const pts = Y.map((y) => { const e = cumAt(y); const plan = bauT !== null && e.red !== null ? bauT - e.red : null; return { y, e, plan, path: pathAt(y), behind: y >= PH.y0 && y <= PH.y1 && plan !== null && pathAt(y) !== null && plan > pathAt(y) + 1e-9 }; });
+        let prevRed = 0;
+        out.gx.phRows = Y.filter((y) => y >= PH.y0 && y <= PH.y1).map((y) => { const st = steps.filter((x) => x.y === y); const e = this.genEval(G, st.map((x) => ({ id: x.opt, n: x.n }))); const cum = pts.find((q) => q.y === y); const add = cum.e.red === null ? null : cum.e.red - prevRed; if (cum.e.red !== null) prevRed = cum.e.red;
+          return { y: String(y), what: st.length ? st.map((x) => { const o = G.opts.find((z) => z.id === x.opt) || {}; return o.l + (o.perUnit ? ' ' + x.n + ' ' + (b0.unitL || 'หน่วย') : ''); }).join(' · ') : '—', capex: B0(e.capex), add: t2(add), cum: t2(cum.e.red), behind: cum.behind, sc: this.scopeL(cum.e), hasSc: !!this.scopeL(cum.e),
+            ctl: st.map((x) => { const o = G.opts.find((z) => z.id === x.opt) || {}; const idx = PH.steps.indexOf(x); const can = o.perUnit; const others = totalUnits(PH.steps) - x.n;
+              const set = (nx) => setPH({ steps: PH.steps.map((z, j) => (j === idx ? { ...z, ...nx } : z)) });
+              return { l: o.l, n: String(x.n), can, dec: () => set({ n: Math.max(0, x.n - 1) }), inc: () => set({ n: Math.min(units ? units - others : x.n + 1, x.n + 1) }), noInc: !!units && others + x.n >= units, noDec: x.n <= 0, earlier: () => set({ y: Math.max(PH.y0, x.y - 1) }), later: () => set({ y: Math.min(PH.y1, x.y + 1) }), noEarlier: x.y <= PH.y0, noLater: x.y >= PH.y1 }; }) }; });
+        const capT = units ? totalUnits(PH.steps) + ' จาก ' + units + ' ' + (b0.unitL || 'หน่วย') : '';
+        // กราฟเส้น
+        const vals = pts.flatMap((q) => [bauT, q.plan, q.path]).filter((v) => v !== null && v !== undefined); const top = Math.max(0.001, ...vals) * 1.12;
+        const X = (i) => (i / (Y.length - 1) * 100); const Yp = (v) => (100 - v / top * 100);
+        const line = (f) => pts.map((q, i) => { const v = f(q); return v === null || v === undefined ? '' : (i === 0 || f(pts[i - 1]) === null ? 'M' : 'L') + X(i).toFixed(2) + ' ' + Yp(v).toFixed(2); }).join(' ');
+        out.gx.ph = { capT, hasCap: !!units, bau: bauT === null ? '' : 'M0 ' + Yp(bauT).toFixed(2) + ' L100 ' + Yp(bauT).toFixed(2), plan: line((q) => q.plan), path: line((q) => q.path), hasPath: !!gObj, goalL: gObj ? 'เส้นทางสู่เป้า ' + gObj.code + ' (−' + gObj.pct + '% ภายใน ' + gObj.targetYear + ')' : 'ยังไม่ได้เชื่อมเป้าหมายแบบลดเป็นตัน',
+          yrs: Y.map((y, i) => ({ y: String(y), x: X(i).toFixed(2) })), dots: pts.map((q, i) => (q.behind ? { x: X(i).toFixed(2), yb: (q.plan / top * 100).toFixed(2), l: 'ช้ากว่าเป้า' } : null)).filter(Boolean),
+          ticks: [1, 0.5, 0].map((k) => ({ l: this.f(top * k, 1), b: (k * 100).toFixed(1) })), pend: bauT === null, note: G.note || '',
+          sum: Y.length ? 'ปี ' + PH.y1 + ' ลดได้สะสม ' + t2(pts.find((q) => q.y === PH.y1).e.red) + ' tCO₂e/ปี จากฐาน ' + (bauT === null ? 'รอค่า EF' : this.f(bauT, 2)) + ' · ' + (pts.some((q) => q.behind) ? 'ช้ากว่าเป้าในปี ' + pts.filter((q) => q.behind).map((q) => q.y).join(', ') : 'ไม่ช้ากว่าเส้นทางสู่เป้า') : '' };
+        const last = pts.find((q) => q.y === PH.y1).e; out.gx.ph.lastSc = this.scopeL(last); out.gx.ph.hasLastSc = !!out.gx.ph.lastSc;
+        if (G.solarHint && last.byScope['Scope 2'] < 0) { const s1 = (last.byScope['Scope 1'] || 0) / 1000; out.gx.ph.solar = 'ถ้าชาร์จจากโซลาร์ (' + G.solarHint + ') ไฟชาร์จที่ซื้อจากระบบสายส่งจะลดลง ส่วนที่เพิ่มใน Scope 2 ' + this.f(-last.byScope['Scope 2'] / 1000, 2) + ' t จะหายไป · ลดได้สุทธิเพิ่มเป็นได้สูงสุด ' + this.f(s1, 2) + ' tCO₂e/ปี'; out.gx.ph.hasSolar = true; } else out.gx.ph.hasSolar = false;
+        out.gx.ph.check = { rows: out.gx.phRows.length, cum: last.red, base: bauT, chartLast: pts.find((q) => q.y === PH.y1).plan };
+        summ = { red: last.red, save: last.save, capex: steps.reduce((a, x) => a + this.genEval(G, [{ id: x.opt, n: x.n }]).capex, 0), e: last, label: 'ปี ' + PH.y1 + ' (ทำครบตามแผน)' };
+      }
+      // ===== นำร่องแล้วขยายผล
+      if (ps.pmode === 'pilot') {
+        out.gx.isPilot = true; const PI = G.pilot; const o = G.opts.find((x) => x.yld) || null; const ef = this.gridEF(); const setPI = (x) => updP({ gen: { ...G, pilot: { ...PI, ...x } } });
+        const m = PI.mid ? c.ms.find((x) => x.id === PI.mid) : null; const a = m ? c.AG[m.id] : null; const isRe = ps.ptype === 're' && !!o;
+        const gO = isRe ? null : G.opts.find((x) => !x.next && !x.yld); const gE = gO ? this.genEval(G, [{ id: gO.id }]) : null;
+        const rows = a ? a.rows.filter((r) => r.kg !== null && r.kg !== undefined) : [];
+        const yld = isRe ? o.yld : (gE && gE.red !== null ? gE.red * 1000 / PI.kwp : 0); const expM = PI.kwp * yld / 12;
+        const actK = rows.map((r) => (isRe ? ((r.parts || [])[0] || {}).act || 0 : r.kg || 0)); const n = rows.length; const actSum = actK.reduce((x, y) => x + y, 0); const pct = n ? actSum / (expM * n) * 100 : null;
+        const st = !m ? 'none' : (n < PI.months ? 'short' : (pct >= PI.pct ? 'pass' : 'fail'));
+        const perKwpAct = n ? actSum / n * 12 / PI.kwp : null;
+        out.gx.pi = { uL: isRe ? 'kWh' : 'kgCO₂e', sizeL: isRe ? 'ขนาด (kWp)' : 'ขนาด (หน่วย)', expL: isRe ? 'คาดว่าลดได้ (ผลิตไฟ)' : 'คาดว่าลดได้', site: PI.site + ' · ' + PI.kwp + (isRe ? ' kWp' : ' หน่วย'), mid: m ? m.id + ' · ' + m.name : 'ยังไม่มีมาตรการนำร่องในโครงการนี้', hasM: !!m, rule: 'ลดได้จริง ≥ ' + PI.pct + '% ของที่คาด ภายใน ' + PI.months + ' เดือน',
+          stL: { pass: 'ผ่านเกณฑ์ · พร้อมขยาย', fail: 'ยังไม่ผ่าน', short: 'ข้อมูลยังไม่ครบ ' + (PI.months - n) + ' เดือน', none: 'ยังไม่มีผลจริง' }[st], stBg: { pass: '#E3F5EF', fail: '#FDECEC', short: '#FFF4E5', none: '#EDEDED' }[st], stFg: { pass: '#0B7A6D', fail: '#9B1C1C', short: '#8A4B08', none: '#374151' }[st],
+          exp: this.f(expM * Math.max(n, 1), 0) + (isRe ? ' kWh' : ' kgCO₂e'), act: n ? this.f(actSum, 0) + (isRe ? ' kWh' : ' kgCO₂e') : '—', pct: pct === null ? '—' : this.f(pct, 0) + '%', w: pct === null ? '0' : Math.min(100, pct).toFixed(1), barC: pct !== null && pct >= PI.pct ? '#0B9485' : '#E0913F', thr: Math.min(100, PI.pct).toFixed(1),
+          months: rows.map((r, i) => ({ m: this.mL(r.ym), e: this.f(expM, 0), a: this.f(actK[i], 0), p: this.f(actK[i] / expM * 100, 0) + '%', st: r.st === 'APPROVED' ? 'อนุมัติแล้ว' : 'ระบบคำนวณแล้ว' })), noMonths: rows.length === 0,
+          pending: a ? a.rows.filter((r) => r.kg === null || r.kg === undefined).map((r) => this.mL(r.ym)).join(', ') : '', srcL: m ? 'ดึงจากผลรายเดือนของ ' + m.id + (isRe ? ' (kWh ที่ผลิตใช้เอง จากข้อมูลการปล่อยที่อนุมัติแล้ว)' : ' (ปริมาณที่ลดได้รายเดือน)') : (gE && gE.red === null ? 'รอค่า EF จึงยังคำนวณค่าคาดไม่ได้' : 'เพิ่มมาตรการนำร่องเข้าโครงการ แล้วระบบดึงผลรายเดือนมาเทียบให้') };
+        const sites = PI.sites.map((x, i) => ({ ...x, i })); const on = sites.filter((x) => x.on);
+        const kE = (x) => x.kwp * yld, kA = (x) => (perKwpAct === null ? null : x.kwp * perKwpAct); const tK = isRe ? ef.val / 1000 : 0.001; const unitCap = isRe ? (o ? o.capexKwp : 30000) : (gO ? gO.capex || 0 : 0);
+        const totE = on.reduce((t, x) => t + kE(x), 0), totA = perKwpAct === null ? null : on.reduce((t, x) => t + kA(x), 0); const capex = on.reduce((t, x) => t + x.kwp * (o ? o.capexKwp : 30000), 0);
+        out.gx.pi.sites = sites.map((x) => ({ n: x.n, kwp: String(x.kwp), on: x.on, real: !!x.real, e: this.f(kE(x), 0), a: kA(x) === null ? '—' : this.f(kA(x), 0), te: this.f(kE(x) * tK, 2), ta: kA(x) === null ? '—' : this.f(kA(x) * tK, 2), cap: B0(x.kwp * unitCap),
+          tog: () => setPI({ sites: PI.sites.map((z, j) => (j === x.i ? { ...z, on: !z.on } : z)) }) }));
+        out.gx.pi.tot = { e: this.f(totE, 0), a: totA === null ? '—' : this.f(totA, 0), te: this.f(totE * tK, 2), ta: totA === null ? '—' : this.f(totA * tK, 2), cap: B0(capex), save: isRe ? B0((totA === null ? totE : totA) * 4.18) : B0(gE ? gE.save / PI.kwp * on.reduce((t2x, x) => t2x + x.kwp, 0) : 0) };
+        // ผลต่อ % ไฟฟ้าหมุนเวียน (GS-002): นับเฉพาะองค์กรย่อยที่มีข้อมูลในระบบ
+        const kwhRows = c.em.filter((r) => r.unit === 'kWh' && r.ym > '2025-10' && r.ym <= '2026-10'); const tot = kwhRows.reduce((x, r) => x + r.qty, 0); const re = kwhRows.filter((r) => SM[r.srcId] && SM[r.srcId].re).reduce((x, r) => x + r.qty, 0);
+        const pilotYr = PI.kwp * (perKwpAct === null ? yld : perKwpAct); const pilotNow = kwhRows.filter((r) => r.srcId === 'SRC-E-0305').reduce((x, r) => x + r.qty, 0);
+        const realAdd = on.filter((x) => x.real).reduce((t, x) => t + (kA(x) === null ? kE(x) : kA(x)), 0) + (pilotYr - pilotNow);
+        const before = tot ? re / tot * 100 : 0, after = tot ? (re + realAdd) / tot * 100 : 0;
+        out.gx.pi.isRe = isRe;
+        out.gx.pi.re = { before: this.f(before, 1) + '%', after: this.f(after, 1) + '%', delta: '+' + this.f(after - before, 1) + ' จุด %', note: 'คิดจากไฟฟ้า 12 เดือนล่าสุดขององค์กรในระบบ (' + this.f(tot, 0) + ' kWh) · นับนำร่องเต็มปีและสาขาจริงที่เลือก · สาขาสมมติยังไม่มีข้อมูลการใช้ไฟในระบบ จึงไม่นับในสัดส่วน' };
+        out.gx.pi.dec = () => setPI({ pct: Math.max(50, PI.pct - 5) }); out.gx.pi.inc = () => setPI({ pct: Math.min(100, PI.pct + 5) });
+        out.gx.pi.check = { n, actSum, fromRows: !!m };
+        const red = ((totA === null ? totE : totA) + pilotYr) * tK;
+        const unitsAll = on.reduce((t2x, x) => t2x + x.kwp, 0) + PI.kwp;
+        summ = { red: !isRe && (!gE || gE.red === null) ? null : red, save: isRe ? ((totA === null ? totE : totA) + pilotYr) * 4.18 : (gE ? gE.save / Math.max(1, PI.kwp) * unitsAll : 0), capex, e: null, label: 'นำร่อง + ขยาย ' + on.length + ' จุด (ใช้ผลจริง)', kwh: (totA === null ? totE : totA) + pilotYr, reDelta: after - before };
+      }
+      // ===== เทียบทางเลือกที่ต้องเลือกอย่างเดียว
+      if (ps.pmode === 'excl') {
+        out.gx.isExcl = true; const EX = G.excl || {}; const L = G.opts.filter((o) => !o.next && !o.yld);
+        const evs = L.map((o) => ({ o, e: ev1(o) })); const cur = EX.sel && L.some((o) => o.id === EX.sel) ? EX.sel : (L[0] || {}).id;
+        const YRS = 8; const cum = (x) => { const out2 = [-x.e.capex]; for (let y = 1; y <= YRS; y++) { const f = x.o.ramp ? (x.o.ramp[y - 1] !== undefined ? x.o.ramp[y - 1] : 1) : 1; out2.push(out2[y - 1] + x.e.save * f); } return out2; };
+        const series = evs.map((x) => cum(x)); const mn = Math.min(0, ...series.flat()), mx = Math.max(1, ...series.flat()); const rng = mx - mn || 1;
+        const COL = ['#2E7BB8', '#0B9485', '#E0913F', '#7A5AF8'];
+        const be = (sr) => { const i = sr.findIndex((v) => v >= 0); if (i <= 0) return i === 0 ? 0 : null; const a2 = sr[i - 1], b2 = sr[i]; return i - 1 + (-a2) / (b2 - a2); };
+        const win = (vals, better) => { let bi = -1; vals.forEach((v, i) => { if (v === null || !isFinite(v)) return; if (bi < 0 || better(v, vals[bi])) bi = i; }); return bi; };
+        const rRed = win(evs.map((x) => x.e.red), (a2, b2) => a2 > b2), rCap = win(evs.map((x) => x.e.capex), (a2, b2) => a2 < b2), rSave = win(evs.map((x) => x.e.save), (a2, b2) => a2 > b2), rCpt = win(evs.map((x) => x.e.cpt), (a2, b2) => a2 < b2);
+        const bes = series.map(be); const rBe = win(bes, (a2, b2) => a2 < b2);
+        out.gx.ex = { cols: evs.map((x, i) => ({ l: x.o.l, c: COL[i % 4], on: x.o.id === cur, pick: () => updP({ gen: { ...G, excl: { ...EX, sel: x.o.id } } }) })),
+          rows: [['ลดได้ (tCO₂e/ปี เมื่อทำครบ)', evs.map((x) => t2(x.e.red)), rRed], ['เงินลงทุน (บาท)', evs.map((x) => B0(x.e.capex)), rCap], ['ประหยัดได้ (บาท/ปี)', evs.map((x) => B0(x.e.save)), rSave], ['ต้นทุนต่อตัน (บาท/t)', evs.map((x) => (x.e.cpt === null ? '—' : B0(x.e.cpt))), rCpt], ['จุดคุ้มทุน', bes.map((v) => (v === null ? 'ไม่คืนทุนใน ' + YRS + ' ปี' : (v === 0 ? 'ทันที (ไม่ลงทุนเพิ่ม)' : 'ปีที่ ' + this.f(v, 1)))), rBe], ['หมายเหตุ', evs.map((x) => (x.o.ramp ? 'ทยอยเปลี่ยนเมื่อหลอดเสีย ลดได้ครบในปีที่ ' + x.o.ramp.length : '—')), -1]]
+            .map(([l, v, w]) => ({ l, cells: v.map((z, i) => ({ v: z, bg: i === w ? '#E3F5EF' : 'transparent', fw: i === w ? '600' : '400' })) })),
+          lines: series.map((sr, i) => ({ c: COL[i % 4], d: sr.map((v, y) => (y ? 'L' : 'M') + (y / YRS * 100).toFixed(2) + ' ' + ((mx - v) / rng * 100).toFixed(2)).join(' ') })),
+          zero: ((mx - 0) / rng * 100).toFixed(2), yrs: Array.from({ length: YRS + 1 }, (_, y) => ({ y: String(y), x: (y / YRS * 100).toFixed(2) })),
+          dots: bes.map((v, i) => (v === null ? null : { x: (v / YRS * 100).toFixed(2), yb: ((0 - mn) / rng * 100).toFixed(2), c: COL[i % 4], l: v === 0 ? 'ทันที' : 'ปีที่ ' + this.f(v, 1) })).filter(Boolean),
+          ticks: [mx, (mx + mn) / 2, mn].map((v) => ({ l: this.f(v / 1000, 0) + 'k', b: ((v - mn) / rng * 100).toFixed(1) })) };
+        [0, 1, 2, 3].forEach((i) => { const L2 = out.gx.ex.lines[i]; out.gx.ex['d' + i] = L2 ? L2.d : ''; out.gx.ex['c' + i] = L2 ? L2.c : 'transparent'; });
+        const sel = evs.find((x) => x.o.id === cur) || evs[0]; out.gx.ex.selL = sel ? 'เลือก: ' + sel.o.l : '';
+        summ = sel ? { red: sel.e.red, save: sel.e.save, capex: sel.e.capex, e: sel.e, label: sel.o.l } : null;
+      }
+      out.gx.pendEF = [...pendAll]; out.gx.hasPendEF = pendAll.size > 0; out.gx.pendL = 'รอค่า EF ในคลัง: ' + [...pendAll].join(' · ') + ' · ระบบยังไม่คำนวณส่วนนี้ และไม่ใส่ตัวเลขแทน';
+    }
+    // ===== ตัวชี้วัดเฉพาะประเภท (แท็บภาพรวม)
+    const kp = [];
+    if (summ) {
+      kp.push(['ลดได้ตามแผน (ค่าคาดการณ์)', summ.red === null ? 'รอค่า EF' : this.f(summ.red, 2) + ' tCO₂e/ปี']); kp.push(['ประหยัดได้', B0(summ.save) + ' บาท/ปี']); kp.push(['เงินลงทุน', B0(summ.capex) + ' บาท']);
+      const q = summ.e ? summ.e.qty : {}; const qs = (k) => this.f(q[k] || 0, 0);
+      if (ps.ptype === 're') kp.push(['ผลิตไฟได้', this.f(summ.kwh || 0, 0) + ' kWh/ปี · สัดส่วน RE เพิ่ม ' + this.f(summ.reDelta || 0, 1) + ' จุด %']);
+      if (ps.ptype === 'veh') { const nU = ps.gen.phase ? ps.gen.phase.steps.reduce((a, x) => a + x.n, 0) : 0; kp.push(['ลิตรที่ลด', qs('dsl') + ' ลิตร/ปี · เปลี่ยน ' + nU + ' คัน']); }
+      if (ps.ptype === 'trav') { const B = ps.gen.bases.fl; kp.push(['เที่ยวบินที่ลด', (B ? this.f((q.fl || 0) / B.perTrip, 1) : '0') + ' เที่ยว/ปี · ' + qs('fl') + ' pkm']); }
+      if (ps.ptype === 'waste') kp.push(['ลดการฝังกลบ', qs('lf') + ' kg/ปี · กระดาษ ' + qs('paper') + ' รีม/ปี']);
+      if (ps.ptype === 'eff') kp.push(['kWh ที่ลด', this.f(Object.values(q).reduce((a, x) => a + x, 0), 0) + ' kWh/ปี']);
+    }
+    out.gx.summL = summ ? summ.label + ' · ' + (summ.red === null ? 'รอค่า EF' : 'ลดได้ ' + this.f(summ.red, 2) + ' t/ปี') : '';
+    out.ovx = { has: kp.length > 0, kp: kp.map(([k, v]) => ({ k, v })), ty: ty.l, tyIc: ty.ic, mo: mo.l, label: summ ? summ.label : '', sample: !!ps.sample };
+    if (ps.air) { const A = this._ovxAir || { kp: [], label: '' }; out.ovx = { has: A.kp.length > 0, kp: A.kp.map(([k, v]) => ({ k, v })), ty: ty.l + ' · แอร์', tyIc: ty.ic, mo: mo.l, label: A.label, sample: false }; }
+    // ===== หลักฐานที่ต้องเก็บ
+    const est = ps.evidSt || {};
+    out.evx = { ty: ty.l, items: ty.evid.map(([n, f], i) => { const files = est[i] || []; return { n, f, files: files.map((x) => ({ x })), has: files.length > 0, none: files.length === 0, st: files.length ? 'แนบแล้ว ' + files.length + ' ไฟล์' : 'ยังไม่มีไฟล์', bg: files.length ? '#E3F5EF' : '#FFF4E5', fg: files.length ? '#0B7A6D' : '#8A4B08',
+      add: () => updP({ evidSt: { ...est, [i]: [...files, n + ' ' + (f === 'รายเดือน' ? 'ต.ค. 2026' : '') + ' (ไฟล์ตัวอย่าง).pdf'] } }), canAdd: c.R.edit }; }),
+      fromM: c.ms.filter((m) => m.proj === ps.id && c.canSee(m.org)).flatMap((m) => (m.evid || []).map((e) => ({ e, m: m.id }))) };
+    out.evx.noM = out.evx.fromM.length === 0; const nOk = out.evx.items.filter((x) => x.has).length; out.evx.sum = 'แนบแล้ว ' + nOk + ' จาก ' + out.evx.items.length + ' รายการ';
+    // ===== ป้ายประเภทและรูปแบบแผนที่หัวโครงการ + เปลี่ยนภายหลัง
+    out.pdx = { ty: ty.l + (ps.air ? ' · แอร์' : ''), tyIc: ty.ic, mo: mo.l, canChg: c.R.edit, chg: () => this.setState({ pChg: { ptype: ps.ptype, pmode: ps.pmode } }) };
+    const pc = s.pChg; out.pChgOpen = !!pc;
+    out.pChg = pc ? { title: 'เปลี่ยนประเภทหรือรูปแบบแผนของ ' + ps.id,
+      types: TY.map((x) => ({ v: x.k, l: x.l })), modes: MO.map((x) => ({ v: x.k, l: x.l })), ptype: pc.ptype, pmode: pc.pmode,
+      onT: (e) => this.setState({ pChg: { ...pc, ptype: e.target.value } }), onM: (e) => this.setState({ pChg: { ...pc, pmode: e.target.value } }),
+      warn: pc.ptype !== ps.ptype || pc.pmode !== ps.pmode, same: pc.ptype === ps.ptype && pc.pmode === ps.pmode, warnL: 'แผนจำลองเดิมของโครงการนี้จะถูกคำนวณใหม่ตามประเภทและรูปแบบแผนที่เลือก' + (ps.air ? ' (ทางเลือกของแอร์จะเปลี่ยนเป็นคลังทางเลือกของประเภทใหม่)' : '') + ' · มาตรการและผลรายเดือนที่มีอยู่ไม่เปลี่ยน',
+      close: () => this.setState({ pChg: null }),
+      ok: () => { const same = pc.ptype === ps.ptype && ps.gen && !ps.air; const gen = same ? { ...this.genDefault(pc.ptype, pc.pmode, ps, c), bases: ps.gen.bases, opts: ps.gen.opts, budget: ps.gen.budget || 100000, goal: ps.gen.goal || { kind: 'pct', v: 20 }, excl: ps.gen.excl || { sel: (ps.gen.opts[0] || {}).id }, phase: ps.gen.phase, pilot: ps.gen.pilot } : this.genDefault(pc.ptype, pc.pmode, { ...ps, srcIds: [...new Set([ps.org, ...c.ms.filter((m) => m.proj === ps.id).map((m) => m.org)])].flatMap((og) => this.srcs().filter((S) => S.org === og && tyOf(pc.ptype).of(S) && !S.re).map((S) => S.id)) }, c);
+        if (pc.pmode === 'phase' && !gen.phase) gen.phase = this.genDefault(pc.ptype, 'phase', ps, c).phase; if (pc.pmode === 'pilot' && !gen.pilot) gen.pilot = this.genDefault(pc.ptype, 'pilot', ps, c).pilot;
+        const keepAir = ps.air && pc.ptype === 'eff' && pc.pmode === 'goal'; this.setState({ projects: P.map((x) => (x.id === ps.id ? { ...x, ptype: pc.ptype, pmode: pc.pmode, air: keepAir, gen: keepAir ? x.gen : gen } : x)), sim: { ...s.sim, [ps.id]: keepAir ? s.sim[ps.id] : this.defSim({ ...ps, air: false, gen }) }, simStep: 1 }); this.setState({ pChg: null, flash: ps.id + ' เปลี่ยนเป็น ' + tyOf(pc.ptype).l + ' · ' + moOf(pc.pmode).l + ' แล้ว — คำนวณแผนจำลองใหม่' }); } } : { types: [], modes: [] };
+    return out;
+  }
+  vGenAir(c) { const p1 = this._lastP1; this._ovxAir = p1 && p1.ovxAir; return this.vGen(c); }
   vP1(c) {
     const s = c.s; const out = {};
     const num = (v) => { const x = parseFloat(v); return isNaN(x) ? 0 : x; };
@@ -4269,19 +4936,22 @@ class Component extends DCLogic {
     const apprOf = (p) => this.sumResults(c.ms.filter((m) => m.proj === p.id && c.canSee(m.org)), c.AG).red;
     // โครงการหลายองค์กรย่อย: แสดงองค์กรจากมาตรการในโครงการ
     const orgsOf = (p) => [...new Set([p.org, ...c.ms.filter((m) => m.proj === p.id).map((m) => m.org)])];
-    const tab = ['ov', 'sim', 'tv', 'list'].includes(s.pTab) ? s.pTab : 'list';
+    const tab = ['ov', 'sim', 'ev', 'tv', 'list'].includes(s.pTab) ? s.pTab : 'list';
     const q = (s.pQ || '').trim().toLowerCase();
-    out.pList = P.filter((p) => !q || (p.id + ' ' + p.name + ' ' + p.org).toLowerCase().includes(q)).map((p) => {
+    const TYx = this.PTYPES(), MOx = this.PMODES(); const fT = s.pfT || 'all', fM = s.pfM || 'all';
+    out.pfT = fT; out.pfM = fM; out.pfTOpts = TYx.map((x) => ({ v: x.k, l: x.l })); out.pfMOpts = MOx.map((x) => ({ v: x.k, l: x.l })); out.onPfT = (e) => this.setState({ pfT: e.target.value }); out.onPfM = (e) => this.setState({ pfM: e.target.value });
+    out.pList = P.filter((p) => (!q || (p.id + ' ' + p.name + ' ' + p.org).toLowerCase().includes(q)) && (fT === 'all' || p.ptype === fT) && (fM === 'all' || p.pmode === fM)).map((p) => {
+      const tyX = TYx.find((x) => x.k === p.ptype) || TYx[5]; const moX = MOx.find((x) => x.k === p.pmode) || MOx[0];
       const kids = c.ms.filter((m) => m.proj === p.id); const appr = apprOf(p);
       const first = (kids[0] || {}).id || null;
-      return { id: p.id, name: p.name, org: orgsOf(p).join(', '), period: p.period, n: String(kids.length), appr: this.ft(appr), prog: String(p.progress), goalT: p.goalT ? this.f(p.goalT) : '—', gw: p.goalT ? this.f(Math.min(100, appr / p.goalT * 100), 0) : '0', nPlans: String(nPl(p)), ...tvB(p), ...stB(p),
+      return { tourT: p.id === 'PJ-003' ? 'plist-types' : (p.id === 'PJ-004' ? 'plist-modes' : ''), tyL: tyX.l + (p.air ? ' · แอร์' : ''), tyIc: tyX.ic, moL: moX.l, sample: !!p.sample, id: p.id, name: p.name, org: p.orgsL || orgsOf(p).join(', '), period: p.period, n: String(kids.length), appr: this.ft(appr), prog: String(p.progress), goalT: p.goalT ? this.f(p.goalT) : '—', gw: p.goalT ? this.f(Math.min(100, appr / p.goalT * 100), 0) : '0', nPlans: String(nPl(p)), ...tvB(p), ...stB(p),
         go: () => this.setState({ projSel: p.id, projChild: first, pTab: 'ov' }), goSim: () => this.setState({ projSel: p.id, projChild: first, pTab: 'sim' }) };
     });
     out.pNone = out.pList.length === 0; out.pRange = out.pList.length ? '1–' + out.pList.length + ' จาก ' + out.pList.length : '0–0 จาก 0';
     out.pQ = s.pQ || ''; out.onPQ = (e) => this.setState({ pQ: e.target.value });
     out.pCountL = 'ทั้งหมด ' + P.length + ' โครงการ';
-    out.pTabOv = tab === 'ov'; out.pTabSim = tab === 'sim'; out.pTabTv = tab === 'tv'; out.pTabList = tab === 'list'; out.pHasSel = tab !== 'list';
-    out.pTabs = [['ov', 'ภาพรวม'], ['sim', 'แผนจำลอง · ' + nPl(ps) + ' แผน'], ['tv', 'การยื่น T-VER']].map(([k, l]) => { const on = tab === k; return { l, on: on ? 'true' : 'false', go: () => this.setState({ pTab: k }) }; });
+    out.pTabOv = tab === 'ov'; out.pTabSim = tab === 'sim'; out.pTabEv = tab === 'ev'; out.pTabTv = tab === 'tv'; out.pTabList = tab === 'list'; out.pHasSel = tab !== 'list';
+    out.pTabs = [['ov', 'ภาพรวม'], ['sim', ps.gen && !ps.air ? 'แผนจำลอง · ' + (this.PMODES().find((x) => x.k === ps.pmode) || {}).l : 'แผนจำลอง · ' + nPl(ps) + ' แผน'], ['ev', 'หลักฐานที่ต้องเก็บ'], ['tv', 'การยื่น T-VER']].map(([k, l]) => { const on = tab === k; return { l, on: on ? 'true' : 'false', go: () => this.setState({ pTab: k }) }; });
     out.pBack = () => this.setState({ pTab: 'list' });
     out.pSelV = ps.id; out.pSelOpts = P.map((p) => ({ v: p.id, l: p.id + ' · ' + p.name })); out.onPSel = (e) => { const id = e.target.value; const k0 = c.ms.find((m) => m.proj === id); this.setState({ projSel: id, projChild: k0 ? k0.id : null }); };
     const kids = c.ms.filter((m) => m.proj === ps.id);
@@ -4339,7 +5009,16 @@ class Component extends DCLogic {
     if (pf) {
       const setPf = (o) => this.setState({ pForm: { ...pf, ...o } });
       const miss = !pf.name.trim();
-      out.pf = { ...pf, tNo: !pf.tver, tYes: !!pf.tver, noBd: pf.tver ? '#C4C4C4' : '#0B9485', noBg: pf.tver ? '#FFFFFF' : '#F1FAF7', yesBd: pf.tver ? '#0B9485' : '#C4C4C4', yesBg: pf.tver ? '#F1FAF7' : '#FFFFFF',
+      const TYf = this.PTYPES(), MOf = this.PMODES(); const stp = [1, 2, 3].includes(pf.step) ? pf.step : 1; const tyC = TYf.find((x) => x.k === pf.ptype) || null;
+      const yrT = (ids) => ids.reduce((a, id) => a + c.em.filter((r) => r.srcId === id && r.ym > '2025-10' && r.ym <= '2026-10').reduce((t, r) => t + r.qty * this.srcMap()[id].ef.val / 1000, 0), 0);
+      const tyCards = TYf.map((x) => { const ids = this.srcs().filter((S) => c.canSee(S.org) && x.of(S) && !S.re).map((S) => S.id); const reIds = this.srcs().filter((S) => c.canSee(S.org) && x.of(S) && S.re); const t = yrT(ids); const on = pf.ptype === x.k; const has = ids.length > 0 || reIds.length > 0;
+        return { k: x.k, l: x.l, d: x.d, ic: x.ic, sc: x.sc, ex: x.ex.join(' · '), kpi: x.kpi, has, dim: has ? '1' : '0.55', none: !has, emL: has ? (x.k === 'custom' ? 'ทุกกิจกรรม · ' : [...new Set(ids.map((id) => this.atNo(id)))].slice(0, 3).join(', ') + ' · ') + this.f(t, 2) + ' tCO₂e/ปี' : 'ยังไม่มีกิจกรรม · เพิ่มในเมนูการปล่อย GHGs', on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#D6DAE0', bg: on ? '#F1FAF7' : '#FFFFFF', pick: () => setPf({ ptype: x.k, pmode: pf.pmode || x.rec || '' }) }; });
+      const moCards = MOf.map((x) => { const on = pf.pmode === x.k; return { k: x.k, l: x.l, fit: x.fit, need: x.need, th0: x.th[0], th1: x.th[1], th2: x.th[2], rec: !!tyC && tyC.rec === x.k, on: on ? 'true' : 'false', bd: on ? '#0B9485' : '#D6DAE0', bg: on ? '#F1FAF7' : '#FFFFFF', pick: () => setPf({ pmode: x.k }) }; });
+      const SNp = [['ลดเรื่องอะไร', tyC ? tyC.l : 'เลือกประเภทโครงการ'], ['วางแผนแบบไหน', pf.pmode ? (MOf.find((x) => x.k === pf.pmode) || {}).l : 'เลือกรูปแบบแผน'], ['ข้อมูลโครงการ', 'ชื่อ ระยะเวลา เป้า งบ การยื่น']];
+      const pfx = { steps: SNp.map(([t, sum], i) => { const n = i + 1; const on = n === stp; const can = n === 1 || (n === 2 && !!pf.ptype) || (n === 3 && !!pf.ptype && !!pf.pmode); return { n: String(n), t, sum, line: i < SNp.length - 1, cur: on ? 'step' : 'false', fw: on ? '600' : '400', nb: n <= stp ? '#0B9485' : '#BDBDBD', go: () => (can ? setPf({ step: n }) : null), dis: !can }; }),
+        s1: stp === 1, s2: stp === 2, s3: stp === 3, tyCards, moCards, back: () => setPf({ step: stp - 1 }), next: () => setPf({ step: stp + 1 }), noNext: (stp === 1 && !pf.ptype) || (stp === 2 && !pf.pmode), notS3: stp !== 3, notS1: stp !== 1,
+        tyL: tyC ? tyC.l : '', moL: pf.pmode ? (MOf.find((x) => x.k === pf.pmode) || {}).l : '', tverHint: !!tyC && tyC.tver, tverHintL: 'อาจเข้าข่ายระเบียบวิธี T-VER · ต้องตรวจกับผู้ทวนสอบ', recL: tyC && tyC.rec ? 'ระบบแนะนำ “' + (MOf.find((x) => x.k === tyC.rec) || {}).l + '” สำหรับ' + tyC.l : 'ประเภทกำหนดเองยังไม่มีรูปแบบที่แนะนำ' };
+      out.pf = { ...pf, ...pfx, tNo: !pf.tver, tYes: !!pf.tver, noBd: pf.tver ? '#C4C4C4' : '#0B9485', noBg: pf.tver ? '#FFFFFF' : '#F1FAF7', yesBd: pf.tver ? '#0B9485' : '#C4C4C4', yesBg: pf.tver ? '#F1FAF7' : '#FFFFFF',
         orgs: ['สำนักงานใหญ่', 'สาขาโล-คาร์บ', 'สาขานำร่อง'].filter((o) => c.canSee(o)).map((v) => ({ v })), goals: c.G.filter((g) => g.type === 'abs' || g.type === 'int').map((g) => ({ v: g.code, l: g.code + ' · ' + g.name })),
         onName: (e) => setPf({ name: e.target.value }), onOrg: (e) => setPf({ org: e.target.value }), onOwner: (e) => setPf({ owner: e.target.value }), months: [{ v: '', l: 'เดือน' }, ...['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'].map((l, i) => ({ v: String(i + 1).padStart(2, '0'), l }))], years: [{ v: '', l: 'ปี ค.ศ.' }, ...Array.from({ length: 10 }, (_, i) => ({ v: String(2024 + i), l: String(2024 + i) }))], sM: (pf.start || '').slice(5, 7), sY: (pf.start || '').slice(0, 4), eM: (pf.end || '').slice(5, 7), eY: (pf.end || '').slice(0, 4), onsM: (e) => setPf({ start: (pf.start || '').slice(0, 4) + '-' + e.target.value }), onsY: (e) => setPf({ start: e.target.value + '-' + (pf.start || '').slice(5, 7) }), oneM: (e) => setPf({ end: (pf.end || '').slice(0, 4) + '-' + e.target.value }), oneY: (e) => setPf({ end: e.target.value + '-' + (pf.end || '').slice(5, 7) }), onBudget: (e) => setPf({ budget: e.target.value }), onGoalT: (e) => setPf({ goalT: e.target.value }), onGoal: (e) => setPf({ goal: e.target.value }),
         pickNo: () => setPf({ tver: false }), pickYes: () => setPf({ tver: true }), miss: miss && pf.tried, nameBd: miss && pf.tried ? '#D9453B' : '#C4C4C4', dis: false, saveL: pf.tver ? 'บันทึกและเริ่มขั้นตอน T-VER' : 'บันทึกโครงการ',
@@ -4348,9 +5027,10 @@ class Component extends DCLogic {
           if (miss) { setPf({ tried: true }); setTimeout(() => { try { const el = document.querySelector('[data-pferr="name"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); } } catch (e) {} }, 60); return; }
           const id = 'PJ-' + String(P.length + 1).padStart(3, '0'); const ml = (ym) => (/^\d{4}-\d{2}$/.test(ym || '') ? this.mL(ym) : '—');
           const np = { id, name: pf.name.trim(), org: pf.org, owner: pf.owner.trim() || c.R.user, progress: 0, period: ml(pf.start) + ' – ' + ml(pf.end), goalT: num(pf.goalT), goal: pf.goal, tver: !!pf.tver, tverStep: pf.tver ? 1 : 0, pOnly: [['งบประมาณโครงการ', pf.budget ? this.f(num(pf.budget), 0) + ' บาท' : '—'], ['การยื่น', pf.tver ? 'ยื่น T-VER (ผ่านผู้ทวนสอบและ อบก.)' : 'บันทึกในระบบเท่านั้น']] };
+          np.ptype = pf.ptype || 'custom'; np.pmode = pf.pmode || 'goal'; np.budget = num(pf.budget); np.evidSt = {}; const Tn = this.PTYPES().find((x) => x.k === np.ptype); np.srcIds = this.srcs().filter((S) => S.org === np.org && Tn && Tn.of(S) && !S.re).map((S) => S.id); np.gen = this.genDefault(np.ptype, np.pmode, np, c);
           this.setState({ projects: [...P, np], projSel: id, projChild: null, pForm: null, pTab: 'sim', sim: { ...s.sim, [id]: this.defSim(np) }, flash: 'สร้าง ' + id + ' แล้ว' + (np.tver ? ' · ตั้งเป็นยื่น T-VER (ขั้นแจ้งความประสงค์)' : ' · บันทึกในระบบ') + ' — เริ่มจำลองทางเลือกการลดได้เลย' });
         } };
-    } else out.pf = { orgs: [], goals: [] };
+    } else out.pf = { orgs: [], goals: [], steps: [], tyCards: [], moCards: [] };
 
     // ---------- current emissions by scope (Targets) ----------
     const tOf = (r) => r.qty * this.srcMap()[r.srcId].ef.val / 1000;
@@ -4501,45 +5181,12 @@ class Component extends DCLogic {
     out.maccUn = un; out.hasUn = un.length > 0;
 
     // ---------- scenario (แท็บแผนจำลองในโครงการ) ----------
-    const SM = s.sim[ps.id] || this.defSim(ps);
+    const isGen = !!(ps.gen && !ps.air); const SM0 = s.sim[ps.id]; const SM = SM0 && !SM0.gen ? SM0 : this.defSimAir(ps);
     const setSM = (o) => this.setState({ sim: { ...s.sim, [ps.id]: { ...SM, ...o } } });
     const SRC = this.srcMap()[SM.src]; const EF = SRC.ef.val;
     const meter = c.em.filter((x) => x.srcId === SM.src && x.ym > '2025-10' && x.ym <= '2026-10').reduce((a, x) => a + x.qty, 0);
     const B = SM.b; const O = SM.o;
-    const A0 = B.seer > 0 ? B.n * B.btu * B.h * B.d / (B.seer * 1000) : 0;
-    const kOf = () => Math.min(O.btu.k, B.n);
-    const fac = {
-      inv: () => (O.inv.seer > 0 ? B.seer / O.inv.seer : 1),
-      btu: () => (B.n * B.btu > 0 ? (B.n * B.btu - kOf() * (B.btu - O.btu.btu)) / (B.n * B.btu) : 1),
-      hrs: () => (B.h > 0 ? O.hrs.h / B.h : 1),
-      temp: () => Math.max(0, 1 - O.temp.pct / 100 * (O.temp.t - B.temp)),
-      half: () => (B.n > 0 ? Math.min(O.half.m, B.n) / B.n : 1)
-    };
-    const capexOf = { inv: () => B.n * O.inv.cost, btu: () => kOf() * O.btu.cost, hrs: () => B.n * O.hrs.cost, temp: () => 0, half: () => B.n * O.half.cost, solar: () => O.solar.kwp * O.solar.cost };
-    const opexOf = { solar: () => 0.01 * O.solar.kwp * O.solar.cost };
-    const lifeOf = { inv: 10, btu: 10, hrs: 5, temp: 10, half: 5, solar: 25 };
-    const evalSet = (keys) => {
-      const has = (k) => keys.includes(k);
-      let f = 1; ['inv', 'btu', 'hrs', 'temp'].forEach((k) => { if (has(k)) f *= fac[k](); });
-      let acAfter = A0 * f; let fan = 0;
-      if (has('half')) { acAfter *= fac.half(); fan = B.n * O.half.fanW * (has('hrs') ? O.hrs.h : B.h) * B.d / 1000; }
-      const acRed = A0 - acAfter - fan;
-      const gen = has('solar') ? O.solar.kwp * O.solar.yld : 0;
-      const solRed = Math.max(0, Math.min(gen, meter - Math.max(0, acRed)));
-      const kwh = acRed + solRed;
-      const capex = keys.reduce((a, k) => a + capexOf[k](), 0);
-      const opex = keys.reduce((a, k) => a + (opexOf[k] ? opexOf[k]() : 0), 0);
-      const life = capex > 0 ? keys.reduce((a, k) => a + capexOf[k]() * lifeOf[k], 0) / capex : (keys.length ? Math.max(...keys.map((k) => lifeOf[k])) : 1);
-      return { kwh, t: kwh * EF / 1000, capex, opex, save: kwh * B.tariff, life };
-    };
-    const DEF = [
-      { k: 'inv', t: 'เปลี่ยนเป็นแอร์อินเวอร์เตอร์', d: 'เปลี่ยนทุกเครื่องเป็นรุ่นอินเวอร์เตอร์ ค่า SEER สูงขึ้น', ip: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9', f: [['seer', 'SEER ใหม่', '', 0.5], ['cost', 'ราคา/เครื่อง', 'บาท', 1000]], fx: 'สูตร: kWh แอร์ × SEER เดิม ÷ SEER ใหม่', chg: () => 'SEER ' + this.f(B.seer, 1) + ' → ' + this.f(O.inv.seer, 1) },
-      { k: 'btu', t: 'ลดขนาด BTU ให้พอดีห้อง', d: 'เปลี่ยนบางเครื่องที่ใหญ่เกินห้องเป็น BTU ที่เล็กลง', ip: 'M4 5h16v9H4zM8 19h8M7.5 9.5h5', f: [['k', 'เครื่องที่เปลี่ยน', 'เครื่อง', 1], ['btu', 'BTU ใหม่', 'BTU', 1000], ['cost', 'ราคา/เครื่อง', 'บาท', 1000]], fx: 'สูตร: kWh แอร์ × BTU รวมหลังเปลี่ยน ÷ BTU รวมเดิม', warn: 'ใช้ได้เฉพาะห้องที่แอร์ใหญ่เกินภาระความร้อนจริง ถ้า BTU ไม่พอ เครื่องจะทำงานตลอดและอาจไม่ประหยัด · ตรวจขนาดห้องก่อน', chg: () => kOf() + ' เครื่อง ' + this.f(B.btu, 0) + ' → ' + this.f(O.btu.btu, 0) + ' BTU' },
-      { k: 'hrs', t: 'ลดชั่วโมงเปิดแอร์', d: 'ตั้งเวลาเปิด–ปิดให้ตรงกับเวลาใช้งานจริง', ip: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2', f: [['h', 'ชม./วัน ใหม่', 'ชม.', 0.5], ['cost', 'ตัวตั้งเวลา/เครื่อง', 'บาท', 500]], fx: 'สูตร: kWh แอร์ × ชม.ใหม่ ÷ ชม.เดิม', chg: () => this.f(B.h, 1) + ' → ' + this.f(O.hrs.h, 1) + ' ชม./วัน' },
-      { k: 'temp', t: 'ปรับอุณหภูมิให้สูงขึ้น', d: 'ตั้งอุณหภูมิสูงขึ้น ไม่ต้องลงทุน', ip: 'M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0zM12 10v6', f: [['t', 'อุณหภูมิใหม่', '°C', 0.5], ['pct', 'ประหยัดต่อ 1°C', '%', 1]], fx: 'สูตร: kWh แอร์ × (1 − % ต่อองศา × องศาที่เพิ่ม) · % ต่อองศาเป็นค่าสมมติ รอยืนยัน', chg: () => this.f(B.temp, 1) + ' → ' + this.f(O.temp.t, 1) + ' °C' },
-      { k: 'half', t: 'เปิดแอร์บางเครื่อง + ใช้พัดลม', d: 'เปิดแอร์น้อยลง แล้วใช้พัดลมช่วย · คิดไฟพัดลมเพิ่มด้วย', ip: 'M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4zM12 10c0-4 1-7 4-7M14 12c4 0 7 1 7 4M12 14c0 4-1 7-4 7M10 12c-4 0-7-1-7-4', f: [['m', 'แอร์ที่ยังเปิด', 'เครื่อง', 1], ['fanW', 'พัดลม', 'W/ตัว', 5], ['cost', 'ราคาพัดลม/ตัว', 'บาท', 100]], fx: 'สูตร: kWh แอร์ × เครื่องที่เปิด ÷ ทั้งหมด + ไฟพัดลม (1 ตัวต่อแอร์ 1 เครื่อง)', chg: () => 'เปิด ' + Math.min(O.half.m, B.n) + ' จาก ' + B.n + ' เครื่อง + พัดลม' },
-      { k: 'solar', t: 'ติดโซลาร์รูฟท็อปเพิ่ม', d: 'เปลี่ยนไฟจากระบบสายส่งเป็นไฟโซลาร์ที่ผลิตใช้เอง', ip: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4', f: [['kwp', 'ขนาดระบบ', 'kWp', 0.5], ['yld', 'ผลิตไฟได้', 'kWh/kWp/ปี', 50], ['cost', 'ราคา/kWp', 'บาท', 1000]], fx: 'สูตร: kWp × kWh ต่อ kWp ต่อปี (ไม่เกินไฟที่ใช้จริง) · ค่าบำรุงรักษา 1% ของเงินลงทุน/ปี', chg: () => this.f(O.solar.kwp, 1) + ' kWp' }
-    ];
+    const { A0, kOf, evalSet, DEF, fields: AFIELDS } = this.airType(B, O, meter, EF);
     const ind = DEF.map((D) => ({ D, e: evalSet([D.k]) }));
     const maxT = Math.max(...ind.map((x) => x.e.t), 0.0001);
     const topRed = ind.reduce((bst, x) => (x.e.t > bst.e.t ? x : bst), ind[0]);
@@ -4553,7 +5200,7 @@ class Component extends DCLogic {
     sm.efL = 'ตัวคูณการปล่อย ' + this.f(EF, 4) + ' ' + SRC.ef.unit + ' (' + SRC.ef.ref + ')';
     sm.a0L = 'kWh/ปี = เครื่อง × BTU × ชม./วัน × วัน/ปี ÷ (SEER × 1,000) = ' + this.f(B.n, 0) + ' × ' + this.f(B.btu, 0) + ' × ' + this.f(B.h, 1) + ' × ' + this.f(B.d, 0) + ' ÷ (' + this.f(B.seer, 1) + ' × 1,000) = ' + this.f(A0, 0) + ' kWh/ปี';
     sm.baseKpi = [['ไฟมิเตอร์ 12 เดือน', this.f(meter, 0), 'kWh/ปี', '#F7F7F7'], ['ไฟของแอร์ (ประมาณ)', this.f(A0, 0), 'kWh/ปี · ' + (meter ? this.f(A0 / meter * 100, 0) : '—') + '% ของมิเตอร์', '#F4F8FD'], ['การปล่อยจากแอร์', this.f(A0 * EF / 1000), 'tCO₂e/ปี', '#FFF6EC']].map(([k, v, u, bg]) => ({ k, v, u, bg }));
-    sm.bFields = [['n', 'จำนวนแอร์', 'เครื่อง', 1], ['btu', 'ขนาด', 'BTU/ชม.', 1000], ['seer', 'ประสิทธิภาพ (SEER)', '', 0.5], ['h', 'เปิดต่อวัน', 'ชม.', 0.5], ['d', 'วันทำการต่อปี', 'วัน', 1], ['temp', 'อุณหภูมิที่ตั้ง', '°C', 0.5], ['tariff', 'ค่าไฟเฉลี่ย', 'บาท/kWh', 0.01]].map(([fk, l, u, st]) => ({ l, u, step: String(st), v: String(B[fk]), set: (e) => setB(fk, e.target.value) }));
+    sm.bFields = AFIELDS.map(([fk, l, u, st]) => ({ l, u, step: String(st), v: String(B[fk]), set: (e) => setB(fk, e.target.value) }));
     sm.warn = A0 > meter * 0.9 ? 'ไฟของแอร์ที่ประมาณได้ (' + this.f(A0, 0) + ' kWh) ใกล้หรือมากกว่าไฟทั้งมิเตอร์ (' + this.f(meter, 0) + ' kWh) · ตรวจจำนวนเครื่อง ชั่วโมง หรือ SEER อีกครั้ง' : '';
     sm.hasWarn = !!sm.warn;
     sm.opts = ind.map(({ D, e }) => {
@@ -4672,20 +5319,74 @@ class Component extends DCLogic {
       { l: 'เทียบเป้าองค์กร ' + g.code, cells: pv.map((x) => { const ok = x.gg.simV !== null && x.gg.tv !== null && x.gg.simV <= x.gg.tv; return { v: x.gg.simV === null || x.gg.tv === null ? 'รอข้อมูล' : (ok ? 'ถึงเป้า' : 'ยังขาด ' + this.f(x.gg.simV - x.gg.tv, d)), fw: ok ? '600' : '400', bg: ok ? '#E3F5EF' : '#FFF8EE' }; }) }
     ];
     sm.hasPCmp = pv.length >= 2; sm.noPCmp = !sm.hasPCmp;
+    // ----- โครงการประเภทอื่น (ไม่ใช่แอร์): ขั้น 2–3 ใช้การ์ดและตารางเดิม แต่คำนวณจากคลังทางเลือกของประเภท
+    let genSN = null;
+    if (isGen) {
+      const G = ps.gen; const SG = s.sim[ps.id] || {}; const cmpG = SG.cmp || [];
+      const setSG = (o) => this.setState({ sim: { ...s.sim, [ps.id]: { ...SG, ...o } } });
+      const ty = this.PTYPES().find((x) => x.k === ps.ptype) || this.PTYPES()[5]; const mo = this.PMODES().find((x) => x.k === ps.pmode) || this.PMODES()[0];
+      const setOpt = (id, o) => this.setState({ projects: s.projects.map((x) => (x.id === ps.id ? { ...x, gen: { ...x.gen, opts: x.gen.opts.map((z) => (z.id === id ? { ...z, ...o } : z)) } } : x)) });
+      const bk = Object.keys(G.bases); const b0 = G.bases[bk[0]] || { unit: '', l: '' };
+      const baseKnown = bk.length > 0 && bk.every((k) => this.efOf(G.bases[k].efKey).ef);
+      const baseT = bk.reduce((a, k) => { const E = this.efOf(G.bases[k].efKey); return a + (E.ef ? G.bases[k].qty * E.ef.val / 1000 : 0); }, 0);
+      const gE = (o) => { const e = this.genEval(G, [{ id: o.id }]); return { e, x: { t: e.red === null ? 0 : e.red, capex: e.capex, opex: 0, save: e.save, life: o.life || 1, kwh: 0 } }; };
+      const L = G.opts.map((o) => ({ o, ...(o.next ? { e: null, x: null } : gE(o)) }));
+      const okL = L.filter((z) => z.e && z.e.red !== null);
+      const top = okL.reduce((b, z) => (!b || z.e.red > b.e.red ? z : b), null);
+      let topF = null; okL.forEach((z) => { if (!(z.e.red > 0)) return; const v = fxOf(fxCur.id, z.x); if (topF === null || fxBetter(fxCur.id, v, topF.v)) topF = { z, v }; });
+      const maxG = Math.max(0.0001, ...okL.map((z) => z.e.red));
+      const pctOf = (z) => { const q = z.e.qty || {}; const k = Object.keys(q).find((kk) => G.bases[kk] && q[kk] > 0); if (z.e.qty.gen) return this.f(z.e.qty.gen, 0) + ' kWh/ปี ที่ผลิตได้'; return k ? this.f(q[k] / G.bases[k].qty * 100, 0) + '% ของ' + G.bases[k].l.split(' (')[0] : '—'; };
+      const tL = (v) => (v === null ? 'รอค่า EF' : redL(v));
+      sm.opts = L.map((z) => {
+        const o = z.o; const ed = s.simEd === o.id;
+        if (o.next) return { k: o.id, t: o.l, d: '', ip: ty.ic, chg: 'ระยะถัดไป · RE-SELF · ยังไม่คำนวณในระยะนี้', ib: '#9AA3B2', bd: 'rgba(0,0,0,0.12)', ed: false, edA: 'false', edL: '', togEd: () => {}, fxT: '', cmp: false, togCmp: () => {}, badges: [{ t: 'ระยะถัดไป · RE-SELF', bg: '#EDEDED', fg: '#374151' }], hasBadge: true, fields: [], fx: '', redL: '—', col: '#5B5B5B', pctL: 'ยังไม่คำนวณ', kwh: '—', save: '—', capex: '—', fxV: '—', warn: '', hasWarn: false };
+        const e = z.e; const on = cmpG.includes(o.id); const isTop = top && top.o.id === o.id && e.red > 0; const isFx = topF && topF.z.o.id === o.id;
+        const badges = []; if (isTop) badges.push({ t: 'ลดได้มากที่สุด', bg: '#E3F5EF', fg: '#0B7A6D' }); if (isFx) badges.push({ t: 'คุ้มค่าที่สุดตามสูตรที่เลือก', bg: '#E8F1FB', fg: '#1D4F8C' }); if (e.red === null) badges.push({ t: 'รอค่า EF: ' + e.pend.join(', '), bg: '#FFF4E5', fg: '#8A4B08' });
+        const sc = this.scopeL(e);
+        const fl = o.yld ? [['kwp', 'ขนาดระบบ', 'kWp', 0.5, o.kwp || 10], ['yld', 'ผลิตไฟได้', 'kWh/kWp/ปี', 50, o.yld], ['capexKwp', 'ราคา/kWp', 'บาท', 1000, o.capexKwp], ['life', 'อายุใช้งาน', 'ปี', 1, o.life]]
+          : [['r', 'ลดได้ต่อ' + (o.perUnit ? ' 1 ' + (b0.unitL || 'หน่วย') : 'ฐาน'), '%', 0.5, ((o.rate || [])[0] || { r: 0 }).r * 100], ['capex', 'เงินลงทุน' + (o.perUnit ? '/' + (b0.unitL || 'หน่วย') : ''), 'บาท', 1000, o.capex || 0], ['life', 'อายุใช้งาน', 'ปี', 1, o.life || 1]];
+        return { k: o.id, t: o.l, d: '', ip: ty.ic, chg: sc || ('ฐาน: ' + bk.map((k) => G.bases[k].l.split(' (')[0]).join(' · ')), ib: isTop ? '#0B9485' : '#6C8BA8', bd: isTop ? '#0B9485' : 'rgba(0,0,0,0.12)', ed, edA: ed ? 'true' : 'false', edL: ed ? 'ซ่อนค่าที่ใช้คำนวณ' : 'ปรับค่าที่ใช้คำนวณ', togEd: () => this.setState({ simEd: ed ? null : o.id }), fxT: fxCur.id === 'pb' ? 'คืนทุน' : (fxCur.id === 'npv' ? 'NPV (บาท)' : 'บาท/tCO₂e'),
+          cmp: on, togCmp: () => setSG({ cmp: on ? cmpG.filter((x) => x !== o.id) : [...cmpG, o.id] }), badges, hasBadge: badges.length > 0,
+          fields: fl.map(([fk, l, u, st, v]) => ({ l, u, step: String(st), v: String(Math.round(v * 1000) / 1000), set: (ev) => { const x = Math.max(0, parseFloat(ev.target.value) || 0); if (fk === 'r') setOpt(o.id, { rate: (o.rate || []).map((rr, i) => (i === 0 ? { ...rr, r: Math.min(1, x / 100) } : rr)) }); else setOpt(o.id, { [fk]: x }); } })),
+          fx: o.yld ? 'สูตร: kWp × kWh ต่อ kWp ต่อปี × ตัวคูณไฟฟ้าระบบสายส่ง (ค่าตัวอย่าง)' : 'สูตร: ฐาน × r · หลายทางเลือกบนฐานเดียวกันรวมแบบคูณ ฐาน × Π(1 − r) (ค่าตัวอย่าง)',
+          redL: tL(e.red), col: e.red === null ? '#8A4B08' : (e.red > 0 ? '#0B7A6D' : '#D9453B'), pctL: pctOf(z), kwh: '', save: this.f(e.save, 0), capex: this.f(e.capex, 0),
+          fxV: e.red === null && fxCur.id !== 'pb' && fxCur.id !== 'npv' ? 'รอค่า EF' : fxL(fxCur.id, fxOf(fxCur.id, z.x)).replace(' (ไม่ต้องลงทุน)', '').replace(' บาท/t', '').replace(' บาท', ''), warn: o.perUnit ? 'ตัวเลขในการ์ดนี้คิดต่อ 1 ' + (b0.unitL || 'หน่วย') : '', hasWarn: !!o.perUnit };
+      });
+      sm.rank = L.filter((z) => z.e).slice().sort((a, b) => (b.e.red === null ? -1 : b.e.red) - (a.e.red === null ? -1 : a.e.red)).map((z, i) => ({ n: String(i + 1), t: z.o.l, redL: z.e.red === null ? 'รอค่า EF' : redL(z.e.red), w: (z.e.red === null ? 0 : Math.max(0, z.e.red) / maxG * 100).toFixed(1), col: i === 0 && z.e.red > 0 ? '#0B9485' : (z.e.red > 0 ? '#7FC4BA' : '#C4C4C4') }));
+      sm.verdict = top && top.e.red > 0 ? 'ลดได้มากที่สุด: ' + top.o.l + ' (' + redL(top.e.red) + ' tCO₂e/ปี)' + (topF ? ' · คุ้มค่าที่สุดตามสูตร “' + fxCur.t + '”: ' + topF.z.o.l + ' (' + fxL(fxCur.id, topF.v) + ')' : '') + (L.some((z) => z.e && z.e.red === null) ? ' · ทางเลือกที่รอค่า EF ยังไม่นำมาจัดอันดับ' : '') : (L.some((z) => z.e && z.e.red === null) ? 'ทุกทางเลือกรอค่า EF ในคลัง · ระบบยังไม่คำนวณปริมาณที่ลดได้ และไม่ใส่ตัวเลขแทน' : 'ยังไม่มีทางเลือกที่ลดการปล่อยได้');
+      const cz = L.filter((z) => z.e && cmpG.includes(z.o.id));
+      sm.cmpCols = cz.map((z) => ({ t: z.o.l }));
+      sm.cmpRows = [
+        { l: 'ผลข้ามขอบเขต', cells: cz.map((z) => ({ v: this.scopeL(z.e) || Object.keys(z.e.byScope).join(', ') || '—', fw: '400', bg: 'transparent' })) },
+        mkRow('คาดว่าจะลดได้ (tCO₂e/ปี)', cz.map((z) => z.e.red), (v) => tL(v), (a, b) => a > b),
+        mkRow('เงินลงทุน (บาท)', cz.map((z) => z.e.capex), (v) => this.f(v, 0), (a, b) => a < b),
+        mkRow('ประหยัดได้ (บาท/ปี)', cz.map((z) => z.e.save), (v) => this.f(v, 0), (a, b) => a > b),
+        mkRow('ความคุ้มค่า · ' + fxCur.t, cz.map((z) => (z.e.red === null && fxCur.id !== 'pb' && fxCur.id !== 'npv' ? null : fxOf(fxCur.id, z.x))), (v) => fxL(fxCur.id, v), (a, b) => fxBetter(fxCur.id, a, b)),
+        { l: 'อายุที่ใช้คิด (ปี)', cells: cz.map((z) => ({ v: this.f(z.o.life || 1, 0), fw: '400', bg: 'transparent' })) }
+      ];
+      sm.hasCmp = cz.length >= 2; sm.noCmp = !sm.hasCmp;
+      genSN = [
+        ['ข้อมูลฐาน', ty.l + ' · ' + (baseKnown ? this.f(baseT) + ' tCO₂e/ปี' : (bk.length ? 'รอค่า EF' : 'ยังไม่มีข้อมูลฐาน'))],
+        ['ทางเลือกการลด', !bk.length ? 'ยังไม่มีข้อมูลฐาน' : okL.length ? 'ลดได้ ' + this.f(Math.min(...okL.map((z) => z.e.red))) + '–' + this.f(Math.max(...okL.map((z) => z.e.red))) + ' t/ปี' : (L.some((z) => z.e) ? 'รอค่า EF' : 'ยังไม่มีทางเลือก')],
+        ['เปรียบเทียบ', top && top.e.red > 0 ? 'ลดได้มากสุด: ' + top.o.l : 'เทียบเงินลงทุนและความคุ้มค่า'],
+        ['แผนจำลอง', mo.l]
+      ];
+    }
     // step navigation (ตามรูปแบบ stepper เดิมของ CarbonCal)
     const stp = [1, 2, 3, 4].includes(s.simStep) ? s.simStep : 1;
     const okInd = ind.filter((x) => x.e.t > 0).map((x) => x.e.t);
-    const SN = [
+    const SN = genSN || [
       ['ข้อมูลฐาน', 'แอร์ ' + B.n + ' เครื่อง · ' + this.f(A0 * EF / 1000) + ' tCO₂e/ปี'],
       ['ทางเลือกการลด', okInd.length ? 'ลดได้ ' + this.f(Math.min(...okInd)) + '–' + this.f(Math.max(...okInd)) + ' t/ปี' : 'ยังไม่มีทางเลือกที่ลดได้'],
       ['เปรียบเทียบ', topRed.e.t > 0 ? 'ลดได้มากสุด: ' + topRed.D.t : '—'],
       ['แผนจำลอง', 'แผน ' + cur + ' · ' + (pGap(selRed) === null ? 'ยังไม่ตั้งเป้าโครงการ' : (pGap(selRed) > 0 ? 'ยังขาด ' + this.f(pGap(selRed)) + ' t/ปี จากเป้าโครงการ' : 'ถึงเป้าโครงการ'))]
     ];
     sm.steps = SN.map(([t, sum], i) => { const n = i + 1; const on = n === stp; return { n: String(n), t, sum, line: i < SN.length - 1, cur: on ? 'step' : 'false', fw: on ? '600' : '400', nb: n <= stp ? '#0B9485' : '#BDBDBD', go: () => this.setState({ simStep: n }) }; });
-    sm.s1 = stp === 1; sm.s2 = stp === 2; sm.s3 = stp === 3; sm.s4 = stp === 4;
+    sm.s1 = stp === 1 && !isGen; sm.s2 = stp === 2; sm.s3 = stp === 3; sm.s4 = stp === 4 && !isGen; out.smG1 = stp === 1 && isGen; out.smG4 = stp === 4 && isGen; out.smSample = isGen && !!ps.sample;
     sm.hasPrev = stp > 1; sm.hasNext = stp < 4; sm.prevL = stp > 1 ? SN[stp - 2][0] : ''; sm.nextL = stp < 4 ? SN[stp][0] : '';
     sm.prev = () => this.setState({ simStep: stp - 1 }); sm.next = () => this.setState({ simStep: stp + 1 });
-    out.sm = sm;
+    if (!isGen) { const pl = (SM.plans || {})[SM.cur || 'A'] || { opts: [] }; const ee = evalSet(pl.opts || []); out.ovxAir = { kp: [['ลดได้ตามแผน (ค่าคาดการณ์)', this.f(ee.t, 2) + ' tCO₂e/ปี'], ['ประหยัดได้', this.f(ee.save - ee.opex, 0) + ' บาท/ปี'], ['เงินลงทุน', this.f(ee.capex, 0) + ' บาท'], ['kWh ที่ลด', this.f(ee.kwh, 0) + ' kWh/ปี']], label: 'แผน ' + (SM.cur || 'A') + ' · ' + (pl.name || '') }; }
+    out.sm = sm; this._lastP1 = out;
     return out;
   }
 
