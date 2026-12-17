@@ -3423,7 +3423,7 @@ class Component extends DCLogic {
     // สถานะของมาตรการ: นับจาก getMeasureStatus() ชุดเดียวกับชิปกรองและตัวเลขบนเมนู
     const MS = this.MST(); const cnt = MS.map(() => 0); let nNS = 0; ms.forEach((m) => { const st = c.AG[m.id].status; cnt[st.i]++; if (st.notStarted) nNS++; });
     const nAll = cnt.reduce((a, x) => a + x, 0) || 1;
-    const pipe = MS.map(([k, l, col, d], i) => ({ l, d, n: String(cnt[i]), c: col, w: (cnt[i] / nAll * 100).toFixed(1), has: cnt[i] > 0, op: cnt[i] ? '1' : '0.55', act: i <= 2 && cnt[i] > 0, go: () => this.go('meas', { fm: { ...s.fm, tab: k, sort: 'act', dir: 1, page: 1 } }) }));
+    const pipe = MS.map(([k, l, col, d], i) => ({ l, d, n: String(cnt[i]), c: col, w: (cnt[i] / nAll * 100).toFixed(1), has: cnt[i] > 0, op: cnt[i] ? '1' : '0.55', act: i <= 2 && cnt[i] > 0, go: () => this.go('meas', { fm: { ...s.fm, tab: i <= 2 ? 'act' : 'track', sort: 'act', dir: 1, page: 1 } }) }));
     const pipeMon = 'ระดับเดือน (' + per + '): คำนวณแล้ว ' + sr.nCalc + ' เดือน · ต้องตรวจ ' + sr.nNR + ' เดือน · รอข้อมูล ' + sr.nPD + ' เดือน · ลดได้รวม ' + this.ft(sr.all) + ' tCO₂e' + (sr.nSold ? ' (ไม่รวม ' + sr.nSold + ' เดือนที่ขายเป็นเครดิต ' + this.ft(sr.sold) + ' t)' : '');
     const pipeNS = nNS ? 'มี ' + nNS + ' มาตรการที่ยังไม่เริ่มใช้งาน (ป้ายแยก ไม่ใช่สถานะ)' : '';
     const apprOf = (p) => this.sumResults(c.ms.filter((m) => m.proj === p.id && c.canSee(m.org)), c.AG).red;
@@ -3880,7 +3880,7 @@ class Component extends DCLogic {
     s.projects.forEach((p) => { const e = vis.filter((m) => m.proj === p.id).reduce((t, m) => t + (AG[m.id].red || 0), 0); const row = v.pList.find((x) => x.id === p.id); ok('โครงการ ' + p.id + ' = Σ มาตรการในโครงการ', row && near(num(row.appr), e), (row ? row.appr : '?') + ' / ' + e.toFixed(4)); });
     const pipeSum = v.db.pipe.reduce((t, x) => t + +x.n, 0); ok('การ์ดสถานะ: ผลรวมทุกสถานะ = จำนวนมาตรการ', pipeSum === vis.length, pipeSum + ' / ' + vis.length);
     const tabN = (l) => +(/\((\d+)\)/.exec(l) || [0, 0])[1]; const mt = v.mTabs.map((t) => tabN(t.l)); ok('ชิปกรองมาตรการ: ผลรวมทุกสถานะ = ทั้งหมด', mt.slice(1).reduce((a, x) => a + x, 0) === mt[0], mt.join(','));
-    const stCnt = this.MST().map(([k]) => vis.filter((m) => AG[m.id].status.k === k).length); ok('ชิปกรอง = การ์ดสถานะ', stCnt.every((n, i) => n === mt[i + 1] && n === +v.db.pipe[i].n), stCnt.join(','));
+    const stCnt = this.MST().map(([k]) => vis.filter((m) => AG[m.id].status.k === k).length); const pn = v.db.pipe.map((x) => +x.n); ok('ชิปกรอง = การ์ดสถานะ', stCnt.every((n, i) => n === pn[i]) && mt[1] === stCnt[0] + stCnt[1] + stCnt[2] && mt[2] === stCnt[3] + stCnt[4], stCnt.join(',') + ' → ' + mt.join(',')); 
     ['GS-001'].forEach((code) => { const g0 = this.goalsDef().find((g) => g.code === code); const g = this.goalEnrich(g0, em); const base = this.getEmissions({ scopes: g0.scopes, year: g0.baseYear }, em) / 1000; const ytd = this.getEmissions({ scopes: g0.scopes, year: 2026, months: this.ytdMonths() }, em) / 1000; const ytdB = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.ytdMonths() }, em) / 1000; const rest = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.restMonths() }, em) / 1000; const fc = ytd + rest * ytd / ytdB;
       const gb = code === 'GS-003' ? g.base * g0.div[2025] : g.base, ga = code === 'GS-003' ? g.actual * g0.div[2026] : g.actual; ok('เป้าหมาย ' + code + ': ค่าฐานและค่าคาดการณ์ = getEmissions', near(gb, base, 1e-6) && near(ga, fc, 1e-6), gb.toFixed(4) + '/' + base.toFixed(4) + ' · ' + ga.toFixed(4) + '/' + fc.toFixed(4)); });
     const sc = v.db.scopes.reduce((t, x) => t + num(x.v), 0); ok('ขอบเขต 1 + 2 + 3 = การปล่อยรวม', near(sc, num(v.db.kpis[0].v), 0.011), sc.toFixed(2) + ' / ' + v.db.kpis[0].v);
@@ -4629,8 +4629,8 @@ class Component extends DCLogic {
   vMeas(c) {
     const s = c.s; const fm = s.fm; const setF = (o) => this.setState({ fm: { ...fm, ...o } }); const SM = this.srcMap(); const T = this.TYPES();
     const vis = c.ms.filter((m) => c.canSee(m.org));
-    const tabDef = [['all', 'ทั้งหมด'], ...this.MST().map(([k, l]) => [k, l])];
-    const inTab = (m, k) => k === 'all' || !this.MST().some((x) => x[0] === k) || c.AG[m.id].status.k === k;
+    const tabDef = [['all', 'ทั้งหมด'], ['act', 'ต้องดำเนินการ'], ['track', 'กำลังติดตาม']];
+    const inTab = (m, k) => k === 'all' || (k === 'act' ? c.AG[m.id].status.i <= 2 : k === 'track' ? c.AG[m.id].status.i >= 3 : c.AG[m.id].status.k === k);
     const base = vis.filter((m) => (fm.org === 'all' || m.org === fm.org) && (fm.goal === 'all' || m.goals.includes(fm.goal)) && (!fm.q || (m.id + ' ' + m.name + ' ' + m.links.map((L) => this.atL(L.at)).join(' ')).toLowerCase().includes(fm.q.toLowerCase())));
     const mTabs = tabDef.map(([k, l]) => { const n = base.filter((m) => inTab(m, k)).length; const on = fm.tab === k; return { l: l + ' (' + n + ')', on: on ? 'true' : 'false', go: () => setF({ tab: k, page: 1 }) }; });
     const prio = (m) => c.AG[m.id].status.i;
@@ -4652,7 +4652,7 @@ class Component extends DCLogic {
         red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.badge(a.review), hasRev: true, noRev: false, ns: a.status.notStarted, stage: this.stageOf(m, a), open: () => openM(m.id) };
     });
     const fl = base.filter((m) => inTab(m, fm.tab)); const sr = this.sumResults(fl, c.AG); const nAct = fl.filter((m) => prio(m) <= 2).length;
-    const mSum = [['มาตรการ', String(fl.length), 'รายการตามตัวกรอง', '#041F3F'], ['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสม · ' + sr.nRed + ' เดือน', '#0B7A6D'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#9B1C1C'], ['เดือนที่รอข้อมูล', String(sr.nPD), 'เดือน · ข้อมูลการปล่อยยังไม่อนุมัติ', '#8A4B08'], ['ต้องดำเนินการ', String(nAct), 'มาตรการ · 3 สถานะแรก', '#9B1C1C']].map(([k, v, u, col]) => ({ k, v, u, col }));
+    const mSum = [['มาตรการ', String(fl.length), 'รายการตามตัวกรอง', '#041F3F'], ['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสม · ' + sr.nRed + ' เดือน', '#0B7A6D'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#9B1C1C'], ['เดือนที่รอข้อมูล', String(sr.nPD), 'เดือน · ข้อมูลการปล่อยยังไม่อนุมัติ', '#8A4B08'], ['ต้องดำเนินการ', String(nAct), 'มาตรการ · ต้องตรวจ ส่งค่าฐาน หรืออนุมัติค่าฐาน', '#9B1C1C']].map(([k, v, u, col]) => ({ k, v, u, col }));
     const out = { pager, ths, sortV, onSort, mSum, mTabs, mRows: rows, mRowsAll: allRows.map((m) => ({ id: m.id, exp: c.AG[m.id].exp.red !== null ? this.f(c.AG[m.id].exp.red) : '' })), noMRows: rows.length === 0, fmQ: fm.q, fmOrg: fm.org, fmGoal: fm.goal,
       onFmQ: (e) => setF({ q: e.target.value, page: 1 }), onFmOrg: (e) => setF({ org: e.target.value, page: 1 }), onFmGoal: (e) => setF({ goal: e.target.value, page: 1 }),
       fmGoalOn: fm.goal !== 'all', fmGoalL: fm.goal, clrGoal: () => setF({ goal: 'all', page: 1 }),
