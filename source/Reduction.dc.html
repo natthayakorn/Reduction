@@ -1248,7 +1248,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     <tbody><sc-for list="{{ tLinked }}" as="m" hint-placeholder-count="3"><tr>
                       <td style="white-space: nowrap"><button class="lglink" onClick="{{ m.open }}" style="padding: 0">{{ m.id }}</button></td><td style="min-width: 200px">{{ m.name }}</td><td>{{ m.org }}</td>
                       <td style="text-align: center"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ m.work.bg }}; color: {{ m.work.fg }}; white-space: nowrap">{{ m.work.t }}</span></td>
-                      <td style="text-align: center"><sc-if value="{{ m.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ m.rev.bg }}; color: {{ m.rev.fg }}; white-space: nowrap">{{ m.rev.t }}</span></sc-if></td>
+                      <td style="text-align: center"><sc-if value="{{ m.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ m.rev.bg }}; color: {{ m.rev.fg }}; white-space: nowrap">{{ m.rev.t }}</span><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">{{ m.rev.d }}</span></sc-if></td>
                       <td style="text-align: right">{{ m.red }}</td><td style="text-align: right">{{ m.exp }}</td>
                     </tr></sc-for></tbody>
                   </table></div>
@@ -1312,7 +1312,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <td style="min-width: 120px"><span style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ r.ats }}" as="x" hint-placeholder-count="1"><span class="atchip" title="{{ x.full }}"><strong>{{ x.t }}</strong> {{ x.d }}</span></sc-for></span></td>
                   <td style="white-space: nowrap">{{ r.start }}</td>
                   <td style="min-width: 150px" title="{{ r.stage.hint }}"><div aria-hidden="true" style="display: flex; gap: 3px; width: 120px"><sc-for list="{{ r.stage.steps }}" as="p" hint-placeholder-count="5"><span style="flex: 1; height: 6px; border-radius: 999px; background: {{ p.sg }}"></span></sc-for></div><div style="font-size: 12px; margin-top: 6px">{{ r.stage.n }}/3 · {{ r.stage.l }}</div></td>
-                  <td style="text-align: center"><sc-if value="{{ r.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ r.rev.bg }}; color: {{ r.rev.fg }}; white-space: nowrap">{{ r.rev.t }}</span></sc-if><sc-if value="{{ r.ns }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">ยังไม่เริ่มใช้งาน</span></sc-if><sc-if value="{{ r.noRev }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B6B6B">—</span></sc-if></td>
+                  <td style="text-align: center"><sc-if value="{{ r.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ r.rev.bg }}; color: {{ r.rev.fg }}; white-space: nowrap">{{ r.rev.t }}</span><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">{{ r.rev.d }}</span></sc-if><sc-if value="{{ r.ns }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">ยังไม่เริ่มใช้งาน</span></sc-if><sc-if value="{{ r.noRev }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #6B6B6B">—</span></sc-if></td>
                   <td style="text-align: right">{{ r.red }}</td><td style="text-align: right">{{ r.exp }}</td>
                 </tr></sc-for></tbody>
               </table></div>
@@ -1504,7 +1504,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                     <tbody><sc-for list="{{ pd.kRows }}" as="k" hint-placeholder-count="3"><tr style="background: {{ k.bg }}">
                       <td style="white-space: nowrap"><sc-if value="{{ k.see }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ k.open }}" style="padding: 0">{{ k.id }}</button></sc-if><sc-if value="{{ k.nosee }}" hint-placeholder-val="{{ false }}">{{ k.id }}</sc-if></td>
                       <td style="min-width: 200px">{{ k.name }}</td><td>{{ k.org }}</td><td style="text-align: right">{{ k.appr }}</td><td style="text-align: right">{{ k.exp }}</td>
-                      <td style="text-align: center"><sc-if value="{{ k.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ k.rev.bg }}; color: {{ k.rev.fg }}; white-space: nowrap">{{ k.rev.t }}</span></sc-if></td>
+                      <td style="text-align: center"><sc-if value="{{ k.hasRev }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: {{ k.rev.bg }}; color: {{ k.rev.fg }}; white-space: nowrap">{{ k.rev.t }}</span><span style="display: block; margin-top: 4px; font-size: 11px; color: #5B6577; white-space: nowrap">{{ k.rev.d }}</span></sc-if></td>
                       <td style="white-space: nowrap; text-align: right"><sc-if value="{{ k.see }}" hint-placeholder-val="{{ true }}"><button class="lglink" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}">ดูผลรายเดือน</button></sc-if><sc-if value="{{ k.canRm }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ k.rm }}" style="color: #D9453B">นำออก</button></sc-if></td>
                     </tr></sc-for></tbody>
                   </table></div>
@@ -4230,6 +4230,10 @@ class Component extends DCLogic {
       br: { label: 'สุภาพร ร. · ผู้บันทึก (สาขาโล-คาร์บ)', name: 'สุภาพร ร.', roleL: 'ผู้บันทึก · สาขาโล-คาร์บ', ini: 'สร', user: 'สุภาพร ร.', orgs: ['สาขาโล-คาร์บ'], edit: true, review: false }
     };
   }
+  grpBadge(a) {
+    // กลุ่มสถานะตามชิปกรอง: ต้องดำเนินการ / กำลังติดตาม · บรรทัดเล็กบอกสถานะละเอียด
+    const act = a.status.i <= 2; return { t: act ? 'ต้องดำเนินการ' : 'กำลังติดตาม', bg: act ? '#FFF4E5' : '#E3F5EF', fg: act ? '#8A4B08' : '#0B7A6D', d: a.status.l };
+  }
   badge(txt) {
     const M = {
       'อนุมัติแล้ว': ['#E3F5EF', '#0B7A6D'], 'รอตรวจสอบ': ['#FFF4E5', '#8A4B08'], 'ส่งตรวจแล้ว': ['#FFF4E5', '#8A4B08'], 'แบบร่าง': ['#EDEDED', '#374151'], 'ขอแก้ไข': ['#FDECEC', '#9B1C1C'],
@@ -4440,7 +4444,7 @@ class Component extends DCLogic {
     const tg = G.find((g) => g.code === s.tSel) || G[0];
     const tLinked = linked(tg).map((m) => {
       const a = c.AG[m.id];
-      return { id: m.id, name: m.name, org: m.org, red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.badge(a.review), hasRev: true, work: this.badge(m.work), sh: '', hasSh: false, open: () => this.setState({ screen: 'mdet', dTab: 'res', rAll: false, hAll: false, selM: m.id }) };
+      return { id: m.id, name: m.name, org: m.org, red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.grpBadge(a), hasRev: true, work: this.badge(m.work), sh: '', hasSh: false, open: () => this.setState({ screen: 'mdet', dTab: 'res', rAll: false, hAll: false, selM: m.id }) };
     });
     // การปล่อยขอบเขต 1+2 ตามองค์กรย่อย (ม.ค.–ต.ค.) เทียบปริมาณที่ลดได้สะสม
     const orgRows = this.ORGS().filter(c.canSee).map((o) => {
@@ -4553,7 +4557,7 @@ class Component extends DCLogic {
     const rows = pageRows.map((m) => {
       const a = c.AG[m.id];
       return { id: m.id, name: m.name, type: T[m.type].l, org: m.org, start: this.dL(m.start), ats: m.links.map((L) => ({ t: this.atNo(L.at), d: this.DIRL()[L.dir], full: this.atL(L.at) })),
-        red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.badge(a.review), hasRev: true, noRev: false, ns: a.status.notStarted, stage: this.stageOf(m, a), open: () => openM(m.id) };
+        red: a.red === null ? 'ยังไม่มี' : this.ft(a.red), exp: a.exp.red !== null ? this.f(a.exp.red) : 'ไม่ได้กรอก', rev: this.grpBadge(a), hasRev: true, noRev: false, ns: a.status.notStarted, stage: this.stageOf(m, a), open: () => openM(m.id) };
     });
     const fl = base.filter((m) => inTab(m, fm.tab)); const sr = this.sumResults(fl, c.AG); const nAct = fl.filter((m) => prio(m) <= 2).length;
     const mSum = [['มาตรการ', String(fl.length), 'รายการตามตัวกรอง', '#041F3F'], ['ปริมาณที่ลดได้', this.ft(sr.red), 'tCO₂e สะสม · ' + sr.nRed + ' เดือน', '#0B7A6D'], ['เดือนที่ต้องตรวจ', String(sr.nNR), 'เดือน · ผู้ดูแลตรวจในหน้ารายละเอียดมาตรการ', '#9B1C1C'], ['เดือนที่รอข้อมูล', String(sr.nPD), 'เดือน · ข้อมูลการปล่อยยังไม่อนุมัติ', '#8A4B08'], ['ต้องดำเนินการ', String(nAct), 'มาตรการ · ต้องตรวจ ส่งค่าฐาน หรืออนุมัติค่าฐาน', '#9B1C1C']].map(([k, v, u, col]) => ({ k, v, u, col }));
@@ -5142,7 +5146,7 @@ class Component extends DCLogic {
       if (!see) hidden++;
       if (a.exp.red !== null) pExp += a.exp.red;
       const on = s.projChild === m.id;
-      return { id: m.id, name: see ? m.name : 'ไม่มีสิทธิ์ดูรายละเอียด', org: m.org, see, nosee: !see, appr: see ? (a.red !== null ? this.ft(a.red) : 'ยังไม่มี') : 'ไม่มีสิทธิ์ดู', exp: a.exp.red !== null ? this.f(a.exp.red) : (a.exp.basis === 'period' ? 'ไม่ใช่รายปี' : 'ไม่ได้กรอก'), rev: this.badge(see ? a.review : '—'), hasRev: see && a.review !== '—', on: on ? 'true' : 'false', bg: on ? '#F1FAF7' : 'transparent',
+      return { id: m.id, name: see ? m.name : 'ไม่มีสิทธิ์ดูรายละเอียด', org: m.org, see, nosee: !see, appr: see ? (a.red !== null ? this.ft(a.red) : 'ยังไม่มี') : 'ไม่มีสิทธิ์ดู', exp: a.exp.red !== null ? this.f(a.exp.red) : (a.exp.basis === 'period' ? 'ไม่ใช่รายปี' : 'ไม่ได้กรอก'), rev: see ? this.grpBadge(a) : this.badge('—'), hasRev: see && a.review !== '—', on: on ? 'true' : 'false', bg: on ? '#F1FAF7' : 'transparent',
         pick: () => this.setState({ projChild: m.id }), open: () => this.setState({ screen: 'mdet', dTab: 'res', rAll: false, hAll: false, selM: m.id }), rm: () => { this.updM(m.id, (x) => ({ ...x, proj: null })); this.setState({ flash: m.id + ' ออกจาก ' + ps.id + ' แล้ว — มาตรการและรอบผลเดิมยังอยู่ครบ' }); }, canRm: c.R.edit && see };
     });
     const ch = c.ms.find((m) => m.id === s.projChild && m.proj === ps.id);
