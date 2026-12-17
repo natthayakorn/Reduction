@@ -1130,7 +1130,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <td class="gred"><span class="gml">ลดได้จากมาตรการ</span><strong>{{ g.red }} t</strong><span class="gsub">{{ g.n }} มาตรการ</span><sc-if value="{{ g.hasSold }}" hint-placeholder-val="{{ false }}"><span class="gsold" title="{{ g.soldL }}">ไม่รวมเครดิตที่ขาย</span></sc-if></td>
                   <td class="gst"><span class="gpill" style="background: {{ g.stBg }}; color: {{ g.stFg }}">{{ g.stL }}</span></td>
                 </tr></sc-for></tbody></table></div>
-              <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F7F8FA; border-radius: 10px; font-size: 13px; color: #5B6577; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span><span data-tour-a="g2" hidden></span><sc-if value="{{ tm.g2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g2.cls }}" style="background: {{ tm.g2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g2.n }}">{{ tm.g2.n }}</span></sc-if> “ตามแผน / ช้ากว่าแผน” เทียบค่าคาดการณ์ปีนี้กับเส้นตรงจากปีฐานถึงปีเป้าหมาย · ขีดดำบนแถบความคืบหน้าคือจุดที่ควรถึงตามเส้นนั้น</span></div>
+              <div style="display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; background: #F7F8FA; border-radius: 10px; font-size: 13px; color: #5B6577; line-height: 1.7"><span style="flex: 0 0 18px; height: 18px; border-radius: 999px; border: 1.5px solid #0B9485; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px">i</span><span><span data-tour-a="g2" hidden></span><sc-if value="{{ tm.g2.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.g2.cls }}" style="background: {{ tm.g2.bg }}" aria-label="คู่มือขั้นที่ {{ tm.g2.n }}">{{ tm.g2.n }}</span></sc-if> ความคืบหน้า = ปริมาณที่ปล่อยลดลงแล้ว เทียบกับปริมาณที่ต้องลดตามเป้า คำนวณจากข้อมูลการปล่อยในเมนูการปล่อยก๊าซเรือนกระจก · “ลดได้จากมาตรการ” คือส่วนที่มาจากมาตรการที่เชื่อมกับเป้านี้</span></div>
             </sc-if>
 
             <sc-if value="{{ ovDash }}" hint-placeholder-val="{{ false }}">
@@ -1278,7 +1278,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
               <div style="display: flex; flex-wrap: wrap; gap: 16px 12px; align-items: center">
                 <label class="lgsearch" aria-label="ค้นหามาตรการ" style="flex: 1 1 260px; width: auto; height: 42px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#041F3F" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" value="{{ fmQ }}" onInput="{{ onFmQ }}" placeholder="ค้นหารหัส ชื่อ หรือกิจกรรม"></label>
                 <label class="lgf" style="flex: 0 1 230px"><span class="lgl">องค์กรย่อย</span><select class="lgsel" value="{{ fmOrg }}" onChange="{{ onFmOrg }}"><option value="all">ทั้งหมด (ที่มีสิทธิ์)</option><option value="สำนักงานใหญ่">สำนักงานใหญ่</option><option value="สาขาโล-คาร์บ">สาขาโล-คาร์บ</option><option value="สาขานำร่อง">สาขานำร่อง</option></select></label>
-                <label class="lgf" style="flex: 0 1 170px"><span class="lgl">เป้าหมาย</span><select class="lgsel" value="{{ fmGoal }}" onChange="{{ onFmGoal }}"><option value="all">ทั้งหมด</option><option value="GS-001">GS-001</option><option value="GS-002">GS-002</option><option value="GS-003">GS-003</option><option value="GS-004">GS-004</option></select></label>
+                <label class="lgf" style="flex: 0 1 170px"><span class="lgl">เป้าหมาย</span><select class="lgsel" value="{{ fmGoal }}" onChange="{{ onFmGoal }}"><option value="all">ทั้งหมด</option><option value="GS-001">GS-001</option></select></label>
                 <label class="lgf" style="flex: 0 1 240px"><span class="lgl">เรียงตาม</span><select class="lgsel" value="{{ sortV }}" onChange="{{ onSort }}"><option value="act+">ต้องดำเนินการก่อน</option><option value="red-">ลดได้ มาก → น้อย</option><option value="exp-">คาดว่าจะลดได้ต่อปี มาก → น้อย</option><option value="stage-">ขั้นตอน ใกล้เสร็จก่อน</option><option value="id+">รหัส</option><option value="name+">ชื่อ ก → ฮ</option></select></label>
                 <sc-if value="{{ fmGoalOn }}" hint-placeholder-val="{{ false }}"><button class="lglink" onClick="{{ clrGoal }}">ล้างตัวกรอง {{ fmGoalL }} ✕</button></sc-if>
               </div>
@@ -1632,7 +1632,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                 <div class="lgcard" style="gap: 16px; padding: 22px 24px">
                   <div style="display: flex; flex-wrap: wrap; gap: 14px 12px; align-items: center">
                     <span style="font-size: 16px; font-weight: 600; flex: 1 1 260px; display: flex; gap: 8px; align-items: center"><span data-tour-a="s6" hidden></span><sc-if value="{{ tm.s6.on }}" hint-placeholder-val="{{ false }}"><span class="tmk {{ tm.s6.cls }}" style="background: {{ tm.s6.bg }}" aria-label="คู่มือขั้นที่ {{ tm.s6.n }}">{{ tm.s6.n }}</span></sc-if>รวมทางเลือกเป็นแผน แล้วเทียบกับเป้าหมาย</span>
-                    <label class="lgf" style="flex: 0 1 300px"><span class="lgl">เป้าหมายองค์กร</span><select value="{{ sc.goal }}" onChange="{{ sc.onGoal }}"><option value="GS-001">GS-001 · ขอบเขต 1–2 · tCO₂e</option><option value="GS-003">GS-003 · ขอบเขต 1–2 · tCO₂e/คน</option></select></label>
+                    <label class="lgf" style="flex: 0 1 300px"><span class="lgl">เป้าหมายองค์กร</span><select value="{{ sc.goal }}" onChange="{{ sc.onGoal }}"><option value="GS-001">GS-001 · ขอบเขต 1–2 · tCO₂e</option></select></label>
                     <label class="lgf" style="flex: 0 1 140px"><span class="lgl">ปีที่จำลอง</span><select value="{{ sc.year }}" onChange="{{ sc.onYear }}"><option value="2028">2028</option><option value="2030">2030</option></select></label>
                   </div>
                   <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
@@ -1761,7 +1761,7 @@ button.ocard:hover,.ocard.hv:hover{border-color:#0B9485;box-shadow:0 8px 24px -1
                   <div class="lgtw"><table class="lgtb"><thead><tr><th></th><th>จุดที่จะขยาย</th><th style="text-align: right">{{ gx.pi.sizeL }}</th><th style="text-align: right">ใช้ค่าคาด ({{ gx.pi.uL }}/ปี)</th><th style="text-align: right">ใช้ผลจริง ({{ gx.pi.uL }}/ปี)</th><th style="text-align: right">ลดได้ ค่าคาด / ผลจริง (t/ปี)</th><th style="text-align: right">เงินลงทุน (บาท)</th></tr></thead>
                     <tbody><sc-for list="{{ gx.pi.sites }}" as="x" hint-placeholder-count="4"><tr><td><input type="checkbox" class="cbx" checked="{{ x.on }}" onChange="{{ x.tog }}" aria-label="เลือก {{ x.n }}"></td><td style="min-width: 160px">{{ x.n }}</td><td style="text-align: right">{{ x.kwp }}</td><td style="text-align: right">{{ x.e }}</td><td style="text-align: right">{{ x.a }}</td><td style="text-align: right; white-space: nowrap">{{ x.te }} / {{ x.ta }}</td><td style="text-align: right">{{ x.cap }}</td></tr></sc-for>
                     <tr class="gxtot"><td></td><td>รวมที่เลือก</td><td></td><td style="text-align: right">{{ gx.pi.tot.e }}</td><td style="text-align: right">{{ gx.pi.tot.a }}</td><td style="text-align: right; white-space: nowrap">{{ gx.pi.tot.te }} / {{ gx.pi.tot.ta }}</td><td style="text-align: right">{{ gx.pi.tot.cap }}</td></tr></tbody></table></div>
-                  <sc-if value="{{ gx.pi.isRe }}" hint-placeholder-val="{{ true }}"><div class="pigrid"><div><span>% ไฟฟ้าหมุนเวียน (GS-002) ตอนนี้</span><strong>{{ gx.pi.re.before }}</strong></div><div><span>หลังขยาย (ทั้งปี)</span><strong>{{ gx.pi.re.after }}</strong></div><div><span>เปลี่ยนไป</span><strong style="color: #0B7A6D">{{ gx.pi.re.delta }}</strong></div></div>
+                  <sc-if value="{{ gx.pi.isRe }}" hint-placeholder-val="{{ true }}"><div class="pigrid"><div><span>% ไฟฟ้าหมุนเวียน ตอนนี้</span><strong>{{ gx.pi.re.before }}</strong></div><div><span>หลังขยาย (ทั้งปี)</span><strong>{{ gx.pi.re.after }}</strong></div><div><span>เปลี่ยนไป</span><strong style="color: #0B7A6D">{{ gx.pi.re.delta }}</strong></div></div>
                   <span style="font-size: 12px; color: #5B6577; line-height: 1.6">{{ gx.pi.re.note }}</span></sc-if>
                 </div></sc-if>
 
@@ -2955,9 +2955,9 @@ class Component extends DCLogic {
         { id: 'PJ-001', name: 'ประหยัดพลังงานสำนักงานใหญ่ 2026', org: 'สำนักงานใหญ่', owner: 'วิภา ส. (ฝ่ายอาคาร)', progress: 70, period: 'ม.ค.–ธ.ค. 2026', goalT: 4.5, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'eff', pmode: 'goal', air: true, pOnly: [['งบประมาณโครงการ', '420,000 บาท'], ['ผู้รับเหมา', 'บริษัท ไลท์ติ้ง จำกัด (ตัวอย่าง)'], ['ค่าที่ปรึกษาโครงการ', '35,000 บาท']] },
         { id: 'PJ-002', name: 'สาขาสีเขียว 2026', org: 'สาขาโล-คาร์บ', owner: 'สุภาพร ร. (สาขาโล-คาร์บ)', progress: 40, period: 'เม.ย. 2026 – มี.ค. 2027', goalT: 1.2, goal: 'GS-001', tver: true, tverStep: 2, ptype: 'eff', pmode: 'goal', air: true, pOnly: [['งบประมาณโครงการ', '180,000 บาท'], ['ผู้ประสานงานสาขา', '2 คน']] },
         { id: 'PJ-003', name: 'เปลี่ยนรถส่วนกลางเป็น EV 2027–2029', org: 'สำนักงานใหญ่', owner: 'ฝ่ายธุรการ', progress: 0, period: 'ม.ค. 2027 – ธ.ค. 2029', goalT: 0, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'veh', pmode: 'phase', sample: true, srcIds: ['SRC-F-0101'], pOnly: [['งบประมาณโครงการ', '1,500,000 บาท (ค่าตัวอย่าง)'], ['ส่วนต่างราคารถ', '300,000 บาท/คัน (ค่าตัวอย่าง)']] },
-        { id: 'PJ-004', name: 'โซลาร์รูฟท็อปสาขา (นำร่อง → ขยาย 4 สาขา)', org: 'สาขานำร่อง', owner: 'กิตติ พ. (สาขานำร่อง)', progress: 30, period: 'มิ.ย. 2026 – ธ.ค. 2027', goalT: 0, goal: 'GS-002', goal2: 'GS-001', tver: true, tverStep: 1, ptype: 're', pmode: 'pilot', sample: true, srcIds: ['SRC-E-0301', 'SRC-E-0305'], pOnly: [['งบประมาณโครงการ', '1,650,000 บาท (ค่าตัวอย่าง)'], ['เป้าหมายที่เชื่อมเพิ่ม', 'GS-001']] },
-        { id: 'PJ-005', name: 'สำนักงานไร้กระดาษและลดขยะ 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายธุรการ', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: 'GS-004', tver: false, tverStep: 0, ptype: 'waste', pmode: 'budget', sample: true, budget: 80000, srcIds: [], pOnly: [['งบประมาณโครงการ', '80,000 บาท (ค่าตัวอย่าง)']] },
-        { id: 'PJ-006', name: 'ลดการเดินทางด้วยเครื่องบิน 30% ภายในปี 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายบุคคล', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: 'GS-004', tver: false, tverStep: 0, ptype: 'trav', pmode: 'goal', sample: true, srcIds: ['SRC-T-0101'], pOnly: [['งบประมาณโครงการ', '25,000 บาท (ค่าตัวอย่าง)']] },
+        { id: 'PJ-004', name: 'โซลาร์รูฟท็อปสาขา (นำร่อง → ขยาย 4 สาขา)', org: 'สาขานำร่อง', owner: 'กิตติ พ. (สาขานำร่อง)', progress: 30, period: 'มิ.ย. 2026 – ธ.ค. 2027', goalT: 0, goal: 'GS-001', tver: true, tverStep: 1, ptype: 're', pmode: 'pilot', sample: true, srcIds: ['SRC-E-0301', 'SRC-E-0305'], pOnly: [['งบประมาณโครงการ', '1,650,000 บาท (ค่าตัวอย่าง)'], ['เป้าหมายที่เชื่อมเพิ่ม', 'GS-001']] },
+        { id: 'PJ-005', name: 'สำนักงานไร้กระดาษและลดขยะ 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายธุรการ', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: '', tver: false, tverStep: 0, ptype: 'waste', pmode: 'budget', sample: true, budget: 80000, srcIds: [], pOnly: [['งบประมาณโครงการ', '80,000 บาท (ค่าตัวอย่าง)']] },
+        { id: 'PJ-006', name: 'ลดการเดินทางด้วยเครื่องบิน 30% ภายในปี 2027', org: 'สำนักงานใหญ่', owner: 'ฝ่ายบุคคล', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: '', tver: false, tverStep: 0, ptype: 'trav', pmode: 'goal', sample: true, srcIds: ['SRC-T-0101'], pOnly: [['งบประมาณโครงการ', '25,000 บาท (ค่าตัวอย่าง)']] },
         { id: 'PJ-007', name: 'เปลี่ยนเป็น LED และตั้งเวลาปิดไฟทุกสาขา', org: 'สำนักงานใหญ่', orgsL: 'ทุกองค์กรย่อย', owner: 'ฝ่ายอาคาร', progress: 0, period: 'ม.ค. 2027 – ธ.ค. 2029', goalT: 0, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'eff', pmode: 'excl', sample: true, srcIds: ['SRC-E-0101', 'SRC-E-0201', 'SRC-E-0301'], pOnly: [['งบประมาณโครงการ', '60,000 บาท (ค่าตัวอย่าง)']] },
         { id: 'PJ-008', name: 'ปรับปรุงห้องเครื่องและปั๊มน้ำอาคาร B', org: 'สำนักงานใหญ่', owner: 'วิภา ส. (ฝ่ายอาคาร)', progress: 15, period: 'ต.ค. 2026 – มี.ค. 2027', goalT: 0.6, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'eff', pmode: 'budget', sample: true, budget: 60000, srcIds: ['SRC-E-0102'], pOnly: [['งบประมาณโครงการ', '60,000 บาท (ค่าตัวอย่าง)'], ['ผู้รับเหมา', 'รอคัดเลือก (ค่าตัวอย่าง)']] },
         { id: 'PJ-009', name: 'รถกระบะส่งของสาขา: EV หรือไฮบริด', org: 'สาขาโล-คาร์บ', owner: 'สุภาพร ร. (สาขาโล-คาร์บ)', progress: 0, period: 'ม.ค.–ธ.ค. 2027', goalT: 0, goal: 'GS-001', tver: false, tverStep: 0, ptype: 'veh', pmode: 'excl', sample: true, srcIds: [], pOnly: [['งบประมาณโครงการ', '1,050,000 บาท (ค่าตัวอย่าง)'], ['จำนวนรถ', '3 คัน']] },
@@ -3053,7 +3053,7 @@ class Component extends DCLogic {
     const OK = (by, at) => ({ st: 'APPROVED', by, at });
     const BLA = (sb, sa, ab, aa) => ({ st: 'approved', sub: { by: sb, at: sa }, app: { by: ab, at: aa } });
     return [
-      { id: 'RM-01', name: 'ปรับปรุงพลังงานอาคาร A (เปลี่ยนหลอด LED + ปรับแอร์ 26°C)', org: 'สำนักงานใหญ่', type: 'A', start: '2026-03-15', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '02/03/2026 10:00', work: 'ดำเนินการแล้ว', proj: 'PJ-001', goals: ['GS-001', 'GS-003'],
+      { id: 'RM-01', name: 'ปรับปรุงพลังงานอาคาร A (เปลี่ยนหลอด LED + ปรับแอร์ 26°C)', org: 'สำนักงานใหญ่', type: 'A', start: '2026-03-15', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '02/03/2026 10:00', work: 'ดำเนินการแล้ว', proj: 'PJ-001', goals: ['GS-001'],
         links: [L('SRC-E-0101', { vr: HRS })], bl: BLA('วิภา ส.', '20/03/2026 09:10', 'ธนา ก.', '22/03/2026 14:00'),
         res: { '2026-04': OK('ธนา ก.', '12/05/2026 10:20'), '2026-05': OK('ธนา ก.', '10/06/2026 09:45'), '2026-06': OK('ธนา ก.', '09/07/2026 11:05'), '2026-07': OK('ธนา ก.', '11/08/2026 15:30') }, nra: {}, sold: [],
         chg: { fromL: 'ฟลูออเรสเซนต์ T8', fromW: 36, fromN: 60, toL: 'LED T8', toW: 18, toN: 60, hrsYr: 2640 }, exp: { basis: 'annual' }, fin: { capex: 54000, life: 10, opex: 0, save: 15430 }, evid: ['ใบส่งมอบงานติดตั้ง LED อาคาร A.pdf', 'บันทึกชั่วโมงทำการ 2026.xlsx'],
@@ -3066,7 +3066,7 @@ class Component extends DCLogic {
         links: [L('SRC-E-0301', { vrs: [{ name: 'CDD กรุงเทพฯ', unit: 'องศา-วัน' }], vm: 'ols' })], bl: { st: 'submitted', sub: { by: 'กิตติ พ.', at: '28/11/2026 15:02' } },
         res: {}, nra: {}, sold: [],
         chg: { fromL: 'ฟลูออเรสเซนต์ T8', fromW: 36, fromN: 12, toL: 'LED T8', toW: 18, toN: 12, hrsYr: 2880 }, exp: { basis: 'annual' }, fin: null, evid: ['ใบแจ้งค่าไฟ นำร่อง.pdf'] },
-      { id: 'RM-05', name: 'ติดตั้ง Solar rooftop 10 kWp อาคาร A', org: 'สำนักงานใหญ่', type: 'solar', start: '2026-06-25', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '10/06/2026 09:30', work: 'ดำเนินการแล้ว', proj: 'PJ-001', goals: ['GS-002', 'GS-001'],
+      { id: 'RM-05', name: 'ติดตั้ง Solar rooftop 10 kWp อาคาร A', org: 'สำนักงานใหญ่', type: 'solar', start: '2026-06-25', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '10/06/2026 09:30', work: 'ดำเนินการแล้ว', proj: 'PJ-001', goals: ['GS-001'],
         links: [L('SRC-E-0105', { dir: 'RENEWABLE_GEN' })], bl: { st: 'na' },
         res: { '2026-07': OK('ธนา ก.', '12/08/2026 09:40') }, nra: {}, sold: [],
         chg: null, exp: { basis: 'annual', red: 3.5993, note: '7,200 kWh/ปี × 0.4999' }, fin: { capex: 350000, life: 25, opex: 5000, save: 32400 }, evid: ['ใบรับรองการติดตั้งระบบ PV.pdf'] },
@@ -3077,7 +3077,7 @@ class Component extends DCLogic {
       { id: 'RM-07', name: 'เปลี่ยนหลอด LED อาคาร B', org: 'สำนักงานใหญ่', type: 'A', start: '2027-02-01', owner: 'วิภา ส. (ฝ่ายอาคาร)', by: 'วิภา ส.', created: '20/11/2026 13:00', work: 'วางแผน', proj: null, goals: ['GS-001'],
         links: [L('SRC-E-0102')], bl: { st: 'draft' }, res: {}, nra: {}, sold: [],
         chg: null, exp: { basis: 'annual', before: 0.28, after: 0.17 }, fin: { capex: 12000, life: 10, opex: 0, save: 990 }, evid: [] }
-      ,{ id: 'RM-08', name: 'นำร่อง Solar rooftop 10 kWp สาขานำร่อง', org: 'สาขานำร่อง', type: 'solar', start: '2026-06-20', owner: 'กิตติ พ. (สาขานำร่อง)', by: 'กิตติ พ.', created: '01/06/2026 09:00', work: 'ดำเนินการแล้ว', proj: 'PJ-004', goals: ['GS-002', 'GS-001'],
+      ,{ id: 'RM-08', name: 'นำร่อง Solar rooftop 10 kWp สาขานำร่อง', org: 'สาขานำร่อง', type: 'solar', start: '2026-06-20', owner: 'กิตติ พ. (สาขานำร่อง)', by: 'กิตติ พ.', created: '01/06/2026 09:00', work: 'ดำเนินการแล้ว', proj: 'PJ-004', goals: ['GS-001'],
         links: [L('SRC-E-0305', { dir: 'RENEWABLE_GEN' })], bl: { st: 'na' },
         res: { '2026-07': OK('ธนา ก.', '12/08/2026 09:40') }, nra: {}, sold: [],
         chg: null, exp: { basis: 'annual', red: 6.4987, note: '10 kWp × 1,300 kWh/kWp/ปี × 0.4999 (ค่าตัวอย่าง)' }, fin: { capex: 300000, life: 25, opex: 3000, save: 54340 }, evid: ['ใบรับรองการติดตั้ง PV สาขานำร่อง.pdf'] }
@@ -3114,7 +3114,7 @@ class Component extends DCLogic {
     return [
       { k: 'eff', l: 'ประสิทธิภาพพลังงาน', d: 'ลดการใช้ไฟฟ้าและพลังงานของอาคารและอุปกรณ์', sc: 'Scope 2 (บางส่วน Scope 1)', ic: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z', ex: ['เปลี่ยนหลอด LED', 'ติดเซนเซอร์แสงสว่าง', 'เปลี่ยนปั๊มน้ำ/มอเตอร์ประสิทธิภาพสูง', 'ตั้งเวลาปิดอุปกรณ์สำนักงาน'], kpi: 'kWh ที่ลด/ปี', grp: 'พลังงาน', of: (S) => K(S) && !S.re, kind: 'elec', tver: true, rec: 'goal',
         evid: [['ค่ามิเตอร์ไฟฟ้ารายเดือน', 'รายเดือน'], ['ใบส่งมอบงานติดตั้ง', 'ครั้งเดียว'], ['รายการอุปกรณ์ก่อน–หลังเปลี่ยน', 'ครั้งเดียว']] },
-      { k: 're', l: 'พลังงานหมุนเวียน', d: 'ผลิตหรือซื้อไฟฟ้าหมุนเวียนแทนไฟจากระบบสายส่ง', sc: 'Scope 2', ic: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', ex: ['Solar rooftop', 'PPA'], kpi: 'kWh ที่ผลิต/ซื้อ · % ไฟฟ้าหมุนเวียน (GS-002)', grp: 'พลังงาน', of: (S) => K(S), kind: 'elec', tver: true, rec: 'pilot',
+      { k: 're', l: 'พลังงานหมุนเวียน', d: 'ผลิตหรือซื้อไฟฟ้าหมุนเวียนแทนไฟจากระบบสายส่ง', sc: 'Scope 2', ic: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1', ex: ['Solar rooftop', 'PPA'], kpi: 'kWh ที่ผลิต/ซื้อ · % ไฟฟ้าหมุนเวียน', grp: 'พลังงาน', of: (S) => K(S), kind: 'elec', tver: true, rec: 'pilot',
         evid: [['ค่ามิเตอร์อินเวอร์เตอร์ (kWh ที่ผลิต)', 'รายเดือน'], ['ใบรับรองการติดตั้งระบบ', 'ครั้งเดียว'], ['ใบรับรองไฟฟ้าหมุนเวียน (ถ้าซื้อ)', 'รายปี']] },
       { k: 'veh', l: 'ยานพาหนะและเชื้อเพลิง', d: 'ลดหรือเปลี่ยนเชื้อเพลิงของรถและเครื่องจักร', sc: 'Scope 1 (มีผล Scope 2 เมื่อเป็น EV)', ic: 'M5 17h14M3 17v-5l2-5h14l2 5v5M7 17v2M17 17v2M6.5 13h.01M17.5 13h.01', ex: ['เปลี่ยนรถเป็น EV', 'ไฮบริด', 'ใช้ไบโอดีเซล B20', 'วางแผนเส้นทาง', 'อบรมขับขี่ประหยัด'], kpi: 'ลิตรที่ลด · จำนวนคันที่เปลี่ยน', grp: 'เชื้อเพลิง', of: (S) => S.group === 'เชื้อเพลิง', kind: 'fuel', tver: true, rec: 'phase',
         evid: [['ใบเสร็จน้ำมัน', 'รายเดือน'], ['เลขไมล์', 'รายเดือน'], ['ค่าไฟชาร์จ (ถ้าเป็น EV)', 'รายเดือน'], ['เอกสารซื้อหรือเช่ารถ', 'ครั้งเดียว']] },
@@ -3780,12 +3780,9 @@ class Component extends DCLogic {
     const pipeSum = v.db.pipe.reduce((t, x) => t + +x.n, 0); ok('การ์ดสถานะ: ผลรวมทุกสถานะ = จำนวนมาตรการ', pipeSum === vis.length, pipeSum + ' / ' + vis.length);
     const tabN = (l) => +(/\((\d+)\)/.exec(l) || [0, 0])[1]; const mt = v.mTabs.map((t) => tabN(t.l)); ok('ชิปกรองมาตรการ: ผลรวมทุกสถานะ = ทั้งหมด', mt.slice(1).reduce((a, x) => a + x, 0) === mt[0], mt.join(','));
     const stCnt = this.MST().map(([k]) => vis.filter((m) => AG[m.id].status.k === k).length); ok('ชิปกรอง = การ์ดสถานะ', stCnt.every((n, i) => n === mt[i + 1] && n === +v.db.pipe[i].n), stCnt.join(','));
-    ['GS-001', 'GS-003', 'GS-004'].forEach((code) => { const g0 = this.goalsDef().find((g) => g.code === code); const g = this.goalEnrich(g0, em); const base = this.getEmissions({ scopes: g0.scopes, year: g0.baseYear }, em) / 1000; const ytd = this.getEmissions({ scopes: g0.scopes, year: 2026, months: this.ytdMonths() }, em) / 1000; const ytdB = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.ytdMonths() }, em) / 1000; const rest = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.restMonths() }, em) / 1000; const fc = ytd + rest * ytd / ytdB;
+    ['GS-001'].forEach((code) => { const g0 = this.goalsDef().find((g) => g.code === code); const g = this.goalEnrich(g0, em); const base = this.getEmissions({ scopes: g0.scopes, year: g0.baseYear }, em) / 1000; const ytd = this.getEmissions({ scopes: g0.scopes, year: 2026, months: this.ytdMonths() }, em) / 1000; const ytdB = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.ytdMonths() }, em) / 1000; const rest = this.getEmissions({ scopes: g0.scopes, year: 2025, months: this.restMonths() }, em) / 1000; const fc = ytd + rest * ytd / ytdB;
       const gb = code === 'GS-003' ? g.base * g0.div[2025] : g.base, ga = code === 'GS-003' ? g.actual * g0.div[2026] : g.actual; ok('เป้าหมาย ' + code + ': ค่าฐานและค่าคาดการณ์ = getEmissions', near(gb, base, 1e-6) && near(ga, fc, 1e-6), gb.toFixed(4) + '/' + base.toFixed(4) + ' · ' + ga.toFixed(4) + '/' + fc.toFixed(4)); });
     const sc = v.db.scopes.reduce((t, x) => t + num(x.v), 0); ok('ขอบเขต 1 + 2 + 3 = การปล่อยรวม', near(sc, num(v.db.kpis[0].v), 0.011), sc.toFixed(2) + ' / ' + v.db.kpis[0].v);
-    const en = this.getEnergy({ year: 2026, months: this.ytdMonths(), orgIds: R.orgs }, em); const reCard = v.tCards.find((x) => x.code === 'GS-002'); const rm5 = s.measures.find((m) => m.id === 'RM-05');
-    const reMs = s.measures.filter((m) => m.type === 'solar' && R.orgs.includes(m.org)); const solDone = reMs.reduce((tt, m) => tt + AG[m.id].rows.filter((r) => r.st !== 'PENDING_DATA').reduce((t, r) => t + r.parts[0].act, 0), 0); const solPD = reMs.reduce((tt, m) => tt + AG[m.id].rows.filter((r) => r.st === 'PENDING_DATA').reduce((t, r) => t + ((emMap[this.emId(m.links[0].at, r.ym)] || {}).qty || 0), 0), 0);
-    ok('สัดส่วนไฟฟ้าหมุนเวียนตรงกันทุกหน้า', reCard && near(num(reCard.main), 100 - en.re / en.tot * 100, 0.051) && near(num(reCard.kp[0].v), en.re, 0.5) && near(solDone + solPD, en.re, 0.5) && rm5, reCard.kp[0].v + ' kWh = ' + solDone + ' (คำนวณแล้ว) + ' + solPD + ' (รอข้อมูล) · ขาด ' + reCard.main + ' จุด %');
     const rsN = +(/^(\d+)/.exec(v.rs.sum[1].v) || [0, -1])[1]; const rsT = tabN(v.rs.tabs[2].l); ok('“ต้องตรวจ x เดือน” = จำนวนแถวในแท็บต้องตรวจ', rsN === rsT, rsN + ' / ' + rsT);
     // ภาพรวมแยกตามขอบเขต (getScopeMonthly)
     const SMc = v.db.sm; const SCs = ['Scope 1', 'Scope 2', 'Scope 3'];
@@ -3823,7 +3820,6 @@ class Component extends DCLogic {
   goalStatus(g, card) {
     const P = (l, bg, fg) => ({ stL: l, stBg: bg, stFg: fg });
     // เทียบค่าคาดการณ์ทั้งปีกับเส้นตรงจากปีฐานถึงปีเป้าหมาย
-    if ((g.type === 'abs' || g.type === 'int') && g.actual !== undefined) { const tv = g.type === 'abs' ? g.base * (1 - g.pct / 100) : g.target; return g.actual <= g.lineNow ? P('ตามแผน', '#E3F5EF', '#0B7A6D') : P('ช้ากว่าแผน', '#FFF4E5', '#B26A00'); }
     if (card && card.hasProg) return P('กำลังดำเนินการ', '#E8F1FB', '#1D4F8C');
     return P('ยังประเมินไม่ได้', '#EDEDED', '#5B5B5B');
   }
@@ -3854,7 +3850,7 @@ class Component extends DCLogic {
     out.ovGN = String(c.G.length);
     { const ayG = +this.lastData().slice(0, 4); const TYL = { abs: 'ลดการปล่อย (ตัน)', int: 'ลดความเข้มข้น (ต่อคน)', re: 'ไฟฟ้าหมุนเวียน', nz: 'Net Zero' };
       out.ovGT = c.G.map((g) => { const cd = b.tCards.find((x) => x.code === g.code); const gs = this.goalStatus(g, cd); const hasP = !!(cd && cd.hasProg); const span = Math.max(1, g.targetYear - g.baseYear);
-        const tW = Math.min(100, Math.max(0, (ayG - g.baseYear) / span * 100)); const left = g.targetYear - ayG; const canExp = hasP && (g.type === 'abs' || g.type === 'int');
+        const tW = Math.min(100, Math.max(0, (ayG - g.baseYear) / span * 100)); const left = g.targetYear - ayG; const canExp = false;
         const u = cd ? (cd.unitS === 'tCO₂e' ? 't' : (cd.unitS || '')) : '';
         const gapV = g.type === 're' ? (hasP ? 'อีก ' + cd.main + ' จุด %' : '—') : (!hasP || !cd || cd.main === '—' ? '—' : cd.main + ' ' + u);
         const gapS = g.type === 're' ? 'ถึง 100%' : (hasP ? 'คาดการณ์จากข้อมูลปีนี้' : 'รอกำหนดนิยาม “การปล่อยที่เหลือ”');
@@ -3882,10 +3878,7 @@ class Component extends DCLogic {
   goalsDef() {
     // ค่าฐาน ค่าจริง และค่าคาดการณ์ ไม่เก็บเป็นตัวเลขตายตัว ระบบคำนวณจาก getEmissions() ทุกครั้ง (ดู goalEnrich)
     return [
-      { code: 'GS-001', name: 'ลดการปล่อย Scope 1+2 ลง 42% ภายในปี 2030', type: 'abs', scopes: ['Scope 1', 'Scope 2'], unit: 'tCO₂e', baseYear: 2025, targetYear: 2030, pct: 42, countSold: false, countEst: false },
-      { code: 'GS-002', name: 'ใช้ไฟฟ้าหมุนเวียน 100% (RE100) ภายในปี 2040', type: 're', scopes: ['Scope 2'], unit: '%', baseYear: 2025, targetYear: 2040, countSold: false, countEst: false },
-      { code: 'GS-003', name: 'ลดความเข้มข้นการปล่อยต่อพนักงานลง 30% ภายในปี 2028', type: 'int', scopes: ['Scope 1', 'Scope 2'], unit: 'tCO₂e/คน', baseYear: 2025, targetYear: 2028, pct: 30, div: { 2025: 160, 2026: 164, 2027: null, 2028: 170, 2030: null }, countSold: false, countEst: false },
-      { code: 'GS-004', name: 'Net Zero ภายในปี 2050', type: 'nz', scopes: ['Scope 1', 'Scope 2', 'Scope 3'], unit: 'tCO₂e', baseYear: 2025, targetYear: 2050, pct: 90, countSold: false, countEst: false }
+      { code: 'GS-001', name: 'ลดการปล่อย Scope 1+2 ลง 42% ภายในปี 2030', type: 'abs', scopes: ['Scope 1', 'Scope 2'], unit: 'tCO₂e', baseYear: 2025, targetYear: 2030, pct: 42, countSold: false, countEst: false }
     ];
   }
 
@@ -4636,7 +4629,7 @@ class Component extends DCLogic {
     const apprCalc = redMon.length ? 'ลดได้ = ' + redMon.map((r) => this.f(r.kg, 2)).join(' + ') + ' = ' + this.f(a.redKg, 2) + ' kg = ' + this.ft(a.red) + ' tCO₂e (' + a.nCalc + ' เดือนคำนวณแล้ว' + (a.nSold ? ' · ไม่รวม ' + a.nSold + ' เดือนที่ขายเป็นเครดิต' : '') + (a.rev ? ' · ไม่รวมเดือนที่ต้องตรวจ ' + this.ft(a.rev) + ' t จนกว่าผู้ดูแลจะยืนยัน' : '') + ')' : 'ยังไม่มีเดือนที่คำนวณได้';
     const comp = (m.comp || []).map((x) => ({ n: x.n, sh: x.sh + '%', t: this.ft((a.red || 0) * x.sh / 100) }));
     const solarRows = m.type === 'solar' ? a.rows.filter((r) => r.st !== 'PENDING_DATA') : [];
-    const solarL = m.type === 'solar' ? 'ไฟโซลาร์ที่คำนวณผลแล้ว ' + (solarRows.length ? this.mL(solarRows[0].ym) + ' – ' + this.mL(solarRows[solarRows.length - 1].ym) : '—') + ' = ' + this.f(solarRows.reduce((t, r) => t + ((r.parts || [])[0] || { act: 0 }).act, 0), 0) + ' kWh (' + solarRows.length + ' เดือน) · ' + a.cnt.PENDING_DATA + ' เดือนรอข้อมูลอนุมัติ · แถวรายเดือนชุดเดียวกับหน้าเป้าหมาย GS-002' : '';
+    const solarL = m.type === 'solar' ? 'ไฟโซลาร์ที่คำนวณผลแล้ว ' + (solarRows.length ? this.mL(solarRows[0].ym) + ' – ' + this.mL(solarRows[solarRows.length - 1].ym) : '—') + ' = ' + this.f(solarRows.reduce((t, r) => t + ((r.parts || [])[0] || { act: 0 }).act, 0), 0) + ' kWh (' + solarRows.length + ' เดือน) · ' + a.cnt.PENDING_DATA + ' เดือนรอข้อมูลอนุมัติ' : '';
     const goalsL = m.goals.map((code) => { const g = c.G.find((x) => x.code === code); const fit = g ? this.goalFit(g, m.links, m.type) : { ok: false, why: '' }; return { code, name: g ? g.name : code, why: fit.why, ok: fit.ok }; });
     const hist = [];
     hist.push({ t: m.created || '—', d: 'สร้างมาตรการโดย ' + m.by });
@@ -5032,7 +5025,7 @@ class Component extends DCLogic {
         out.gx.pi.sites = sites.map((x) => ({ n: x.n, kwp: String(x.kwp), on: x.on, real: !!x.real, e: this.f(kE(x), 0), a: kA(x) === null ? '—' : this.f(kA(x), 0), te: this.f(kE(x) * tK, 2), ta: kA(x) === null ? '—' : this.f(kA(x) * tK, 2), cap: B0(x.kwp * unitCap),
           tog: () => setPI({ sites: PI.sites.map((z, j) => (j === x.i ? { ...z, on: !z.on } : z)) }) }));
         out.gx.pi.tot = { e: this.f(totE, 0), a: totA === null ? '—' : this.f(totA, 0), te: this.f(totE * tK, 2), ta: totA === null ? '—' : this.f(totA * tK, 2), cap: B0(capex), save: isRe ? B0((totA === null ? totE : totA) * 4.18) : B0(gE ? gE.save / PI.kwp * on.reduce((t2x, x) => t2x + x.kwp, 0) : 0) };
-        // ผลต่อ % ไฟฟ้าหมุนเวียน (GS-002): นับเฉพาะองค์กรย่อยที่มีข้อมูลในระบบ
+        // ผลต่อ % ไฟฟ้าหมุนเวียน: นับเฉพาะองค์กรย่อยที่มีข้อมูลในระบบ
         const kwhRows = c.em.filter((r) => r.unit === 'kWh' && r.ym > '2025-10' && r.ym <= '2026-10'); const tot = kwhRows.reduce((x, r) => x + r.qty, 0); const re = kwhRows.filter((r) => SM[r.srcId] && SM[r.srcId].re).reduce((x, r) => x + r.qty, 0);
         const pilotYr = PI.kwp * (perKwpAct === null ? yld : perKwpAct); const pilotNow = kwhRows.filter((r) => r.srcId === 'SRC-E-0305').reduce((x, r) => x + r.qty, 0);
         const realAdd = on.filter((x) => x.real).reduce((t, x) => t + (kA(x) === null ? kE(x) : kA(x)), 0) + (pilotYr - pilotNow);
